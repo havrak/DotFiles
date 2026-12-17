@@ -90,11 +90,7 @@ end)
 vim.keymap.set("n", "]g", function()
 	vim.diagnostic.jump({ count = 1, float = true })
 end)
--- Lsp code helpers gd,gr... in ../plugins/fzf.lua
-vim.keymap.set("n", "gt", vim.lsp.buf.type_definition)
-vim.keymap.set("n", "gr", function()
-	vim.lsp.buf.references()
-end)
+-- LSP pickers (gd, gD, gr, gy, gI, ...) live in ../plugins/snacks.lua
 vim.keymap.set({ "n", "i" }, "<A-i>", function()
 	vim.lsp.buf.hover({ border = "rounded" })
 end)

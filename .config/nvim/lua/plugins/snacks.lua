@@ -1,3 +1,21 @@
+-- Explorer helper: copy the paths of the selected entries to the clipboard
+-- register, formatted with a single `fnamemodify` mode (":p" abs, ":." rel).
+local function copy_paths(picker, mode)
+	local files = {}
+	for _, item in ipairs(picker:selected({ fallback = true })) do
+		local path = item.file or item.text
+		if path then
+			files[#files + 1] = vim.fn.fnamemodify(path, mode)
+		end
+	end
+	if #files == 0 then
+		return
+	end
+	vim.fn.setreg("+", table.concat(files, "\n"), "l")
+	picker.list:set_selected()
+	Snacks.notify.info("Copied " .. #files .. " path(s)")
+end
+
 local M = {
 	"folke/snacks.nvim",
 	priority = 1000,
@@ -5,7 +23,52 @@ local M = {
 	---@type snacks.Config
 	opts = {
 		bigfile = { enabled = true },
-		dashboard = { enabled = true },
+		dashboard = {
+			enabled = true,
+			-- NOTE: snacks replaces list values instead of merging, so the stock
+			-- preset keys have to be restated here before adding our own.
+			preset = {
+				header = [[]],
+				keys = {
+					{ icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+					{ icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
+					{
+						icon = " ",
+						key = "g",
+						desc = "Find Text",
+						action = ":lua Snacks.dashboard.pick('live_grep')",
+					},
+					{
+						icon = " ",
+						key = "r",
+						desc = "Recent Files",
+						action = ":lua Snacks.dashboard.pick('oldfiles')",
+					},
+					{
+						icon = " ",
+						key = "c",
+						desc = "Config",
+						action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
+					},
+					{
+						icon = "↻ ",
+						key = "s",
+						desc = "Restore Session",
+						action = function()
+							require("session").picker()
+						end,
+					},
+					{
+						icon = "󰒲 ",
+						key = "L",
+						desc = "Lazy",
+						action = ":Lazy",
+						enabled = package.loaded.lazy ~= nil,
+					},
+					{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
+				},
+			},
+		},
 		explorer = { enabled = true },
 		indent = { enabled = true },
 		input = { enabled = true },
@@ -15,6 +78,73 @@ local M = {
 		},
 		picker = {
 			enabled = true,
+			sources = {
+				explorer = {
+					hidden = false,
+					exclude = { "**/.git/**", "**/node_modules/**", "**/.cache/**" },
+					layout = {
+						layout = {
+							position = "left",
+							width = 25,
+							min_width = 25,
+						},
+					},
+					actions = {
+						explorer_yank_abs = function(picker)
+							copy_paths(picker, ":p")
+						end,
+						explorer_yank_rel = function(picker)
+							copy_paths(picker, ":.")
+						end,
+						explorer_yank_name = function(picker)
+							local files = {}
+							for _, item in ipairs(picker:selected({ fallback = true })) do
+								local path = item.file or item.text
+								if path then
+									files[#files + 1] = vim.fn.fnamemodify(path, ":t")
+								end
+							end
+							if #files == 0 then
+								return
+							end
+							vim.fn.setreg("+", table.concat(files, "\n"), "l")
+							picker.list:set_selected()
+							Snacks.notify.info("Copied " .. #files .. " name(s)")
+						end,
+					},
+					win = {
+						list = {
+							keys = {
+								["<CR>"] = "confirm",
+								["o"] = "confirm",
+								["v"] = "edit_vsplit",
+								["<C-x>"] = "edit_split",
+								["<C-t>"] = "tab",
+								["<C-]>"] = "explorer_focus",
+								["<BS>"] = "explorer_up",
+								["q"] = "close",
+								["g?"] = "toggle_help_list",
+								["W"] = "explorer_close_all",
+								["R"] = "explorer_update",
+								["a"] = "explorer_add",
+								["d"] = "explorer_del",
+								["D"] = "explorer_del",
+								["r"] = "explorer_rename",
+								["c"] = "explorer_copy",
+								["m"] = "explorer_move",
+								["p"] = "explorer_paste",
+								["y"] = { "explorer_yank", mode = { "n", "x" } },
+								["gy"] = "explorer_yank_abs",
+								["Y"] = "explorer_yank_rel",
+								["<Tab>"] = "toggle_preview",
+								["P"] = "toggle_preview",
+								["H"] = "toggle_hidden",
+								["I"] = "toggle_ignored",
+							},
+						},
+					},
+				},
+			},
 			win = {
 				input = {
 					keys = {
@@ -77,7 +207,7 @@ local M = {
 			desc = "Notification History",
 		},
 		{
-			"<leader>e",
+			"<leader><F1>",
 			function()
 				Snacks.explorer()
 			end,
@@ -256,13 +386,6 @@ local M = {
 				Snacks.picker.autocmds()
 			end,
 			desc = "Autocmds",
-		},
-		{
-			"<leader>sb",
-			function()
-				Snacks.picker.lines()
-			end,
-			desc = "Buffer Lines",
 		},
 		{
 			"<leader>sc",
@@ -476,13 +599,6 @@ local M = {
 				Snacks.scratch.select()
 			end,
 			desc = "Select Scratch Buffer",
-		},
-		{
-			"<leader>n",
-			function()
-				Snacks.notifier.show_history()
-			end,
-			desc = "Notification History",
 		},
 		{
 			"<leader>bd",

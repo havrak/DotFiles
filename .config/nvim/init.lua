@@ -16,6 +16,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require "autocommands"
+require "commands"
 require "macros"
 require "keymappings"
 

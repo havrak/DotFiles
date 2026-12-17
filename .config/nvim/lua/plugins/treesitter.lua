@@ -1,7 +1,6 @@
 local M = {
 	"nvim-treesitter/nvim-treesitter",
 	build = ":TSUpdate",
-	-- dependencies = "windwp/nvim-ts-autotag",
 	event = "VeryLazy",
 }
 
@@ -31,19 +30,6 @@ function M.config()
 		highlight = {
 			enable = true, -- false will disable the whole extension
 		},
-		playground = {
-			enable = true,
-			disable = {},
-			updatetime = 25, -- Debounced time for highlighting nodes in the playground from source code
-			persist_queries = false, -- Whether the query persists across vim sessions
-		},
-		autotag = { enable = true },
-		rainbow = { enable = true },
-		refactor = {
-			highlight_definitions = {
-				enable = true,
-			},
-		},
 	})
 	vim.cmd("hi WARN	term=bold guibg=#B71C1C guifg=white		ctermbg=red ctermfg=white")
 	vim.cmd("hi TODO	term=bold guibg=#283593 guifg=white  ctermbg=blue	ctermfg=white")
@@ -51,8 +37,10 @@ function M.config()
 	vim.cmd("hi COOL	term=bold guibg=#2196F3 guifg=white  ctermbg=blue	ctermfg=white")
 	vim.cmd("hi FAV		term=bold	guibg=#EC407A guifg=white ctermbg=red ctermfg=white")
 
-	function setup_highlights()
+	local function setup_highlights()
+		vim.fn.clearmatches()
 		vim.fn.matchadd("TODO", "TODO")
+		vim.fn.matchadd("WARN", "OUTDATED")
 		vim.fn.matchadd("WARN", "DELETE")
 		vim.fn.matchadd("WARN", "WARN")
 		vim.fn.matchadd("INFO", "INFO")

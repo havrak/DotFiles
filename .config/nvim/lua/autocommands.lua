@@ -1,5 +1,4 @@
 local general_settings_group = vim.api.nvim_create_augroup("GeneralSettings", { clear = true })
-local copilot_group = vim.api.nvim_create_augroup("CopilotWorkspace", { clear = true })
 vim.api.nvim_create_autocmd("FileType", {
 	group = general_settings_group,
 	pattern = "*",
@@ -20,7 +19,11 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("BufWritePre", {
 	group = general_settings_group,
-	command = "%s/\\s\\+$//e",
+	callback = function()
+		local view = vim.fn.winsaveview()
+		vim.cmd([[keeppatterns %s/\s\+$//e]])
+		vim.fn.winrestview(view)
+	end,
 })
 
 -- vim.api.nvim_create_autocmd("TextYankPost", {
@@ -42,15 +45,8 @@ vim.api.nvim_create_autocmd("VimLeave", {
 vim.api.nvim_create_autocmd("FileType", {
 	group = general_settings_group,
 	pattern = { "wiki", "vimwiki" },
-	callback = function(args)
+	callback = function()
 		vim.g.copilot_enabled = false
-
-		vim.keymap.set("n", "<leader>c", "<Cmd>Vimwiki2HTML<CR>", {
-			buffer = args.buf, -- Make this mapping buffer-local
-			noremap = true,
-			silent = true,
-			desc = "Vimwiki: Convert to HTML",
-		})
 
 		vim.keymap.set("v", "<leader>t", ":'<,'>! tr -s \" \" | column -t -s '|' -o '|'<CR>", {
 			noremap = true,
@@ -106,15 +102,3 @@ vim.api.nvim_create_autocmd("BufReadPost", {
   end,
 })
 
--- vim.api.nvim_create_autocmd("VimEnter", {
---   group = copilot_group,
---   callback = function()
---     -- Get the current git root directory using 'git rev-parse'
---     local git_root = vim.fn.trim(vim.fn.system("git rev-parse --show-toplevel"))
---
---     -- If the git root directory is found, set it as the workspace folder for copilot
---     if git_root ~= "" then
---       vim.g.copilot_workspace_folders = { git_root }
---     end
---   end,
--- })

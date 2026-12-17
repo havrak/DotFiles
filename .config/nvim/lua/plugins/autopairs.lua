@@ -27,6 +27,5 @@ function M.config()
 	local on_confirm_done = require('nvim-autopairs.completion.cmp').on_confirm_done
 	local cmp = require 'cmp' -- does line unwrap for blocks ({...})
 	cmp.event:on('confirm_done', on_confirm_done)
-	cmp.event:off('confirm_done', on_confirm_done)
 end
 return M
