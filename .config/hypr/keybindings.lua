@@ -88,7 +88,7 @@ hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd("kitty -e ranger"))
 hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("kitty -e nmtui"))
 hl.bind(mainMod .. " + CTRL + V", hl.dsp.exec_cmd("kitty -e nvim"))
 hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd("kitty -e htop"))
-hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("kitty -e nvim -e $HOME/dox/other/index.md"))
+hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("kitty -e nvim $HOME/dox/other/index.md"))
 
 -- GUI Apps
 hl.bind(superMod .. " + F", hl.dsp.exec_cmd("start-and-notify firefox"))
