@@ -30,7 +30,42 @@ local M = {
 			preset = {
 				header = [[]],
 				keys = {
-					{ icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+					{
+						icon = " ",
+						key = "f",
+						desc = "Find File (dox, prog)",
+						action = function()
+							Snacks.dashboard.pick("files", {
+								cmd = "rg",
+								dirs = { vim.fn.expand("$HOME/dox"), vim.fn.expand("$HOME/prog") },
+								exclude = {
+									-- images, pdf, audio/video, archives, fonts, binaries, office docs
+									"*.{png,jpg,jpeg,gif,bmp,ico,tif,tiff,webp,svg,psd,eps,pdf}",
+									"*.{mp3,mp4,ogg,wav,flac,webm,mkv,mov,avi}",
+									"*.{zip,tar,gz,xz,bz2,zst,7z,rar}",
+									"*.{ttf,otf,woff,woff2,eot}",
+									"*.{o,a,so,dll,exe,bin,pyc,class,jar,wasm}",
+									"*.{doc,docx,xls,xlsx,ppt,pptx,odt,ods}",
+									"*.{pkl,npy,npz,h5}",
+									-- gitignore-derived text/binary filters
+									"pdfa.xmpi",
+									"*.aux",
+									"*.bbl",
+									"*.blg",
+									"*.pt",
+									"*.log",
+									"*.out",
+									"*.toc",
+									"*.mmz",
+									"*.mat",
+									"memoize.memo.dir",
+									"*.asv",
+									"**/build/**",
+									"**/_minted*/**",
+								},
+							})
+						end,
+					},
 					{ icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
 					{
 						icon = " ",
@@ -48,7 +83,7 @@ local M = {
 						icon = " ",
 						key = "c",
 						desc = "Config",
-						action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
+						action = ":lua Snacks.dashboard.pick('git_files', { cwd = vim.fn.expand('$HOME') })",
 					},
 					{
 						icon = "↻ ",
