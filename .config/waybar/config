@@ -53,14 +53,6 @@
 		"interval": 10
 	},
 
-	"cpu": {
-		"format": " {usage}%"
-	},
-
-	"memory": {
-		"format": " {used:0.1f}G"
-	},
-
 	"hyprland/language": {
 		"format": "󰌌 {short}"
 	},

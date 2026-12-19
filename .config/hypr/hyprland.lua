@@ -33,7 +33,6 @@ hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 hl.on("hyprland.start", function()
 	hl.exec_cmd("dunst")
 	hl.exec_cmd("dbus-update-activation-environment --systemd --all")
-	hl.exec_cmd("dbus-update-activation-environment --systemd")
 
 	-- polkit agent is usually needed for graphical sudo prompts
 	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
@@ -46,6 +45,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 24")
 
 	hl.exec_cmd("hypridle")
+	hl.exec_cmd("hyprsunset")
+	hl.exec_cmd("wl-paste --watch cliphist store")
 
 	hl.exec_cmd("~/bin/scripts/hyprland/hyp-screen-chooser '|restore|'")
 

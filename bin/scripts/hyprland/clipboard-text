@@ -1,20 +1,260 @@
-#!/usr/bin/env bash
+#!/usr/bin/env python3
+"""Clipboard picker combining static snippets with cliphist history."""
 
-if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
-    base_height=120
-    menu_cmd="tofi --height=${base_height} --prompt-text=Clipboard --horizontal=false --result-spacing=0 --num-results=20"
-    copy_cmd="wl-copy"
-else
-    menu_cmd="dmenu -l 20"
-    copy_cmd="xclip -selection clipboard"
-    copy_cmd_primary="xclip -selection primary"
-fi
+from __future__ import annotations
 
-text=$(cat $HOME/bin/scripts/files/clipboardText | $menu_cmd | awk -F " " '{for (i=2; i<=NF; i++) print $i}' )
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
 
-if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
-    echo "$text" | $copy_cmd
-else
-    echo "$text" | $copy_cmd
-    echo "$text" | $copy_cmd_primary
-fi
+STATIC_FILE = Path(__file__).resolve().parent.parent / "files" / "clipboardText"
+WAYLAND = (
+    os.environ.get("XDG_SESSION_TYPE") == "wayland"
+    or bool(os.environ.get("WAYLAND_DISPLAY"))
+)
+LABEL_RE = re.compile(r"^(.+?):\s+(.*)$")
+BASE_HEIGHT = 99
+ITEM_HEIGHT = 16
+BASELINE_ITEMS = 5
+MAX_CLIPBOARD_HISTORY = 6
+
+
+def notify(message: str, *, critical: bool = False) -> None:
+    if not shutil.which("notify-send"):
+        return
+    command = ["notify-send"]
+    if critical:
+        command += ["-u", "critical"]
+    command += ["Clipboard", message]
+    subprocess.run(command, check=False)
+
+
+def normalize_preview(text: str, limit: int = 160) -> str:
+    printable = "".join(char if char.isprintable() else " " for char in text)
+    preview = " ".join(printable.split())
+    if not preview:
+        return "(empty)"
+    if len(preview) > limit:
+        preview = preview[: limit - 1] + "…"
+    return preview
+
+
+def static_entries() -> list[tuple[str, tuple[str, bytes]]]:
+    try:
+        lines = STATIC_FILE.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        notify(f"Cannot read {STATIC_FILE}: {exc}", critical=True)
+        return []
+
+    entries: list[tuple[str, tuple[str, bytes]]] = []
+    for raw in lines:
+        line = raw.rstrip("\r\n")
+        if not line.strip():
+            continue
+
+        match = LABEL_RE.match(line)
+        payload = match.group(2).strip() if match else line.strip()
+        if not payload:
+            continue
+
+        entries.append((line.strip(), ("static", payload.encode("utf-8"))))
+    return entries
+
+
+def cliphist_entries() -> list[tuple[str, tuple[str, str]]]:
+    if not WAYLAND or not shutil.which("cliphist"):
+        return []
+
+    try:
+        result = subprocess.run(
+            ["cliphist", "list"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+    except OSError:
+        return []
+
+    if result.returncode != 0:
+        return []
+
+    entries: list[tuple[str, tuple[str, str]]] = []
+    for raw in result.stdout.splitlines():
+        if b"\t" not in raw:
+            continue
+        entry_id_bytes, preview_bytes = raw.split(b"\t", 1)
+        try:
+            entry_id = entry_id_bytes.decode("ascii").strip()
+        except UnicodeDecodeError:
+            continue
+        if not entry_id:
+            continue
+
+        preview = preview_bytes.decode("utf-8", "replace")
+        display = f"history: {normalize_preview(preview)}"
+        entries.append((display, ("history", entry_id)))
+        if len(entries) >= MAX_CLIPBOARD_HISTORY:
+            break
+    return entries
+
+
+def unique_entries(
+    entries: list[tuple[str, tuple[str, object]]],
+) -> list[tuple[str, tuple[str, object]]]:
+    seen: dict[str, int] = {}
+    result: list[tuple[str, tuple[str, object]]] = []
+
+    for display, payload in entries:
+        count = seen.get(display, 0) + 1
+        seen[display] = count
+        if count > 1:
+            display = f"{display} ({count})"
+        result.append((display, payload))
+
+    return result
+
+
+def choose(entries: list[tuple[str, tuple[str, object]]]) -> tuple[str, object] | None:
+    if not entries:
+        return None
+
+    if WAYLAND:
+        if not shutil.which("tofi"):
+            notify("tofi is not installed.", critical=True)
+            return None
+        item_count = len(entries)
+        height = max(
+            BASE_HEIGHT,
+            BASE_HEIGHT + (item_count - BASELINE_ITEMS) * ITEM_HEIGHT,
+        )
+        menu_command = [
+            "tofi",
+            f"--height={height}",
+            "--prompt-text=Clipboard",
+            "--horizontal=false",
+            "--result-spacing=0",
+            f"--num-results={item_count}",
+        ]
+    else:
+        if not shutil.which("dmenu"):
+            notify("dmenu is not installed.", critical=True)
+            return None
+        menu_command = ["dmenu", "-l", "20"]
+
+    menu_input = "\n".join(display for display, _ in entries) + "\n"
+    try:
+        result = subprocess.run(
+            menu_command,
+            input=menu_input,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+    except OSError as exc:
+        notify(f"Cannot open clipboard menu: {exc}", critical=True)
+        return None
+
+    if result.returncode != 0:
+        return None
+
+    selected = result.stdout.rstrip("\r\n")
+    return dict(entries).get(selected)
+
+
+def copy_wayland(data: bytes) -> bool:
+    if not shutil.which("wl-copy"):
+        notify("wl-copy is not installed.", critical=True)
+        return False
+
+    try:
+        result = subprocess.run(
+            ["wl-copy"],
+            input=data,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+    except OSError as exc:
+        notify(f"Cannot copy to clipboard: {exc}", critical=True)
+        return False
+
+    if result.returncode != 0:
+        notify("Failed to copy selection to clipboard.", critical=True)
+        return False
+
+    return True
+
+
+def copy_x11(data: bytes) -> bool:
+    if not shutil.which("xclip"):
+        notify("xclip is not installed.", critical=True)
+        return False
+
+    ok = True
+    for selection in ("clipboard", "primary"):
+        try:
+            result = subprocess.run(
+                ["xclip", "-selection", selection],
+                input=data,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+        except OSError as exc:
+            notify(f"Cannot copy to clipboard: {exc}", critical=True)
+            return False
+        if result.returncode != 0:
+            ok = False
+
+    if not ok:
+        notify("Failed to copy selection to clipboard.", critical=True)
+    return ok
+
+
+def copy_selection(payload: tuple[str, object]) -> None:
+    kind, value = payload
+    if kind == "static":
+        data = value if isinstance(value, bytes) else str(value).encode("utf-8")
+    elif kind == "history":
+        entry_id = str(value)
+        if not shutil.which("cliphist"):
+            notify("cliphist is not installed.", critical=True)
+            return
+        try:
+            result = subprocess.run(
+                ["cliphist", "decode", entry_id],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+        except OSError as exc:
+            notify(f"Cannot decode clipboard history: {exc}", critical=True)
+            return
+        if result.returncode != 0:
+            notify("Failed to decode clipboard history entry.", critical=True)
+            return
+        data = result.stdout
+    else:
+        return
+
+    if WAYLAND:
+        copy_wayland(data)
+    else:
+        copy_x11(data)
+
+
+def main() -> None:
+    entries: list[tuple[str, tuple[str, object]]] = []
+    entries.extend(static_entries())
+    entries.extend(cliphist_entries())
+
+    selection = choose(unique_entries(entries))
+    if selection is not None:
+        copy_selection(selection)
+
+
+if __name__ == "__main__":
+    main()

@@ -8,38 +8,30 @@ fi
 
 case "$1" in
 	"-l")
-		if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
-			menu_cmd="tofi  --prompt-text=Suspend"
-		else
-			menu_cmd="dmenu -p 'Suspend'"
+		if [ $(printf "no\\nyes" | tofi  --prompt-text='Lock?') == "yes" ]; then
+			systemctl suspend
 		fi
-		if [ $(printf "no\\nyes" | $menu_cmd) == "yes" ]; then
+		;;
+	"-s")
+		if [ $(printf "no\\nyes" | tofi  --prompt-text='Suspend?') == "yes" ]; then
 			systemctl suspend
 		fi
 		;;
 	"-p")
-		if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
-			menu_cmd="tofi  --prompt-text=Action"
-			confirm_cmd="tofi  --prompt-text=Confirm"
-		else
-			menu_cmd="dmenu -p 'What do you wish to do?'"
-			confirm_cmd="dmenu  -i -p "confirm""
-		fi
-		choose=$(printf "poweroff\\nreboot\\nlogoff" | $menu_cmd )
-		echo $choose
+		choose=$(printf "poweroff\\nreboot\\nlogoff" | tofi  --prompt-text='Select action')
 		case "$choose" in
 			"poweroff")
-				if [ $(printf "no\\nyes" | $confirm_cmd) == "yes" ]; then
+				if [ $(printf "no\\nyes" | tofi  --prompt-text='Shutdown?') == "yes" ]; then
 					poweroff
 				fi
 				;;
 			"reboot")
-				if [ $(printf "no\\nyes" | $confirm_cmd) == "yes" ]; then
+				if [ $(printf "no\\nyes" | tofi  --prompt-text='Reboot?') == "yes" ]; then
 					reboot
 				fi
 				;;
 			"logoff")
-				if [ $(printf "no\\nyes" | $confirm_cmd) == "yes" ]; then
+				if [ $(printf "no\\nyes" | tofi  --prompt-text='Exit Hyprland?') == "yes" ]; then
 					hyprshutdown
 				fi
 				;;

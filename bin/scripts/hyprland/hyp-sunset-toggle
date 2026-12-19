@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Toggle the Hyprsunset blue-light filter."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+try:
+    TEMPERATURE = int(os.environ.get("HYPRSUNSET_TEMPERATURE", "3000"))
+except ValueError:
+    TEMPERATURE = 3500
+STATE_FILE = Path(
+    os.environ.get("XDG_RUNTIME_DIR", "/tmp"),
+    f"hyprsunset-toggle-{os.getuid()}",
+)
+
+
+def notify(message: str, *, critical: bool = False) -> None:
+    if not shutil.which("notify-send"):
+        return
+    command = ["notify-send"]
+    if critical:
+        command += ["-u", "critical"]
+    command += ["Hyprsunset", message]
+    subprocess.run(
+        command,
+        check=False,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+
+def hyprctl_sunset(*args: str) -> bool:
+    try:
+        result = subprocess.run(
+            ["hyprctl", "hyprsunset", *args],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+    except OSError:
+        return False
+    return result.returncode == 0
+
+
+def daemon_running() -> bool:
+    proc = Path("/proc")
+    if not proc.is_dir():
+        return False
+    for entry in proc.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            if (entry / "comm").read_text(encoding="utf-8").strip() == "hyprsunset":
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def start_daemon() -> bool:
+    try:
+        subprocess.Popen(
+            ["hyprsunset"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    except OSError:
+        return False
+
+    time.sleep(0.5)
+    return True
+
+
+def apply(*args: str) -> bool:
+    if hyprctl_sunset(*args):
+        return True
+    if daemon_running():
+        return False
+    if not start_daemon():
+        return False
+    return hyprctl_sunset(*args)
+
+
+def is_enabled() -> bool:
+    try:
+        return STATE_FILE.read_text(encoding="utf-8").strip() == "on"
+    except OSError:
+        return False
+
+
+def main() -> None:
+    if not shutil.which("hyprctl"):
+        notify("hyprctl is not installed.", critical=True)
+        return
+    if not shutil.which("hyprsunset"):
+        notify("hyprsunset is not installed.", critical=True)
+        return
+
+    if is_enabled():
+        if not apply("identity"):
+            notify("Failed to disable the sunset filter.", critical=True)
+            return
+        try:
+            STATE_FILE.unlink()
+        except OSError:
+            pass
+        notify("Sunset filter off")
+        return
+
+    if not apply("temperature", str(TEMPERATURE)):
+        notify("Failed to enable the sunset filter.", critical=True)
+        return
+    try:
+        STATE_FILE.write_text("on\n", encoding="utf-8")
+    except OSError:
+        pass
+    notify(f"Sunset filter on ({TEMPERATURE} K)")
+
+
+if __name__ == "__main__":
+    main()

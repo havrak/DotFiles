@@ -1,230 +1,379 @@
-#!/usr/bin/env bash
+#!/usr/bin/env python3
+import json
+import shutil
+import subprocess
+import sys
+import time
 
-# Dependency check
-if ! command -v jq &> /dev/null; then
-    notify-send "Error" "jq is missing. Please install it."
-    exit 1
-fi
 
-# Function to print usage
-usage() {
-    echo "Usage: $0 [options] <class_name>"
-    echo "Options:"
-    echo "  -t, --toggle <class> : Toggles the window (Default behavior)."
-    echo "  -r, --reload <class> : Kills (if exists) and re-launches the window."
-    echo "  -h, --hide <class>   : Hides specified windows."
-    exit 1
+SHELL_NAMES = {
+    "ash",
+    "bash",
+    "csh",
+    "dash",
+    "elvish",
+    "fish",
+    "ksh",
+    "mksh",
+    "nu",
+    "sh",
+    "tcsh",
+    "xonsh",
+    "zsh",
 }
+TERMINAL_NAMES = {"kitty"}
 
-# --- ARGUMENT PARSING ---
-MODE="toggle"
-CLASS_NAME=""
-ARGS=()
 
-while [[ $# -gt 0 ]]; do
-    case "$1" in
-        -r|--reload)
-            MODE="reload"
-            shift
-            ;;
-        -t|--toggle)
-            MODE="toggle"
-            shift
-            ;;
-        -h|--hide)
-            MODE="hide"
-            shift
-            ;;
-        -*)
-            echo "Unknown option: $1"
-            usage
-            ;;
-        *)
-            ARGS+=("$1")
-            shift
-            ;;
-    esac
-done
+def notify(summary, body=None, timeout_ms=None):
+    cmd = ["notify-send"]
+    if timeout_ms is not None:
+        cmd.extend(["-t", str(timeout_ms)])
+    cmd.append(summary)
+    if body is not None:
+        cmd.append(body)
 
-if [ ${#ARGS[@]} -eq 0 ]; then
-    usage
-fi
+    try:
+        subprocess.Popen(
+            cmd,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except FileNotFoundError:
+        pass
 
-CLASS_NAME="${ARGS[0]}"
 
-# --- INTERNAL FUNCTIONS ---
+def hyprctl_json(*args):
+    try:
+        result = subprocess.run(
+            ["hyprctl", *args, "-j"],
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        return None
 
-get_address() {
-    # Returns address of the FIRST matching window
-    hyprctl clients -j | jq -r "[.[] | select(.class == \"$1\")] | .[0].address"
-}
+    if result.returncode != 0 or not result.stdout.strip():
+        return None
 
-launch_app() {
-    local cls="$1"
-    case "$cls" in
-        "gpt")
-            kitty --app-id gpt &
-            ;;
-        *)
-            if command -v "$cls" &> /dev/null; then
-                "$cls" &
-            else
-                notify-send "Scratchpad Error" "Could not launch '$cls'. Command not found."
-            fi
-            ;;
-    esac
-}
+    try:
+        return json.loads(result.stdout)
+    except json.JSONDecodeError:
+        return None
 
-manual_center() {
-    local addr="$1"
-    hyprctl eval "hl.dispatch(hl.dsp.window.resize({ x = 800, y = 600, relative = false, window = 'address:$addr' }))"
 
-    # 1. Get Focused Monitor Geometry (Logical position + Physical Size + Scale)
-    local mon_geom=$(hyprctl monitors -j | jq -r '.[] | select(.focused == true) | "\(.x) \(.y) \(.width) \(.height) \(.scale)"')
-    read mon_x mon_y mon_w mon_h mon_scale <<< "$mon_geom"
+def hyprctl_eval(command):
+    try:
+        subprocess.run(
+            ["hyprctl", "eval", command],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except FileNotFoundError:
+        pass
 
-    # 2. Get Window Dimensions
-    local win_geom=$(hyprctl clients -j | jq -r "[.[] | select(.address == \"$addr\")] | .[0] | \"\(.size[0]) \(.size[1])\"")
-    read win_w win_h <<< "$win_geom"
 
-    # 3. Calculate Center (Using awk for floating point math)
-    # Formula: Target = MonitorPos + (MonitorLogicalSize - WindowSize) / 2
-    local target_coords=$(awk -v mx="$mon_x" -v my="$mon_y" -v mw="$mon_w" -v mh="$mon_h" -v ms="$mon_scale" -v ww="$win_w" -v wh="$win_h" 'BEGIN {
-        mon_logical_w = mw / ms;
-        mon_logical_h = mh / ms;
-        tx = mx + (mon_logical_w - ww) / 2;
-        ty = my + (mon_logical_h - wh) / 2;
-        printf "%.0f %.0f", tx, ty;
-    }')
+def get_clients():
+    data = hyprctl_json("clients")
+    return data if isinstance(data, list) else []
 
-    read tx ty <<< "$target_coords"
 
-    # 4. Move Window
-    hyprctl eval "hl.dispatch(hl.dsp.window.move({ x = $tx, y = $ty, relative = false, window = 'address:$addr' }))"
-}
+def proc_comm(pid):
+    try:
+        with open(f"/proc/{pid}/comm", "r", encoding="utf-8") as handle:
+            return handle.read().strip()
+    except OSError:
+        return None
 
-# --- LOGIC HANDLERS ---
 
-hide_window() {
-    local cls="$1"
-    local addr=$(get_address "$cls")
-    if [ ! -z "$addr" ] && [ "$addr" != "null" ]; then
-        hyprctl eval "hl.dispatch(hl.dsp.window.move({ workspace = 'special:scratch_${cls}', follow = false, window = 'address:${addr}' }))"
-    fi
-}
+def proc_children(pid):
+    try:
+        with open(
+            f"/proc/{pid}/task/{pid}/children", "r", encoding="utf-8"
+        ) as handle:
+            return [int(value) for value in handle.read().split()]
+    except (OSError, ValueError):
+        return []
 
-launch_and_center() {
-    local cls="$1"
-    launch_app "$cls"
 
-    # Wait for window to appear
-    local max_retries=50 # 5 seconds max
-    local count=0
-    local addr="null"
-    local is_floating=""
+def descendant_process_names(pid):
+    names = []
+    stack = list(proc_children(pid))
 
-    while [ "$addr" == "null" ] || [ -z "$addr" ]; do
-        if [ "$count" -ge "$max_retries" ]; then
-            notify-send "Scratchpad Error" "Timed out waiting for $cls"
-            return 1
-        fi
-        sleep 0.1
+    while stack:
+        child_pid = stack.pop()
+        name = proc_comm(child_pid)
+        if name:
+            names.append(name)
+        stack.extend(proc_children(child_pid))
 
-        # Get full object to check floating status immediately
-        local window_json=$(hyprctl clients -j | jq -r "[.[] | select(.class == \"$cls\")] | .[0]")
-        if [ "$window_json" != "null" ]; then
-            addr=$(echo "$window_json" | jq -r ".address")
-            is_floating=$(echo "$window_json" | jq -r ".floating")
-        fi
-        ((count++))
-    done
+    return names
 
-    # Setup the new window
-    # 1. Ensure Floating (Only toggle if currently false)
-    if [ "$is_floating" == "false" ]; then
-        hyprctl eval "hl.dispatch(hl.dsp.window.float({ action = 'toggle', window = 'address:${addr}' }))"
-    fi
 
-    # 2. Center Manually (Replaces native centerwindow)
-    manual_center "$addr"
+def is_idle_kitty_terminal(window):
+    pid = window.get("pid")
+    if not isinstance(pid, int):
+        return False
 
-    # 3. Focus (Without warping cursor, relying on 'no_warps = true' in config)
-    hyprctl eval "hl.dispatch(hl.dsp.focus({ window = 'address:${addr}' }))"
-}
+    if proc_comm(pid) not in TERMINAL_NAMES:
+        return False
 
-toggle_window() {
-    local cls="$1"
+    descendants = descendant_process_names(pid)
+    if not descendants:
+        return False
 
-    # Fetch all info for the specific window as a single JSON object
-    local window_json=$(hyprctl clients -j | jq -r "[.[] | select(.class == \"$cls\")] | .[0]")
+    if any(name not in SHELL_NAMES for name in descendants):
+        return False
 
-    # 1. Check if window exists
-    if [ "$window_json" == "null" ] || [ -z "$window_json" ]; then
-        launch_and_center "$cls"
+    return True
+
+
+def close_window(window):
+    addr = window.get("address")
+    if not addr:
         return
-    fi
+    hyprctl_eval(
+        f"hl.dispatch(hl.dsp.window.close({{ window = 'address:{addr}' }}))"
+    )
 
-    # Extract details from the JSON object
-    local addr=$(echo "$window_json" | jq -r ".address")
-    local window_ws=$(echo "$window_json" | jq -r ".workspace.id")
-    local is_floating=$(echo "$window_json" | jq -r ".floating")
-    local active_ws=$(hyprctl activeworkspace -j | jq -r ".id")
 
-    # 2. Check multiple instances (warn only)
-    local count=$(hyprctl clients -j | jq "[.[] | select(.class == \"$cls\")] | length")
-    if [ "$count" -gt 1 ]; then
-        notify-send -t 800 " multiple same $cls's open"
-    fi
+def close_idle_terminals(cls):
+    closed = 0
+    for window in get_clients():
+        if window.get("class") != cls:
+            continue
+        if is_idle_kitty_terminal(window):
+            close_window(window)
+            closed += 1
+    if closed:
+        time.sleep(0.2)
+    return closed
 
-    # 3. Toggle Logic
-    if [ "$window_ws" -eq "$active_ws" ]; then
-        # On current workspace -> HIDE
-        hyprctl eval "hl.dispatch(hl.dsp.window.move({ workspace = 'special:scratch_${cls}', follow = false, window = 'address:${addr}' }))"
-    else
-        # Hidden or elsewhere -> SHOW
 
-        # Move to active workspace
-        hyprctl eval "hl.dispatch(hl.dsp.window.move({ workspace = '${active_ws}', follow = false, window = 'address:${addr}' }))"
+def first_window(cls):
+    for window in get_clients():
+        if window.get("class") == cls:
+            return window
+    return None
 
-        # Ensure it is floating
-        if [ "$is_floating" == "false" ]; then
-            hyprctl eval "hl.dispatch(hl.dsp.window.float({ action = 'toggle', window = 'address:${addr}' }))"
-        fi
 
-        # Use Manual Centering
-        manual_center "$addr"
-        hyprctl eval "hl.dispatch(hl.dsp.focus({ window = 'address:${addr}' }))"
-    fi
-}
+def get_address(cls):
+    window = first_window(cls)
+    return window.get("address") if window else None
 
-reload_window() {
-    local cls="$1"
-    # Kill all instances
-    while true; do
-        local addr=$(get_address "$cls")
-        if [ -z "$addr" ] || [ "$addr" == "null" ]; then
+
+def launch_app(cls):
+    if cls == "gpt":
+        cmd = ["kitty", "--app-id", "gpt"]
+    elif shutil.which(cls):
+        cmd = [cls]
+    else:
+        notify("Scratchpad Error", f"Could not launch '{cls}'. Command not found.")
+        return
+
+    try:
+        subprocess.Popen(
+            cmd,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    except FileNotFoundError:
+        notify("Scratchpad Error", f"Could not launch '{cls}'. Command not found.")
+
+
+def manual_center(addr):
+    hyprctl_eval(
+        f"hl.dispatch(hl.dsp.window.resize({{ x = 800, y = 600, relative = false, window = 'address:{addr}' }}))"
+    )
+
+    monitors = hyprctl_json("monitors")
+    if not isinstance(monitors, list):
+        return
+
+    monitor = next((m for m in monitors if m.get("focused") is True), None)
+    if monitor is None:
+        return
+
+    mon_x = float(monitor["x"])
+    mon_y = float(monitor["y"])
+    mon_w = float(monitor["width"])
+    mon_h = float(monitor["height"])
+    mon_scale = float(monitor["scale"])
+
+    window = next((w for w in get_clients() if w.get("address") == addr), None)
+    if window is None:
+        return
+
+    win_w = float(window["size"][0])
+    win_h = float(window["size"][1])
+
+    mon_logical_w = mon_w / mon_scale
+    mon_logical_h = mon_h / mon_scale
+    tx = mon_x + (mon_logical_w - win_w) / 2
+    ty = mon_y + (mon_logical_h - win_h) / 2
+
+    hyprctl_eval(
+        f"hl.dispatch(hl.dsp.window.move({{ x = {tx:.0f}, y = {ty:.0f}, relative = false, window = 'address:{addr}' }}))"
+    )
+
+
+def hide_window(cls):
+    addr = get_address(cls)
+    if not addr:
+        return
+
+    hyprctl_eval(
+        f"hl.dispatch(hl.dsp.window.move({{ workspace = 'special:scratch_{cls}', follow = false, window = 'address:{addr}' }}))"
+    )
+
+
+def launch_and_center(cls):
+    launch_app(cls)
+
+    max_retries = 50
+    count = 0
+    window = None
+
+    while window is None:
+        if count >= max_retries:
+            notify("Scratchpad Error", f"Timed out waiting for {cls}")
+            return False
+
+        time.sleep(0.1)
+        window = first_window(cls)
+        count += 1
+
+    addr = window.get("address")
+    if not addr:
+        return False
+
+    if window.get("floating") is False:
+        hyprctl_eval(
+            f"hl.dispatch(hl.dsp.window.float({{ action = 'toggle', window = 'address:{addr}' }}))"
+        )
+
+    manual_center(addr)
+    hyprctl_eval(
+        f"hl.dispatch(hl.dsp.focus({{ window = 'address:{addr}' }}))"
+    )
+    return True
+
+
+def workspace_fields(workspace):
+    if isinstance(workspace, dict):
+        return workspace.get("id"), workspace.get("name")
+    if isinstance(workspace, str):
+        return None, workspace
+    if isinstance(workspace, int):
+        return workspace, None
+    return None, None
+
+
+def toggle_window(cls):
+    windows = [w for w in get_clients() if w.get("class") == cls]
+    if len(windows) > 1:
+        notify(f" multiple same {cls}'s open", timeout_ms=800)
+        close_idle_terminals(cls)
+        windows = [w for w in get_clients() if w.get("class") == cls]
+
+    if not windows:
+        launch_and_center(cls)
+        return
+
+    window = windows[0]
+    addr = window["address"]
+    window_ws_id, window_ws_name = workspace_fields(window.get("workspace"))
+
+    active_workspace = hyprctl_json("activeworkspace")
+    if not isinstance(active_workspace, dict):
+        return
+
+    active_ws_id, active_ws_name = workspace_fields(active_workspace)
+
+    on_active_workspace = (
+        (window_ws_id is not None and window_ws_id == active_ws_id)
+        or (window_ws_name is not None and window_ws_name == active_ws_name)
+    )
+
+    if on_active_workspace:
+        hyprctl_eval(
+            f"hl.dispatch(hl.dsp.window.move({{ workspace = 'special:scratch_{cls}', follow = false, window = 'address:{addr}' }}))"
+        )
+        return
+
+    target_ws = active_ws_id if active_ws_id is not None else active_ws_name
+    if target_ws is None:
+        return
+
+    hyprctl_eval(
+        f"hl.dispatch(hl.dsp.window.move({{ workspace = '{target_ws}', follow = false, window = 'address:{addr}' }}))"
+    )
+
+    if window.get("floating") is False:
+        hyprctl_eval(
+            f"hl.dispatch(hl.dsp.window.float({{ action = 'toggle', window = 'address:{addr}' }}))"
+        )
+
+    manual_center(addr)
+    hyprctl_eval(
+        f"hl.dispatch(hl.dsp.focus({{ window = 'address:{addr}' }}))"
+    )
+
+
+def reload_window(cls):
+    while True:
+        addr = get_address(cls)
+        if not addr:
             break
-        fi
-        hyprctl eval "hl.dispatch(hl.dsp.window.close({ window = 'address:$addr' }))"
-        sleep 0.2
-    done
+        hyprctl_eval(
+            f"hl.dispatch(hl.dsp.window.close({{ window = 'address:{addr}' }}))"
+        )
+        time.sleep(0.2)
 
-    # Re-launch
-    launch_and_center "$cls"
-}
+    launch_and_center(cls)
 
-# --- EXECUTION ---
 
-case "$MODE" in
-    hide)
-        for cls in "${ARGS[@]}"; do
-            hide_window "$cls"
-        done
-        ;;
-    reload)
-        reload_window "$CLASS_NAME"
-        ;;
-    toggle)
-        toggle_window "$CLASS_NAME"
-        ;;
-esac
+def usage(prog):
+    print(f"Usage: {prog} [options] <class_name>")
+    print("Options:")
+    print("  -t, --toggle <class> : Toggles the window (Default behavior).")
+    print("  -r, --reload <class> : Kills (if exists) and re-launches the window.")
+    print("  -h, --hide <class>   : Hides specified windows.")
+    sys.exit(1)
+
+
+def main():
+    mode = "toggle"
+    args = []
+
+    for arg in sys.argv[1:]:
+        if arg in ("-r", "--reload"):
+            mode = "reload"
+        elif arg in ("-t", "--toggle"):
+            mode = "toggle"
+        elif arg in ("-h", "--hide"):
+            mode = "hide"
+        elif arg.startswith("-"):
+            print(f"Unknown option: {arg}")
+            usage(sys.argv[0])
+        else:
+            args.append(arg)
+
+    if not args:
+        usage(sys.argv[0])
+
+    class_name = args[0]
+
+    if mode == "hide":
+        for cls in args:
+            hide_window(cls)
+    elif mode == "reload":
+        reload_window(class_name)
+    else:
+        toggle_window(class_name)
+
+
+if __name__ == "__main__":
+    main()

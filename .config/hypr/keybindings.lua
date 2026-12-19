@@ -84,14 +84,15 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("tofi-drun --drun-launch=true"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/bin/scripts/hyprland/hyp-screen-chooser"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("~/bin/scripts/hyprland/clipboard-text"))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("~/bin/scripts/hyprland/emoji-picker"))
+-- Alt+Shift+S: Toggle Hyprsunset blue-light filter
 
 -- Power / Lock (Super + F1/F2/F3/F4)
 -- IMPORTANT: pixel-lock is X11. Use swaylock for Wayland.
-hl.bind(superMod .. " + F1", hl.dsp.exec_cmd("loginctl lock-session"))
-hl.bind(superMod .. " + F2", hl.dsp.exec_cmd("~/bin/scripts/hyprland/power-menu -l"))
+hl.bind(superMod .. " + F1", hl.dsp.exec_cmd("~/bin/scripts/hyprland/power-menu -l"))
+hl.bind(superMod .. " + F2", hl.dsp.exec_cmd("~/bin/scripts/hyprland/power-menu -s"))
 hl.bind(superMod .. " + F3", hl.dsp.exec_cmd("~/bin/scripts/hyprland/power-menu -p"))
 hl.bind(superMod .. " + F4", hl.dsp.exec_cmd("~/bin/scripts/tools/power-mode -a"))
-
+hl.bind(superMod .. " + F5", hl.dsp.exec_cmd("~/bin/scripts/hyprland/hyp-sunset-toggle"))
 -- ==========================================
 -- 4. Terminal & Apps
 -- ==========================================
