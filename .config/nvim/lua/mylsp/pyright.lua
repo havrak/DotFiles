@@ -1,22 +1,30 @@
+local venv_path = (os.getenv 'HOME' or '') .. '/.pyenv/versions/'
+
 return {
 	on_attach = function(client)
-		local fname = client.root_dir .. '/.python-version'
-		local f = io.open(fname, 'r')
-		if not f then
-			vim.notify(fname .. ' not found', vim.log.levels.WARN)
+		-- root_markers guarantees a .python-version above the buffer, but not
+		-- necessarily in root_dir itself, so search upwards
+		local fname = vim.fs.find('.python-version', {
+			path = vim.fn.expand('%:p:h'),
+			upward = true,
+			type = 'file',
+		})[1]
+		if not fname then
 			return
 		end
 
-		local env = f:read '*l'
-		local pth =
-			{ pythonPath = client.config.settings.python.venvPath .. env .. '/bin/python', venv = env }
-		f:close()
-		if client.settings then
-			client.settings.python = vim.tbl_deep_extend('force', client.settings.python, pth)
-		else
-			client.config.settings =
-				vim.tbl_deep_extend('force', client.config.settings, { python = pth })
+		local ok, env = pcall(vim.fn.readfile, fname)
+		env = ok and type(env) == 'table' and vim.trim(env[1] or '') or ''
+		if env == '' then
+			return
 		end
+
+		local python = {
+			pythonPath = venv_path .. env .. '/bin/python',
+			venv = env,
+		}
+		local settings = (client.settings or client.config.settings) or {}
+		settings.python = vim.tbl_deep_extend('force', settings.python or {}, python)
 	end,
 	root_markers = { '.python-version' },
 	settings = {
@@ -30,7 +38,7 @@ return {
 				useLibraryCodeForTypes = true,
 				typeCheckingMode = 'basic',
 			},
-			venvPath = os.getenv 'HOME' .. '/.pyenv/versions/',
+			venvPath = venv_path,
 		},
 	},
 }

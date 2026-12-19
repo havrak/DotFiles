@@ -37,22 +37,33 @@ function M.config()
 	vim.cmd("hi COOL	term=bold guibg=#2196F3 guifg=white  ctermbg=blue	ctermfg=white")
 	vim.cmd("hi FAV		term=bold	guibg=#EC407A guifg=white ctermbg=red ctermfg=white")
 
+	-- our own match IDs, tracked per window, so we never clear matches added by
+	-- plugins / the user (vim.fn.clearmatches() would wipe all of them)
+	local match_ids = {}
+
 	local function setup_highlights()
-		vim.fn.clearmatches()
-		vim.fn.matchadd("TODO", "TODO")
-		vim.fn.matchadd("WARN", "OUTDATED")
-		vim.fn.matchadd("WARN", "DELETE")
-		vim.fn.matchadd("WARN", "WARN")
-		vim.fn.matchadd("INFO", "INFO")
-		vim.fn.matchadd("INFO", "OPTIONAL")
-		vim.fn.matchadd("INFO", "DONE")
-		vim.fn.matchadd("COOL", "COOL")
-		vim.fn.matchadd("FAV", "FAV")
+		local win = vim.api.nvim_get_current_win()
+		for _, id in ipairs(match_ids[win] or {}) do
+			pcall(vim.fn.matchdelete, id)
+		end
+		match_ids[win] = {}
+		local function add(group, pattern)
+			local id = vim.fn.matchadd(group, pattern)
+			if id > 0 then
+				table.insert(match_ids[win], id)
+			end
+		end
+		-- word-anchored so e.g. "WARN" does not hit "WARNING" or "TODOS"
+		add("WARN", [[\<\(OUTDATED\|DELETE\|WARN\)\>]])
+		add("INFO", [[\<\(INFO\|OPTIONAL\|DONE\)\>]])
+		add("TODO", [[\<TODO\>]])
+		add("COOL", [[\<COOL\>]])
+		add("FAV", [[\<FAV\>]])
 	end
 
 	setup_highlights()
 
-	local highlight_group = vim.api.nvim_create_augroup("Highlights", {})
+	local highlight_group = vim.api.nvim_create_augroup("Highlights", { clear = true })
 
 	vim.api.nvim_create_autocmd("WinEnter", {
 		group = highlight_group,

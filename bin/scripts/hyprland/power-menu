@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 if [ $# != 1 ]; then
 	echo "Must enter one flag"
 	exit
@@ -40,8 +40,7 @@ case "$1" in
 				;;
 			"logoff")
 				if [ $(printf "no\\nyes" | $confirm_cmd) == "yes" ]; then
-					bspc quit
-					hyprctl eval "hl.dispatch('exit')"
+					hyprshutdown
 				fi
 				;;
 		esac

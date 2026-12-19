@@ -61,7 +61,6 @@ function M.config()
 		TabNine = " 𝟗 ",
 	}
 
-	vim.o.completeopt = "menu,menuone,noselect"
 	local cmp = require("cmp")
 	local luasnip = require("luasnip")
 
@@ -190,7 +189,6 @@ function M.config()
 		completion = {
 			keyword_length = 2, --[[ autocomplete = false ]]
 		},
-		performance = { max_view_entries = 50, throttle = 1, fetching_timeout = 1 },
 		window = {
 			completion = { col_offset = -3, side_padding = 0 },
 			documentation = { border = "rounded", winhighlight = "" },
@@ -200,15 +198,8 @@ function M.config()
 		sources = { src.path, src.lsp, src.snip, src.signature, src.buf },
 	})
 
-	cmp.setup.filetype({ "markdown", "text", "tex", "vimwiki" }, {
-		sources = {
-			src.path,
-			src.font,
-			src.latex,
-			src.buf
-		},
-	})
-	cmp.setup.filetype({ "lua" }, { sources = { src.path, src.lsp, src.font } })
+	cmp.setup.filetype({ "tex" }, { sources = { src.path, src.font, src.latex, src.buf }})
+	cmp.setup.filetype({ "lua" }, { sources = { src.path, src.lsp, src.font }})
 
 	cmp.setup.cmdline(":", { sources = { { name = "cmdline", group_index = 0 }, src.path, src.latex, src.buf } })
 	cmp.setup.cmdline("/", { sources = { src.latex, src.buf } })

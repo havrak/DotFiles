@@ -3,7 +3,7 @@ local macros_group = vim.api.nvim_create_augroup('Macros group', { clear = true 
 
 vim.api.nvim_create_autocmd("FileType", {
 	group = macros_group,
-	pattern = "tex",
+	pattern = { "tex", "plaintex" },
 	callback = function()
 		vim.keymap.set('i', ',,', '\\')
 		vim.keymap.set('i', ',.', '$$<Esc>i')

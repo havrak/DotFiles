@@ -5,11 +5,9 @@ vim.api.nvim_create_autocmd("FileType", {
 	command = "setlocal formatoptions-=c formatoptions-=r formatoptions-=o",
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-	group = general_settings_group,
-	pattern = "plaintex",
-	command = "set filetype=tex",
-})
+-- NOTE: `plaintex` (Vim's minimal-LaTeX filetype) is intentionally left alone;
+-- the latex macros below are registered for both tex and plaintex.
+
 
 vim.api.nvim_create_autocmd("FileType", {
 	group = general_settings_group,
@@ -17,42 +15,35 @@ vim.api.nvim_create_autocmd("FileType", {
 	command = "setlocal textwidth=0",
 })
 
+local no_strip_fts = { markdown = true }
+
 vim.api.nvim_create_autocmd("BufWritePre", {
 	group = general_settings_group,
 	callback = function()
+		if no_strip_fts[vim.bo.filetype] then
+			return
+		end
 		local view = vim.fn.winsaveview()
 		vim.cmd([[keeppatterns %s/\s\+$//e]])
 		vim.fn.winrestview(view)
 	end,
 })
 
--- vim.api.nvim_create_autocmd("TextYankPost", {
--- 	group = general_settings_group,
--- 	callback = function() require'vim.highlight'.on_yank {higroup = "Search", timeout = 50} end,
--- })
-
 vim.api.nvim_create_autocmd("InsertEnter", {
 	group = general_settings_group,
 	command = "normal! zz",
 })
 
-vim.api.nvim_create_autocmd("VimLeave", {
+vim.api.nvim_create_autocmd("VimLeavePre", {
 	group = general_settings_group,
-	pattern = "*.tex",
-	command = "!texclear %",
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-	group = general_settings_group,
-	pattern = { "wiki", "vimwiki" },
 	callback = function()
-		vim.g.copilot_enabled = false
-
-		vim.keymap.set("v", "<leader>t", ":'<,'>! tr -s \" \" | column -t -s '|' -o '|'<CR>", {
-			noremap = true,
-			silent = true,
-			desc = "Format: Align table columns",
-		})
+		local fname = vim.api.nvim_buf_get_name(0)
+		if fname == "" or vim.bo.filetype ~= "tex" then
+			return
+		end
+		if vim.fn.executable("texclear") == 1 then
+			vim.system({ "texclear", fname }):wait()
+		end
 	end,
 })
 
@@ -60,22 +51,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	group = general_settings_group,
 	pattern = { "typst" },
 	callback = function(args)
-		local opts = { buffer = args.buf, noremap = true, silent = true }
-		vim.keymap.set(
-			"n",
-			"<leader>p",
-			"<Cmd>TypstPreview<CR>",
-			vim.tbl_extend("force", opts, { desc = "Typst: Live Preview" })
-		)
-
-		vim.keymap.set("n", "<leader>c", function()
-			vim.cmd("w!")
-			vim.cmd("!tinymist compile %")
-		end, vim.tbl_extend("force", opts, { desc = "Typst: Compile PDF" }))
-
-		vim.keymap.set("n", "F", function()
-			vim.lsp.buf.format({ async = true })
-		end, vim.tbl_extend("force", opts, { desc = "LSP: Format Typst" }))
+		vim.bo[args.buf].commentstring = "// %s"
 	end,
 })
 

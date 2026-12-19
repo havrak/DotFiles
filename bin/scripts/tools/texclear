@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 # Clears the build files of a LaTeX/XeLaTeX build.
 

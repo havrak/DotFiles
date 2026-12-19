@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 # Detect Session
 if [ "$XDG_SESSION_TYPE" = "wayland" ]; then

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 if [ "$1" == "-a" ]; then
     MENU_CMD=""
     if [ "$XDG_SESSION_TYPE" == "wayland" ]; then

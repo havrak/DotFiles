@@ -1,13 +1,9 @@
 local M = {}
 vim.diagnostic.config({
 	virtual_text = false,
-	signs = true,
 	underline = true,
 	update_in_insert = false,
 	severity_sort = true,
-	float = { focusable = false, border = "rounded", source = "if_many" },
-})
-vim.diagnostic.config({
 	signs = {
 		text = {
 			[vim.diagnostic.severity.ERROR] = "",
@@ -16,6 +12,7 @@ vim.diagnostic.config({
 			[vim.diagnostic.severity.INFO] = "",
 		},
 	},
+	float = { focusable = false, border = "rounded", source = "if_many" },
 })
 
 vim.lsp.config(
@@ -26,13 +23,10 @@ vim.lsp.config(
 
 local function setup(server, opts)
 	opts = type(opts) == "table" and opts or require("mylsp." .. (opts or server))
-	if not server then
-		return opts
-	end
 
 	local on_attach = opts.on_attach
 	opts.on_attach = function(client, bufnr)
-		vim.bo.formatoptions = "tcqjl1"
+		vim.bo[bufnr].formatoptions = "tcqjl1"
 		-- custom settings for dynamic capability override
 
 		-- if client.name == "tinymist" then
@@ -97,9 +91,11 @@ end)
 vim.keymap.set("i", "<A-I>", function()
 	vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 end)
-vim.keymap.set({ "n", "i" }, "<C-i>", vim.lsp.buf.document_highlight)
-vim.keymap.set({ "n", "i" }, "<C-S-I>", vim.lsp.buf.clear_references)
-vim.keymap.set({ "n", "i" }, "<c-space>", vim.lsp.buf.code_action)
-vim.keymap.set({ "n", "i" }, "<C-a>", vim.lsp.buf.rename)
+-- normal-mode only: in insert mode <C-i> is <Tab>, <C-a> inserts last-inserted
+-- text, and <C-Space> is cmp's completion trigger (see plugins/cmp.lua)
+vim.keymap.set("n", "<C-i>", vim.lsp.buf.document_highlight)
+vim.keymap.set("n", "<C-S-I>", vim.lsp.buf.clear_references)
+vim.keymap.set("n", "<c-space>", vim.lsp.buf.code_action)
+vim.keymap.set("n", "<C-a>", vim.lsp.buf.rename)
 
 return M

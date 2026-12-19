@@ -56,12 +56,9 @@ vim.keymap.set('n', '<leader>c', function()
 end, { silent = true })
 
 -- autocmd BufEnter *.wiki nnoremap <leader>c :Vimwiki2HTML<CR>
-vim.keymap.set('n', '<leader>p', '<Cmd>!opout "%"<CR>', { silent = true })
-
--- " Copy selected text to system clipboard
-vim.keymap.set('n', 'y', '"+y <Cmd>@*=@+<CR>', { silent = true })
-vim.keymap.set('n', 'x', '"+x <Cmd>@*=@+<CR>', { silent = true })
-vim.keymap.set('n', 'p', '"+P', { silent = true })
+vim.keymap.set('n', '<leader>p', function()
+	require('opout').open()
+end, { silent = true })
 
 -- Navigating with guides
 vim.keymap.set({'i', 'n', 'v'}, '<C-w>', '<Esc>/<++><Enter>"_c4l')

@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 DATA_DIR="${DATA_DIR:-${HOME}/.config/open-webui/data}"
 KEY_FILE="${DATA_DIR}/secret_key"
 

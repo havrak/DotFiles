@@ -143,9 +143,7 @@ hl.window_rule({ name = "matlab-title-float", match = { title = "^(.*)(MATLAB)(.
 hl.window_rule({ name = "matlab-figure-float", match = { title = "^(.*)(Figure)(.*)$" }, float = true })
 hl.window_rule({ name = "matlab-class-title-float", match = { class = "^(MATLAB)$", title = "^(.*)$" }, float = true })
 
-hl.window_rule({ name = "zathura-tile", match = { class = "^(Zathura)$" }, tile = true })
 hl.window_rule({ name = "sxiv-tile", match = { class = "^(Sxiv)$" }, tile = true })
-hl.window_rule({ name = "ueberzugpp-noanim", match = { class = "^(ueberzugpp.*)$" }, no_anim = true })
 
 -- ==========================================
 -- Load Bindings

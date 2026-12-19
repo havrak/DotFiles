@@ -305,7 +305,7 @@ def main():
     choice = sys.argv[1] if len(sys.argv) > 1 else ""
     if not choice and layouts:
         try:
-            res = subprocess.run("echo '" + "\n".join(layouts + ['|restore|']) + "' | tofi --prompt-text 'Monitor Setup'", shell=True, stdout=subprocess.PIPE)
+            res = subprocess.run("echo '" + "\n".join(layouts) + "' | tofi --prompt-text 'Monitor Setup'", shell=True, stdout=subprocess.PIPE)
             choice = res.stdout.decode("utf-8").strip()
         except Exception: pass
     if choice == "|restore|": restore_state(mgr)

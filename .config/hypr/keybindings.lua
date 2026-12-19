@@ -6,6 +6,18 @@ local mainMod  = "ALT"
 local superMod = "SUPER"
 
 -- ==========================================
+-- Helpers
+-- ==========================================
+
+local function start_and_notify(prog)
+    local label = prog:sub(1, 1):upper() .. prog:sub(2)
+    return hl.dsp.exec_cmd(string.format(
+        'prog=$(which %s); notify-send -t 500 " Starting %s" && setsid -f "$prog"',
+        prog, label
+    ))
+end
+
+-- ==========================================
 -- 1. Window Manipulation
 -- ==========================================
 
@@ -91,11 +103,11 @@ hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd("kitty -e htop"))
 hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("kitty -e nvim $HOME/dox/other/index.md"))
 
 -- GUI Apps
-hl.bind(superMod .. " + F", hl.dsp.exec_cmd("start-and-notify firefox"))
-hl.bind(superMod .. " + S", hl.dsp.exec_cmd("start-and-notify spotify"))
-hl.bind(superMod .. " + P", hl.dsp.exec_cmd("start-and-notify pavucontrol"))
-hl.bind(superMod .. " + K", hl.dsp.exec_cmd("start-and-notify keepassxc"))
-hl.bind(superMod .. " + Q", hl.dsp.exec_cmd("start-and-notify qalculate-qt"))
+hl.bind(superMod .. " + F", start_and_notify("firefox"))
+hl.bind(superMod .. " + S", start_and_notify("spotify"))
+hl.bind(superMod .. " + P", start_and_notify("pavucontrol"))
+hl.bind(superMod .. " + K", start_and_notify("keepassxc"))
+hl.bind(superMod .. " + Q", start_and_notify("qalculate-qt"))
 
 -- ==========================================
 -- 5. Scratchpads

@@ -161,9 +161,6 @@ xorg-xprop
 xterm
 xwallpaper
 yt-dlp
-zathura
-zathura-djvu
-zathura-pdf-poppler
 zip
 
 AUR:

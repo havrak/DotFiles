@@ -3,53 +3,56 @@
 WALL1="$HOME/bin/scripts/files/wall1.png"
 WALL2="$HOME/bin/scripts/files/wall2.png"
 
-if [ ! -z "$1" ]; then
-    if [ "$XDG_SESSION_TYPE" == "wayland" ]; then
-        MONITOR_COUNT=$(hyprctl monitors | grep "Monitor" | wc -l)
-        MENU_CMD='tofi  --prompt-text="Monitor"'
-    else
-        MONITOR_COUNT=$(xrandr | grep " connected" | wc -l)
-        MENU_CMD='dmenu -i -p "Select monitor for wallpaper"'
-    fi
-    if [ "$MONITOR_COUNT" -gt "1" ]; then
-        CHOICE=$(printf "both\n1st\n2nd" | eval "$MENU_CMD")
+# Currently connected/active Hyprland outputs
+mapfile -t MONITORS < <(hyprctl monitors | awk '$1 == "Monitor" {print $2}')
+MONITOR_COUNT=${#MONITORS[@]}
 
-        case "$CHOICE" in
-            "both")
-                cp "$1" "$WALL1" && cp "$1" "$WALL2" && notify-send -i "$WALL1" "Both wallpapers changed."
-                ;;
-            "1st")
-                cp "$1" "$WALL1" && notify-send -i "$WALL1" "1st wallpaper changed."
-                ;;
-            "2nd")
-                cp "$1" "$WALL2" && notify-send -i "$WALL2" "2nd wallpaper changed."
-                ;;
-        esac
-    else
-        cp "$1" "$WALL1" && notify-send -i "$WALL1" "Wallpaper changed."
+if [ -n "$1" ]; then
+		MENU_CMD='tofi --prompt-text="Monitor"'
+
+		if [ "$MONITOR_COUNT" -gt 1 ]; then
+				CHOICE=$(printf "both\nprimary\nsecondary" | eval "$MENU_CMD")
+
+				case "$CHOICE" in
+						"both")
+								cp "$1" "$WALL1" && cp "$1" "$WALL2" &&
+										notify-send -i "$WALL1" "Both wallpapers changed."
+								;;
+						"primary")
+								cp "$1" "$WALL1" &&
+										notify-send -i "$WALL1" "primary wallpaper changed."
+								;;
+						"secondary")
+								cp "$1" "$WALL2" &&
+										notify-send -i "$WALL2" "secondary wallpaper changed."
+								;;
+				esac
+		else
+				cp "$1" "$WALL1" &&
+						notify-send -i "$WALL1" "Wallpaper changed."
 				WALL2=$WALL1
-    fi
+		fi
 fi
 
 # --- Apply Wallpaper ---
-if [ "$XDG_SESSION_TYPE" == "wayland" ]; then
-    killall swaybg 2>/dev/null
-    echo "Setting wallpaper"
+killall swaybg 2>/dev/null
+echo "Setting wallpaper"
 
-    swaybg -o eDP-1 -m fill -i "$WALL1" \
-           -o eDP-2 -m fill -i "$WALL1" \
-           -o DP-1 -m fill -i "$WALL2" \
-           -o DP-2 -m fill -i "$WALL2" \
-           -o HDMI-A-1 -m fill -i "$WALL2" \
-           -o HDMI-A-2 -m fill -i "$WALL2" &
-else
-    xwallpaper \
-        --output eDP-1 --zoom "$WALL1" \
-        --output DP-1  --zoom "$WALL2" \
-        --output HDMI-1  --zoom "$WALL2" \
-        --output HDMI-2  --zoom "$WALL2" \
-        --output eDP1 --zoom "$WALL1"  \
-        --output DP1  --zoom "$WALL2" \
-        --output HDMI1  --zoom "$WALL2" \
-        --output HDMI2  --zoom "$WALL2" 2> /dev/null
+SWAYBG_ARGS=()
+
+for monitor in "${MONITORS[@]}"; do
+		case "$monitor" in
+				eDP-*)
+						WALLPAPER="$WALL1"
+						;;
+				*)
+						WALLPAPER="$WALL2"
+						;;
+		esac
+
+		SWAYBG_ARGS+=(-o "$monitor" -m fill -i "$WALLPAPER")
+done
+
+if [ "${#SWAYBG_ARGS[@]}" -gt 0 ]; then
+		swaybg "${SWAYBG_ARGS[@]}" &
 fi

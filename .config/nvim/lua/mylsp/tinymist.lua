@@ -10,7 +10,10 @@ return {
         formatterMode = "typstyle",
         semanticTokens = "disable",
 
-        -- Disables memory compilation on typing; compiles only on file save
+        -- Report compilation status in the LSP. Note this is NOT what controls
+        -- in-memory compilation on typing: `exportPdf` above and
+        -- `preview.refresh` below are both "onSave", so nothing is compiled
+        -- (or exported) until you save.
         compileStatus = "enable",
 
         -- Preview configuration
