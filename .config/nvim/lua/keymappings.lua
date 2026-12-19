@@ -57,7 +57,7 @@ end, { silent = true })
 
 -- autocmd BufEnter *.wiki nnoremap <leader>c :Vimwiki2HTML<CR>
 vim.keymap.set('n', '<leader>p', function()
-	require('opout').open()
+	require('functions.opout').open()
 end, { silent = true })
 
 -- Navigating with guides

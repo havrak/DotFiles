@@ -4,7 +4,7 @@ import re
 import os
 
 def vim_escape(s):
-    for ch in '.^$~[]\\/':
+    for ch in '.^$~[]*\\/':
         s = s.replace(ch, '\\' + ch)
     return s
 

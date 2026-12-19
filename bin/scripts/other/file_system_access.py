@@ -1,3 +1,4 @@
+
 """
 Open WebUI Tool: scoped read/search/patch access to technical codebases, any number
 of projects, one tool registration, Linux and Windows.
@@ -52,6 +53,7 @@ import os
 import platform
 import re
 import subprocess
+import time
 from pathlib import Path
 
 # --------------------------------------------------------------------------- #
@@ -60,8 +62,8 @@ from pathlib import Path
 
 # Used only when a call omits `project` entirely, keyed by platform.system().
 DEFAULT_PROJECT_ROOTS = {
-    "Linux": "/home/havrak/prog/projects/diploma-thesis",
-    "Windows": r"C:\Users\kryst\Documents\Thesis",
+    "Linux": "/home/havrak/",
+    "Windows": r"C:\Users\kryst",
 }
 
 DEFAULT_DENY_DIRS = [
@@ -89,6 +91,12 @@ DEFAULT_DENY_DIRS = [
     "Result",
     "Cache",
     "Temp",
+    ".ssh",
+    ".cache",
+    ".gnupg",
+    ".aws",
+    ".kube",
+    ".password-store",
 ]
 
 DEFAULT_DENY_GLOBS = [
@@ -122,10 +130,22 @@ DEFAULT_DENY_GLOBS = [
     "*.dylib",
     "*.slxc",
     "*.asv",
+    "id_rsa",
+    "id_rsa.*",
+    "id_ed25519",
+    "id_ed25519.*",
+    "*.pem",
+    "*.key",
+    "*.p12",
+    "*.pfx",
+    ".netrc",
+    ".git-credentials",
+    "known_hosts",
 ]
 
 # Extensions that search() will read. CSV deliberately excluded: data, not source.
 SEARCHABLE_EXT = {
+    ".lua",
     ".m",
     ".py",
     ".md",
@@ -139,6 +159,7 @@ SEARCHABLE_EXT = {
     ".typ",
     ".sty",
     ".cls",
+    ".cvs",
     ".c",
     ".h",
     ".cpp",
@@ -157,6 +178,10 @@ SEARCHABLE_EXT = {
 MAX_READ_CHARS = 40000
 MAX_SEARCH_HITS = 80
 MAX_DIFF_CHARS = 20000
+MAX_SEARCH_SECONDS = 10.0    # wall-clock budget for the reading phase
+PREFLIGHT_SECONDS = 2.0      # budget for the cheap pre-count walk
+MAX_PREFILTER_FILES = 50     # N: candidate files above which recursion is refused
+TIMEOUT_CHECK_EVERY = 4096   # lines between deadline re-checks inside one file
 
 # Default cap for mode="hunks". A hunk summary is a few hundred chars per file;
 # this is only a guard against a pathological tree-wide reformat.
@@ -309,6 +334,97 @@ def _root_banner(root: Path, how: str) -> str:
     return f"[root: {root}  |  os: {_os_key()}  |  {how}]"
 
 
+def _glob_to_regex(glob: str) -> str:
+    """
+    Translate a relative-POSIX glob into a regex body.
+
+    '**/' -> zero or more leading directory levels, so '**/*.py' also matches 'x.py'
+    '**'  -> anything, including '/',  so 'tests/**' covers the whole subtree
+    '*'   -> anything except '/'       (stays inside one path segment)
+    '?'   -> one char except '/'
+    """
+    pat = re.escape(glob.replace("\\", "/"))
+    pat = pat.replace(r"\*\*/", r"(?:.*/)?")
+    pat = pat.replace(r"\*\*", r".*")
+    pat = pat.replace(r"\*", r"[^/]*")
+    pat = pat.replace(r"\?", r"[^/]")
+    return pat + r"\Z"
+
+
+def _glob_match(glob: str, rel_posix: str) -> bool:
+    """
+    Case-insensitive glob match of `rel_posix` (a file path relative to the project
+    root, forward slashes) against `glob`.
+
+    Backwards compatible with the old filename-only behaviour: a glob with no
+    separator is matched against the basename only, so '*.py' still means 'any .py
+    file at any depth'. A glob containing '/' is matched against the whole relative
+    path, which is what makes folder patterns work: 'src/*.py', '**/test_*.py',
+    'tests/**'.
+    """
+    g = glob.strip().replace("\\", "/").lower()
+    while g.startswith("./"):
+        g = g[2:]
+    if not g:
+        return True
+    rel = rel_posix.replace("\\", "/").lower()
+    if "/" not in g:
+        return fnmatch.fnmatchcase(rel.rsplit("/", 1)[-1], g)
+    return re.match(_glob_to_regex(g), rel) is not None
+
+def _candidate_files(
+    root: Path, base: Path, depth: int, glob: str, deadline: float, cap: int
+) -> tuple[list[Path], bool, bool]:
+    """
+    List the files a search would touch WITHOUT opening (or even stat-ing) any.
+
+    Returns (files, over_cap, timed_out). The walk aborts the moment `cap` files are
+    exceeded, so an over-cap tree costs a few dozen directory entries instead of a
+    full recursive traversal. `timed_out` means the deadline expired mid-walk, which
+    the caller treats like over_cap: the tree is too big to recurse into.
+    """
+    found: list[Path] = []
+    timed_out = False
+    for dirpath, dirnames, filenames in os.walk(base):
+        if time.monotonic() > deadline:
+            timed_out = True
+            break
+        d = Path(dirpath)
+        level = len(d.relative_to(base).parts)
+        if depth and level >= depth - 1:      # depth=1 -> root files only
+            dirnames[:] = []
+        else:
+            dirnames[:] = [n for n in dirnames if not _is_denied(d / n, root)]
+        dirnames.sort()
+        for fn in sorted(filenames):
+            fpath = d / fn
+            if _is_denied(fpath, root):
+                continue
+            rel = fpath.relative_to(root).as_posix()
+            if glob and not _glob_match(glob, rel):
+                continue
+            if fpath.suffix.lower() not in SEARCHABLE_EXT:
+                continue
+            found.append(fpath)
+            if len(found) > cap:
+                return found, True, timed_out
+    return found, False, timed_out
+
+
+def _subdir_hint(root: Path, base: Path, limit: int = 12) -> str:
+    """Immediate subdirectory names, so the model can retry with path=<one of these>."""
+    try:
+        names = sorted(
+            p.name for p in base.iterdir() if p.is_dir() and not _is_denied(p, root)
+        )
+    except OSError:
+        return ""
+    if not names:
+        return ""
+    shown = ", ".join(f"'{n}'" for n in names[:limit])
+    more = f" (+{len(names) - limit} more)" if len(names) > limit else ""
+    return shown + more
+
 _PROJECT_DOC = (
     "One absolute path, or several absolute paths for different machines separated "
     "by commas, e.g. "
@@ -418,7 +534,7 @@ class Tools:
 
     # -- tool 1: inspect --------------------------------------------------- #
 
-    def project_root(self, project: str = "") -> str:
+    async def project_root(self, project: str = "") -> str:
         f"""
         Report which candidate path is valid here, and whether it is a git repo.
 
@@ -466,7 +582,7 @@ class Tools:
 
     # -- tool 2: the staleness detector ------------------------------------ #
 
-    def project_state(
+    async def project_state(
         self,
         project: str = "",
         mode: str = "hunks",
@@ -592,7 +708,7 @@ class Tools:
 
     # -- tool 3: navigation ------------------------------------------------ #
 
-    def list_dir(self, project: str = "", path: str = ".", depth: int = 2) -> str:
+    async def list_dir(self, project: str = "", path: str = ".", depth: int = 2) -> str:
         """
         List a project directory tree, skipping large data and build directories.
 
@@ -646,7 +762,7 @@ class Tools:
 
     # -- tool 4: reading --------------------------------------------------- #
 
-    def read_file(
+    async def read_file(
         self, path: str, project: str = "", start_line: int = 1, end_line: int = 0
     ) -> str:
         """
@@ -707,81 +823,198 @@ class Tools:
         glob: str = "",
         max_hits: int = MAX_SEARCH_HITS,
         case_sensitive: bool = False,
+        path: str = "",
+        depth: int = 0,
     ) -> str:
         """
-        Search file contents with a regular expression.
+        Recursively search file contents with a regular expression.
 
         The cheapest way to locate an identifier. Use it before read_file whenever
         you do not already know the line number.
 
+        SAFETY RAILS - a recursive search is never allowed to run unbounded:
+          * If more than MAX_PREFILTER_FILES (=50) files would be searched below
+            `path`, the recursive walk is REFUSED. Only the current directory is
+            searched instead, and a NOTICE line says so. Do not argue with the
+            NOTICE: re-run with path=<subdir> naming the branch you actually need.
+          * If the current directory alone has more than 50 matching files, all of
+            them are searched anyway.
+          * The whole call is time-boxed to MAX_SEARCH_SECONDS (=10s). On timeout
+            you get the partial hits plus a NOTICE saying results are INCOMPLETE.
+
         :param pattern: Python-style regular expression, e.g. "def .*reflection".
         :param project: {_PROJECT_DOC}
-        :param glob: Optional filename filter, e.g. "*.m" or "*.py".
-        :param max_hits: Maximum matching lines to return (default 80).
+        :param glob: Filename or path filter, matched case-insensitively.
+            - No separator: matched against the FILENAME only, at any depth,
+              e.g. "*.m", "*.lua".
+            - With "/": matched against the path relative to the project root, so
+              folder patterns work: "src/*.py", "**/*.py", "**/test_*.py",
+              "tests/**". "*" and "?" stay inside one directory level; "**" crosses.
+            The deny-list still applies: excluded extensions (*.csv, *.mat, ...)
+            are never searched even if the glob matches them.
+        :param max_hits: Maximum matching lines to return (default 80, capped 500).
         :param case_sensitive: Default false.
+        :param path: Subdirectory to search under, relative to the project root.
+                     Default "" = the project root. Prefer naming a subdirectory
+                     over searching everything.
+        :param depth: How many levels to descend below `path`.
+                      0 = no limit (default), 1 = files directly in `path` only,
+                      2 = `path` plus its immediate subdirectories, and so on.
         :return: matching lines as path:line: text, or a message if none found.
+                 Paths are always relative to the PROJECT ROOT, even when `path`
+                 scopes the search. A trailing line reports files/lines/second/
+                 scope, which is the cheapest way to tell a miss from a cut-off.
         """
         try:
             root, how, _ = _resolve_root(project)
-        except RuntimeError as exc:
+            base = _safe_join(root, path) if path.strip() else root
+        except (RuntimeError, ValueError) as exc:
             return f"ERROR: {exc}"
+
+        if not base.is_dir():
+            return f"ERROR: '{path}' is not a directory in {root}."
+
+        # _is_denied() only inspects a path's PARENTS, so a deny-listed target
+        # directory (e.g. path="data") would otherwise be walked in full.
+        for part in base.relative_to(root).parts:
+            if any(
+                fnmatch.fnmatch(part.lower(), d.lower()) for d in DEFAULT_DENY_DIRS
+            ):
+                return (
+                    f"ERROR: '{path}' is deny-listed (large data or build directory). "
+                    "Search a source directory instead."
+                )
 
         try:
             rx = re.compile(pattern, 0 if case_sensitive else re.IGNORECASE)
         except re.error as exc:
             return f"ERROR: invalid regex '{pattern}': {exc}"
 
+        try:
+            max_hits = max(1, min(int(max_hits), 500))
+            depth = max(0, int(depth))
+        except (TypeError, ValueError):
+            return "ERROR: max_hits and depth must be integers."
+
+        started = time.monotonic()
+        notice = ""
+
+        # --- rail 1: pre-count before reading a single byte --------------- #
+        was_recursive = depth != 1
+        candidates, over_cap, pre_timed_out = _candidate_files(
+            root,
+            base,
+            depth,
+            glob,
+            started + PREFLIGHT_SECONDS,
+            MAX_PREFILTER_FILES,
+        )
+        depth_forced = over_cap or pre_timed_out
+
+        if depth_forced:
+            # Too big to recurse: collapse to the current directory and take
+            # whatever is there. cap=1_000_000 = "search them all" - the 10s
+            # deadline, not the cap, is the limiter for this pass.
+            depth = 1
+            candidates, _, _ = _candidate_files(
+                root,
+                base,
+                1,
+                glob,
+                time.monotonic() + PREFLIGHT_SECONDS,
+                1_000_000,
+            )
+            if was_recursive:
+                notice += (
+                    f"NOTICE: '{path or '.'}' has more than {MAX_PREFILTER_FILES} "
+                    "searchable files below it, so the recursive walk was REFUSED "
+                    f"and only the current directory was searched "
+                    f"({len(candidates)} files). Re-run with path=<subdir> to search "
+                    "one branch on purpose.\n"
+                )
+            else:
+                notice += (
+                    f"NOTICE: the current directory alone has more than "
+                    f"{MAX_PREFILTER_FILES} searchable files; all "
+                    f"{len(candidates)} were searched. Add a glob= like '*.lua' to "
+                    "cut this down.\n"
+                )
+            subdirs = _subdir_hint(root, base)
+            if subdirs:
+                notice += f"  -> Subdirectories here: {subdirs}\n"
+
+        candidates.sort(key=lambda p: p.relative_to(root).as_posix())
+
+        # --- the reading phase, hard-capped by the wall clock ------------- #
+        deadline = time.monotonic() + MAX_SEARCH_SECONDS
         hits: list[str] = []
         scanned = 0
+        files_scanned = 0
+        timed_out = False
 
-        for dirpath, dirnames, filenames in os.walk(root):
-            d = Path(dirpath)
-            dirnames[:] = [n for n in dirnames if not _is_denied(d / n, root)]
-            for fn in filenames:
-                fpath = d / fn
-                if _is_denied(fpath, root):
+        for fpath in candidates:
+            if time.monotonic() > deadline:
+                timed_out = True
+                break
+            rel = fpath.relative_to(root).as_posix()
+            try:
+                if fpath.stat().st_size > 2_000_000:
                     continue
-                if glob and not fnmatch.fnmatch(fn.lower(), glob.lower()):
-                    continue
-                if fpath.suffix.lower() not in SEARCHABLE_EXT:
-                    continue
-                try:
-                    if fpath.stat().st_size > 2_000_000:
-                        continue
-                    with fpath.open("r", encoding="utf-8", errors="replace") as fh:
-                        for n, line in enumerate(fh, 1):
-                            scanned += 1
-                            if rx.search(line):
-                                rel = fpath.relative_to(root)
-                                hits.append(f"{rel}:{n}: {line.rstrip()[:300]}")
-                                if len(hits) >= max_hits:
-                                    break
-                except (OSError, UnicodeError):
-                    continue
-                if len(hits) >= max_hits:
-                    break
-            if len(hits) >= max_hits:
+                files_scanned += 1
+                with fpath.open("r", encoding="utf-8", errors="replace") as fh:
+                    for n, line in enumerate(fh, 1):
+                        scanned += 1
+                        if (
+                            scanned % TIMEOUT_CHECK_EVERY == 0
+                            and time.monotonic() > deadline
+                        ):
+                            timed_out = True
+                            break
+                        if rx.search(line):
+                            hits.append(f"{rel}:{n}: {line.rstrip()[:300]}")
+                            if len(hits) >= max_hits:
+                                break
+            except (OSError, UnicodeError):
+                continue
+            if timed_out or len(hits) >= max_hits:
                 break
 
-        banner = _root_banner(root, how)
-        if not hits:
-            return (
-                f"{banner}\nNo matches for /{pattern}/ (glob={glob or '*'}, "
-                f"{scanned} lines scanned)."
+        elapsed = time.monotonic() - started
+        if timed_out:
+            notice += (
+                f"NOTICE: search TIMED OUT after {elapsed:.1f}s "
+                f"({MAX_SEARCH_SECONDS:.0f}s budget) - results are INCOMPLETE. "
+                "Scope with path=, depth=1, or a tighter glob/pattern.\n"
             )
+
+        banner = _root_banner(root, how)
+        scope = (
+            f"path='{path or '.'}', depth={'all' if depth == 0 else depth}, "
+            f"glob={glob or '*'}"
+        )
+        footer = (
+            f"({files_scanned} files / {scanned} lines scanned, "
+            f"{elapsed:.1f}s, {scope})"
+        )
+
+        if not hits:
+            return f"{banner}\n{notice}No matches for /{pattern}/ {footer}"
         return (
             banner
             + "\n"
+            + notice
             + _truncate(
                 "\n".join(hits),
                 MAX_READ_CHARS,
-                "narrow the pattern or pass a glob like '*.m'",
+                "narrow with path=, depth=, or a glob like 'src/*.m'",
             )
+            + "\n"
+            + footer
         )
 
     # -- tool 6: editing --------------------------------------------------- #
 
-    def patch(
+    async def patch(
         self,
         path: str,
         old_string: str,
@@ -869,7 +1102,7 @@ class Tools:
             f"Lines: {len(old_lines)} -> {len(new_lines)} ({delta:+d})."
         )
 
-    def write_new_file(self, path: str, content: str, project: str = "") -> str:
+    async def write_new_file(self, path: str, content: str, project: str = "") -> str:
         """
         Create a NEW file. Refuses to overwrite - use patch for existing files.
 
@@ -908,7 +1141,7 @@ class Tools:
             f"OK: created '{path}' ({lines} lines, {len(content)} chars)."
         )
 
-    def append_to_file(self, path: str, text: str, project: str = "") -> str:
+    async def append_to_file(self, path: str, text: str, project: str = "") -> str:
         """
         Append text to an existing file (useful for logs, .bib entries, notes).
 

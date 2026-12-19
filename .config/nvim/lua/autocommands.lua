@@ -41,9 +41,7 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
 		if fname == "" or vim.bo.filetype ~= "tex" then
 			return
 		end
-		if vim.fn.executable("texclear") == 1 then
-			vim.system({ "texclear", fname }):wait()
-		end
+		require("functions.texclear").clear(fname)
 	end,
 })
 

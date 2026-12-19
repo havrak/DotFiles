@@ -1,1570 +1,1914 @@
-😀 grinning face; U+1F600
-😃 grinning face with big eyes; U+1F603
-😄 grinning face with smiling eyes; U+1F604
-😁 beaming face with smiling eyes; U+1F601
-😆 grinning squinting face; U+1F606
-😅 grinning face with sweat; U+1F605
-🤣 rolling on the floor laughing; U+1F923
-😂 face with tears of joy; U+1F602
-🙂 slightly smiling face; U+1F642
-🙃 upside-down face; U+1F643
-😉 winking face; U+1F609
-😊 smiling face with smiling eyes; U+1F60A
-😇 smiling face with halo; U+1F607
-🥰 smiling face with 3 hearts; U+1F970
-😍 smiling face with heart-eyes; U+1F60D
-🤩 star-struck; U+1F929
-😘 face blowing a kiss; U+1F618
-😗 kissing face; U+1F617
-☺ smiling face; U+263A
-😚 kissing face with closed eyes; U+1F61A
-😙 kissing face with smiling eyes; U+1F619
-😋 face savoring food; U+1F60B
-😛 face with tongue; U+1F61B
-😜 winking face with tongue; U+1F61C
-🤪 zany face; U+1F92A
-😝 squinting face with tongue; U+1F61D
-🤑 money-mouth face; U+1F911
-🤗 hugging face; U+1F917
-🤭 face with hand over mouth; U+1F92D
-🤫 shushing face; U+1F92B
-🤔 thinking face; U+1F914
-🤐 zipper-mouth face; U+1F910
-🤨 face with raised eyebrow; U+1F928
-😐 neutral face; U+1F610
-😑 expressionless face; U+1F611
-😶 face without mouth; U+1F636
-😏 smirking face; U+1F60F
-😒 unamused face; U+1F612
-🙄 face with rolling eyes; U+1F644
-😬 grimacing face; U+1F62C
-🤥 lying face; U+1F925
-😌 relieved face; U+1F60C
-😔 pensive face; U+1F614
-🫡 saluting face; U+1FAE1
-😪 sleepy face; U+1F62A
-🤤 drooling face; U+1F924
-😴 sleeping face; U+1F634
-😷 face with medical mask; U+1F637
-🤒 face with thermometer; U+1F912
-🤕 face with head-bandage; U+1F915
-🤢 nauseated face; U+1F922
-🤮 face vomiting; U+1F92E
-🤧 sneezing face; U+1F927
-🥵 hot face; U+1F975
-🥶 cold face; U+1F976
-🥴 woozy face; U+1F974
-😵 dizzy face; U+1F635
-🤯 exploding head; U+1F92F
-🤠 cowboy hat face; U+1F920
-🥳 partying face; U+1F973
-😎 smiling face with sunglasses; U+1F60E
-🤓 nerd face; U+1F913
-🧐 face with monocle; U+1F9D0
-😕 confused face; U+1F615
-😟 worried face; U+1F61F
-🙁 slightly frowning face; U+1F641
-☹  frowning face; U+2639
-😮 face with open mouth; U+1F62E
-😯 hushed face; U+1F62F
-😲 astonished face; U+1F632
-😳 flushed face; U+1F633
-🥺 pleading face; U+1F97A
-😦 frowning face with open mouth; U+1F626
-😧 anguished face; U+1F627
-😨 fearful face; U+1F628
-😰 anxious face with sweat; U+1F630
-😥 sad but relieved face; U+1F625
-😢 crying face; U+1F622
-😭 loudly crying face; U+1F62D
-😱 face screaming in fear; U+1F631
-😖 confounded face; U+1F616
-😣 persevering face; U+1F623
-😞 disappointed face; U+1F61E
-😓 downcast face with sweat; U+1F613
-😩 weary face; U+1F629
-😫 tired face; U+1F62B
-😤 face with steam from nose; U+1F624
-😡 pouting face; U+1F621
-😠 angry face; U+1F620
-🤬 face with symbols on mouth; U+1F92C
-😈 smiling face with horns; U+1F608
-👿 angry face with horns; U+1F47F
-💀 skull; U+1F480
-☠  skull and crossbones; U+2620
-💩 pile of poo; U+1F4A9
-🤡 clown face; U+1F921
-👹 ogre; U+1F479
-👺 goblin; U+1F47A
-👻 ghost; U+1F47B
-👽 alien; U+1F47D
-👾 alien monster; U+1F47E
-🤖 robot face; U+1F916
-😺 grinning cat face; U+1F63A
-😸 grinning cat face with smiling eyes; U+1F638
-😹 cat face with tears of joy; U+1F639
-😻 smiling cat face with heart-eyes; U+1F63B
-😼 cat face with wry smile; U+1F63C
-😽 kissing cat face; U+1F63D
-🙀 weary cat face; U+1F640
-😿 crying cat face; U+1F63F
-😾 pouting cat face; U+1F63E
-🙈 see-no-evil monkey; U+1F648
-🙉 hear-no-evil monkey; U+1F649
-🙊 speak-no-evil monkey; U+1F64A
-💋 kiss mark; U+1F48B
-💌 love letter; U+1F48C
-💘 heart with arrow; U+1F498
-💝 heart with ribbon; U+1F49D
-💖 sparkling heart; U+1F496
-💗 growing heart; U+1F497
-💓 beating heart; U+1F493
-💞 revolving hearts; U+1F49E
-💕 two hearts; U+1F495
-💟 heart decoration; U+1F49F
-❣ heavy heart exclamation; U+2763
-💔 broken heart; U+1F494
-❤ red heart; U+2764
-🧡 orange heart; U+1F9E1
-💛 yellow heart; U+1F49B
-💚 green heart; U+1F49A
-💙 blue heart; U+1F499
-💜 purple heart; U+1F49C
-🖤 black heart; U+1F5A4
-💯 hundred points; U+1F4AF
-💢 anger symbol; U+1F4A2
-💥 collision; U+1F4A5
-💫 dizzy; U+1F4AB
-💦 sweat droplets; U+1F4A6
-💨 dashing away; U+1F4A8
-🕳 hole; U+1F573
-💣 bomb; U+1F4A3
-💬 speech balloon; U+1F4AC
-🗨 left speech bubble; U+1F5E8
-🗯 right anger bubble; U+1F5EF
-💭 thought balloon; U+1F4AD
-💤 zzz; U+1F4A4
-👋 waving hand; U+1F44B
-🤚 raised back of hand; U+1F91A
-🖐 hand with fingers splayed; U+1F590
-✋ raised hand; U+270B
-🖖 vulcan salute; U+1F596
-👌 OK hand; U+1F44C
-✌ victory hand; U+270C
-🤞 crossed fingers; U+1F91E
-🤟 love-you gesture; U+1F91F
-🤘 sign of the horns; U+1F918
-🤙 call me hand; U+1F919
-👈 backhand index pointing left; U+1F448
-👉 backhand index pointing right; U+1F449
-👆 backhand index pointing up; U+1F446
-🖕 middle finger; U+1F595
-👇 backhand index pointing down; U+1F447
-☝ index pointing up; U+261D
-👍 thumbs up; U+1F44D
-👎 thumbs down; U+1F44E
-✊ raised fist; U+270A
-👊 oncoming fist; U+1F44A
-🤛 left-facing fist; U+1F91B
-🤜 right-facing fist; U+1F91C
-👏 clapping hands; U+1F44F
-🙌 raising hands; U+1F64C
-👐 open hands; U+1F450
-🤲 palms up together; U+1F932
-🤝 handshake; U+1F91D
-🙏 folded hands; U+1F64F
-✍ writing hand; U+270D
-💅 nail polish; U+1F485
-🤳 selfie; U+1F933
-💪 flexed biceps; U+1F4AA
-🦵 leg; U+1F9B5
-🦶 foot; U+1F9B6
-👂 ear; U+1F442
-👃 nose; U+1F443
-🧠 brain; U+1F9E0
-🦷 tooth; U+1F9B7
-🦴 bone; U+1F9B4
-👀 eyes; U+1F440
-👁 eye; U+1F441
-👅 tongue; U+1F445
-👄 mouth; U+1F444
-👶 baby; U+1F476
-🧒 child; U+1F9D2
-👦 boy; U+1F466
-👧 girl; U+1F467
-🧑 person; U+1F9D1
-👱 person: blond hair; U+1F471
-👨 man; U+1F468
-🧓 older person; U+1F9D3
-👴 old man; U+1F474
-👵 old woman; U+1F475
-🙍 person frowning; U+1F64D
-🙍‍♂️ man frowning; U+1F64D U+200D U+2642 U+FE0F
-🙍‍♀️ woman frowning; U+1F64D U+200D U+2640 U+FE0F
-🙎 person pouting; U+1F64E
-🙎‍♂️ man pouting; U+1F64E U+200D U+2642 U+FE0F
-🙎‍♀️ woman pouting; U+1F64E U+200D U+2640 U+FE0F
-🙅 person gesturing NO; U+1F645
-🙅‍♂️ man gesturing NO; U+1F645 U+200D U+2642 U+FE0F
-🙅‍♀️ woman gesturing NO; U+1F645 U+200D U+2640 U+FE0F
-🙆 person gesturing OK; U+1F646
-🙆‍♂️ man gesturing OK; U+1F646 U+200D U+2642 U+FE0F
-🙆‍♀️ woman gesturing OK; U+1F646 U+200D U+2640 U+FE0F
-💁 person tipping hand; U+1F481
-💁‍♂️ man tipping hand; U+1F481 U+200D U+2642 U+FE0F
-💁‍♀️ woman tipping hand; U+1F481 U+200D U+2640 U+FE0F
-🙋 person raising hand; U+1F64B
-🙋‍♂️ man raising hand; U+1F64B U+200D U+2642 U+FE0F
-🙋‍♀️ woman raising hand; U+1F64B U+200D U+2640 U+FE0F
-🙇 person bowing; U+1F647
-🙇‍♂️ man bowing; U+1F647 U+200D U+2642 U+FE0F
-🙇‍♀️ woman bowing; U+1F647 U+200D U+2640 U+FE0F
-🤦 person facepalming; U+1F926
-🤦‍♂️ man facepalming; U+1F926 U+200D U+2642 U+FE0F
-🤦‍♀️ woman facepalming; U+1F926 U+200D U+2640 U+FE0F
-🤷 person shrugging; U+1F937
-🤷‍♂️ man shrugging; U+1F937 U+200D U+2642 U+FE0F
-🤷‍♀️ woman shrugging; U+1F937 U+200D U+2640 U+FE0F
-👨‍⚕️ man health worker; U+1F468 U+200D U+2695 U+FE0F
-👩‍⚕️ woman health worker; U+1F469 U+200D U+2695 U+FE0F
-👨‍🎓 man student; U+1F468 U+200D U+1F393
-👩‍🎓 woman student; U+1F469 U+200D U+1F393
-👨‍🏫 man teacher; U+1F468 U+200D U+1F3EB
-👩‍🏫 woman teacher; U+1F469 U+200D U+1F3EB
-👨‍⚖️ man judge; U+1F468 U+200D U+2696 U+FE0F
-👩‍⚖️ woman judge; U+1F469 U+200D U+2696 U+FE0F
-👨‍🌾 man farmer; U+1F468 U+200D U+1F33E
-👩‍🌾 woman farmer; U+1F469 U+200D U+1F33E
-👨‍🍳 man cook; U+1F468 U+200D U+1F373
-👩‍🍳 woman cook; U+1F469 U+200D U+1F373
-👨‍🔧 man mechanic; U+1F468 U+200D U+1F527
-👩‍🔧 woman mechanic; U+1F469 U+200D U+1F527
-👨‍🏭 man factory worker; U+1F468 U+200D U+1F3ED
-👩‍🏭 woman factory worker; U+1F469 U+200D U+1F3ED
-👨‍💼 man office worker; U+1F468 U+200D U+1F4BC
-👩‍💼 woman office worker; U+1F469 U+200D U+1F4BC
-👨‍🔬 man scientist; U+1F468 U+200D U+1F52C
-👩‍🔬 woman scientist; U+1F469 U+200D U+1F52C
-👨‍💻 man technologist; U+1F468 U+200D U+1F4BB
-👩‍💻 woman technologist; U+1F469 U+200D U+1F4BB
-👨‍🎤 man singer; U+1F468 U+200D U+1F3A4
-👩‍🎤 woman singer; U+1F469 U+200D U+1F3A4
-👨‍🎨 man artist; U+1F468 U+200D U+1F3A8
-👩‍🎨 woman artist; U+1F469 U+200D U+1F3A8
-👨‍✈️ man pilot; U+1F468 U+200D U+2708 U+FE0F
-👩‍✈️ woman pilot; U+1F469 U+200D U+2708 U+FE0F
-👨‍🚀 man astronaut; U+1F468 U+200D U+1F680
-👩‍🚀 woman astronaut; U+1F469 U+200D U+1F680
-👨‍🚒 man firefighter; U+1F468 U+200D U+1F692
-👩‍🚒 woman firefighter; U+1F469 U+200D U+1F692
-👮 police officer; U+1F46E
-👮‍♂️ man police officer; U+1F46E U+200D U+2642 U+FE0F
-👮‍♀️ woman police officer; U+1F46E U+200D U+2640 U+FE0F
-🕵 detective; U+1F575
-🕵️‍♂️ man detective; U+1F575 U+FE0F U+200D U+2642 U+FE0F
-🕵️‍♀️ woman detective; U+1F575 U+FE0F U+200D U+2640 U+FE0F
-💂 guard; U+1F482
-💂‍♂️ man guard; U+1F482 U+200D U+2642 U+FE0F
-💂‍♀️ woman guard; U+1F482 U+200D U+2640 U+FE0F
-👷 construction worker; U+1F477
-👷‍♂️ man construction worker; U+1F477 U+200D U+2642 U+FE0F
-👷‍♀️ woman construction worker; U+1F477 U+200D U+2640 U+FE0F
-🤴 prince; U+1F934
-👸 princess; U+1F478
-👳 person wearing turban; U+1F473
-👳‍♂️ man wearing turban; U+1F473 U+200D U+2642 U+FE0F
-👳‍♀️ woman wearing turban; U+1F473 U+200D U+2640 U+FE0F
-👲 man with Chinese cap; U+1F472
-🧕 woman with headscarf; U+1F9D5
-🤵 man in tuxedo; U+1F935
-👰 bride with veil; U+1F470
-🤰 pregnant woman; U+1F930
-🤱 breast-feeding; U+1F931
-👼 baby angel; U+1F47C
-🎅 Santa Claus; U+1F385
-🤶 Mrs. Claus; U+1F936
-🦸 superhero; U+1F9B8
-🦸‍♂️ man superhero; U+1F9B8 U+200D U+2642
-🦸‍♀️ woman superhero; U+1F9B8 U+200D U+2640 U+FE0F
-🦹 supervillain; U+1F9B9
-🦹‍♂️ man supervillain; U+1F9B9 U+200D U+2642 U+FE0F
-🦹‍♀️ woman supervillain; U+1F9B9 U+200D U+2640 U+FE0F
-🧙 mage; U+1F9D9
-🧙‍♂️ man mage; U+1F9D9 U+200D U+2642 U+FE0F
-🧙‍♀️ woman mage; U+1F9D9 U+200D U+2640 U+FE0F
-🧚 fairy; U+1F9DA
-🧚‍♂️ man fairy; U+1F9DA U+200D U+2642 U+FE0F
-🧚‍♀️ woman fairy; U+1F9DA U+200D U+2640 U+FE0F
-🧛 vampire; U+1F9DB
-🧛‍♂️ man vampire; U+1F9DB U+200D U+2642 U+FE0F
-🧛‍♀️ woman vampire; U+1F9DB U+200D U+2640 U+FE0F
-🧜 merperson; U+1F9DC
-🧜‍♂️ merman; U+1F9DC U+200D U+2642 U+FE0F
-🧜‍♀️ mermaid; U+1F9DC U+200D U+2640 U+FE0F
-🧝 elf; U+1F9DD
-🧝‍♂️ man elf; U+1F9DD U+200D U+2642 U+FE0F
-🧝‍♀️ woman elf; U+1F9DD U+200D U+2640 U+FE0F
-🧞 genie; U+1F9DE
-🧞‍♂️ man genie; U+1F9DE U+200D U+2642 U+FE0F
-🧞‍♀️ woman genie; U+1F9DE U+200D U+2640 U+FE0F
-🧟 zombie; U+1F9DF
-🧟‍♂️ man zombie; U+1F9DF U+200D U+2642 U+FE0F
-🧟‍♀️ woman zombie; U+1F9DF U+200D U+2640 U+FE0F
-💆 person getting massage; U+1F486
-💆‍♂️ man getting massage; U+1F486 U+200D U+2642 U+FE0F
-💆‍♀️ woman getting massage; U+1F486 U+200D U+2640 U+FE0F
-💇 person getting haircut; U+1F487
-💇‍♂️ man getting haircut; U+1F487 U+200D U+2642 U+FE0F
-💇‍♀️ woman getting haircut; U+1F487 U+200D U+2640 U+FE0F
-🚶 person walking; U+1F6B6
-🚶‍♂️ man walking; U+1F6B6 U+200D U+2642 U+FE0F
-🚶‍♀️ woman walking; U+1F6B6 U+200D U+2640 U+FE0F
-🏃 person running; U+1F3C3
-🏃‍♂️ man running; U+1F3C3 U+200D U+2642 U+FE0F
-🏃‍♀️ woman running; U+1F3C3 U+200D U+2640 U+FE0F
-💃 woman dancing; U+1F483
-🕺 man dancing; U+1F57A
-🕴 man in suit levitating; U+1F574
-👯 people with bunny ears; U+1F46F
-👯‍♂️ men with bunny ears; U+1F46F U+200D U+2642 U+FE0F
-👯‍♀️ women with bunny ears; U+1F46F U+200D U+2640 U+FE0F
-🧖 person in steamy room; U+1F9D6
-🧖‍♂️ man in steamy room; U+1F9D6 U+200D U+2642 U+FE0F
-🧖‍♀️ woman in steamy room; U+1F9D6 U+200D U+2640 U+FE0F
-🧗 person climbing; U+1F9D7
-🧗‍♂️ man climbing; U+1F9D7 U+200D U+2642 U+FE0F
-🧗‍♀️ woman climbing; U+1F9D7 U+200D U+2640 U+FE0F
-🤺 person fencing; U+1F93A
-🏇 horse racing; U+1F3C7
-⛷ skier; U+26F7
-🏂 snowboarder; U+1F3C2
-🏌 person golfing; U+1F3CC
-🏌️‍♂️ man golfing; U+1F3CC U+FE0F U+200D U+2642 U+FE0F
-🏌️‍♀️ woman golfing; U+1F3CC U+FE0F U+200D U+2640 U+FE0F
-🏄 person surfing; U+1F3C4
-🏄‍♂️ man surfing; U+1F3C4 U+200D U+2642 U+FE0F
-🏄‍♀️ woman surfing; U+1F3C4 U+200D U+2640 U+FE0F
-🚣 person rowing boat; U+1F6A3
-🚣‍♂️ man rowing boat; U+1F6A3 U+200D U+2642 U+FE0F
-🚣‍♀️ woman rowing boat; U+1F6A3 U+200D U+2640 U+FE0F
-🏊 person swimming; U+1F3CA
-🏊‍♂️ man swimming; U+1F3CA U+200D U+2642 U+FE0F
-🏊‍♀️ woman swimming; U+1F3CA U+200D U+2640 U+FE0F
-⛹ person bouncing ball; U+26F9
-⛹️‍♂️ man bouncing ball; U+26F9 U+FE0F U+200D U+2642 U+FE0F
-⛹️‍♀️ woman bouncing ball; U+26F9 U+FE0F U+200D U+2640 U+FE0F
-🏋 person lifting weights; U+1F3CB
-🏋️‍♂️ man lifting weights; U+1F3CB U+FE0F U+200D U+2642 U+FE0F
-🏋️‍♀️ woman lifting weights; U+1F3CB U+FE0F U+200D U+2640 U+FE0F
-🚴 person biking; U+1F6B4
-🚴‍♂️ man biking; U+1F6B4 U+200D U+2642 U+FE0F
-🚴‍♀️ woman biking; U+1F6B4 U+200D U+2640 U+FE0F
-🚵 person mountain biking; U+1F6B5
-🚵‍♂️ man mountain biking; U+1F6B5 U+200D U+2642 U+FE0F
-🚵‍♀️ woman mountain biking; U+1F6B5 U+200D U+2640 U+FE0F
-🤸 person cartwheeling; U+1F938
-🤸‍♂️ man cartwheeling; U+1F938 U+200D U+2642 U+FE0F
-🤸‍♀️ woman cartwheeling; U+1F938 U+200D U+2640 U+FE0F
-🤼 people wrestling; U+1F93C
-🤼‍♂️ men wrestling; U+1F93C U+200D U+2642 U+FE0F
-🤼‍♀️ women wrestling; U+1F93C U+200D U+2640 U+FE0F
-🤽 person playing water polo; U+1F93D
-🤽‍♂️ man playing water polo; U+1F93D U+200D U+2642 U+FE0F
-🤽‍♀️ woman playing water polo; U+1F93D U+200D U+2640 U+FE0F
-🤾 person playing handball; U+1F93E
-🤾‍♂️ man playing handball; U+1F93E U+200D U+2642 U+FE0F
-🤾‍♀️ woman playing handball; U+1F93E U+200D U+2640 U+FE0F
-🤹 person juggling; U+1F939
-🤹‍♂️ man juggling; U+1F939 U+200D U+2642 U+FE0F
-🤹‍♀️ woman juggling; U+1F939 U+200D U+2640 U+FE0F
-🧘 person in lotus position; U+1F9D8
-🧘‍♂️ man in lotus position; U+1F9D8 U+200D U+2642 U+FE0F
-🧘‍♀️ woman in lotus position; U+1F9D8 U+200D U+2640 U+FE0F
-🛀 person taking bath; U+1F6C0
-🛌 person in bed; U+1F6CC
-👭 women holding hands; U+1F46D
-👫 woman and man holding hands; U+1F46B
-👬 men holding hands; U+1F46C
-💏 kiss; U+1F48F
-🗣 speaking head; U+1F5E3
-👤 bust in silhouette; U+1F464
-👥 busts in silhouette; U+1F465
-👣 footprints; U+1F463
-🦰 red hair; U+1F9B0
-🦱 curly hair; U+1F9B1
-🦳 white hair; U+1F9B3
-🦲 bald; U+1F9B2
-🐵 monkey face; U+1F435
-🐒 monkey; U+1F412
-🦍 gorilla; U+1F98D
-🐶 dog face; U+1F436
-🐕 dog; U+1F415
-🐩 poodle; U+1F429
-🐺 wolf face; U+1F43A
-🦊 fox face; U+1F98A
-🦝 raccoon; U+1F99D
-🐱 cat face; U+1F431
-🐈 cat; U+1F408
-🦁 lion face; U+1F981
-🐯 tiger face; U+1F42F
-🐅 tiger; U+1F405
-🐆 leopard; U+1F406
-🐴 horse face; U+1F434
-🐎 horse; U+1F40E
-🦄 unicorn face; U+1F984
-🦓 zebra; U+1F993
-🦌 deer; U+1F98C
-🐮 cow face; U+1F42E
-🐂 ox; U+1F402
-🐃 water buffalo; U+1F403
-🐄 cow; U+1F404
-🐷 pig face; U+1F437
-🐖 pig; U+1F416
-🐗 boar; U+1F417
-🐽 pig nose; U+1F43D
-🐏 ram; U+1F40F
-🐑 ewe; U+1F411
-🐐 goat; U+1F410
-🐪 camel; U+1F42A
-🐫 two-hump camel; U+1F42B
-🦙 llama; U+1F999
-🦒 giraffe; U+1F992
-🐘 elephant; U+1F418
-🦏 rhinoceros; U+1F98F
-🦛 hippopotamus; U+1F99B
-🐭 mouse face; U+1F42D
-🐁 mouse; U+1F401
-🐀 rat; U+1F400
-🐹 hamster face; U+1F439
-🐰 rabbit face; U+1F430
-🐇 rabbit; U+1F407
-🐿 chipmunk; U+1F43F
-🦔 hedgehog; U+1F994
-🦇 bat; U+1F987
-🐻 bear face; U+1F43B
-🐨 koala; U+1F428
-🐼 panda face; U+1F43C
-🦘 kangaroo; U+1F998
-🦡 badger; U+1F9A1
-🐾 paw prints; U+1F43E
-🦃 turkey; U+1F983
-🐔 chicken; U+1F414
-🐓 rooster; U+1F413
-🐣 hatching chick; U+1F423
-🐤 baby chick; U+1F424
-🐥 front-facing baby chick; U+1F425
-🐦 bird; U+1F426
-🐧 penguin; U+1F427
-🕊 dove; U+1F54A
-🦅 eagle; U+1F985
-🦆 duck; U+1F986
-🦢 swan; U+1F9A2
-🦉 owl; U+1F989
-🦚 peacock; U+1F99A
-🦜 parrot; U+1F99C
-🐸 frog face; U+1F438
-🐊 crocodile; U+1F40A
-🐢 turtle; U+1F422
-🦎 lizard; U+1F98E
-🐍 snake; U+1F40D
-🐲 dragon face; U+1F432
-🐉 dragon; U+1F409
-🦕 sauropod; U+1F995
-🦖 T-Rex; U+1F996
-🐳 spouting whale; U+1F433
-🐋 whale; U+1F40B
-🐬 dolphin; U+1F42C
-🐟 fish; U+1F41F
-🐠 tropical fish; U+1F420
-🐡 blowfish; U+1F421
-🦈 shark; U+1F988
-🐙 octopus; U+1F419
-🐚 spiral shell; U+1F41A
-🐌 snail; U+1F40C
-🦋 butterfly; U+1F98B
-🐛 bug; U+1F41B
-🐜 ant; U+1F41C
-🐝 honeybee; U+1F41D
-🐞 lady beetle; U+1F41E
-🦗 cricket; U+1F997
-🕷 spider; U+1F577
-🕸 spider web; U+1F578
-🦂 scorpion; U+1F982
-🦟 mosquito; U+1F99F
-🦠 microbe; U+1F9A0
-💐 bouquet; U+1F490
-🌸 cherry blossom; U+1F338
-💮 white flower; U+1F4AE
-🏵 rosette; U+1F3F5
-🌹 rose; U+1F339
-🥀 wilted flower; U+1F940
-🌺 hibiscus; U+1F33A
-🌻 sunflower; U+1F33B
-🌼 blossom; U+1F33C
-🌷 tulip; U+1F337
-🌱 seedling; U+1F331
-🌲 evergreen tree; U+1F332
-🌳 deciduous tree; U+1F333
-🌴 palm tree; U+1F334
-🌵 cactus; U+1F335
-🌾 sheaf of rice; U+1F33E
-🌿 herb; U+1F33F
-☘ shamrock; U+2618
-🍀 four leaf clover; U+1F340
-🍁 maple leaf; U+1F341
-🍂 fallen leaf; U+1F342
-🍃 leaf fluttering in wind; U+1F343
-🍇 grapes; U+1F347
-🍈 melon; U+1F348
-🍉 watermelon; U+1F349
-🍊 tangerine; U+1F34A
-🍋 lemon; U+1F34B
-🍌 banana; U+1F34C
-🍍 pineapple; U+1F34D
-🥭 mango; U+1F96D
-🍎 red apple; U+1F34E
-🍏 green apple; U+1F34F
-🍐 pear; U+1F350
-🍑 peach; U+1F351
-🍒 cherries; U+1F352
-🍓 strawberry; U+1F353
-🥝 kiwi fruit; U+1F95D
-🍅 tomato; U+1F345
-🥥 coconut; U+1F965
-🥑 avocado; U+1F951
-🍆 eggplant; U+1F346
-🥔 potato; U+1F954
-🥕 carrot; U+1F955
-🌽 ear of corn; U+1F33D
-🌶 hot pepper; U+1F336
-🥒 cucumber; U+1F952
-🥬 leafy green; U+1F96C
-🥦 broccoli; U+1F966
-🍄 mushroom; U+1F344
-🥜 peanuts; U+1F95C
-🌰 chestnut; U+1F330
-🍞 bread; U+1F35E
-🥐 croissant; U+1F950
-🥖 baguette bread; U+1F956
-🥨 pretzel; U+1F968
-🥯 bagel; U+1F96F
-🥞 pancakes; U+1F95E
-🧀 cheese wedge; U+1F9C0
-🍖 meat on bone; U+1F356
-🍗 poultry leg; U+1F357
-🥩 cut of meat; U+1F969
-🥓 bacon; U+1F953
-🍔 hamburger; U+1F354
-🍟 french fries; U+1F35F
-🍕 pizza; U+1F355
-🌭 hot dog; U+1F32D
-🥪 sandwich; U+1F96A
-🌮 taco; U+1F32E
-🌯 burrito; U+1F32F
-🥙 stuffed flatbread; U+1F959
-🥚 egg; U+1F95A
-🍳 cooking; U+1F373
-🥘 shallow pan of food; U+1F958
-🍲 pot of food; U+1F372
-🥣 bowl with spoon; U+1F963
-🥗 green salad; U+1F957
-🍿 popcorn; U+1F37F
-🧂 salt; U+1F9C2
-🥫 canned food; U+1F96B
-🍱 bento box; U+1F371
-🍘 rice cracker; U+1F358
-🍙 rice ball; U+1F359
-🍚 cooked rice; U+1F35A
-🍛 curry rice; U+1F35B
-🍜 steaming bowl; U+1F35C
-🍝 spaghetti; U+1F35D
-🍠 roasted sweet potato; U+1F360
-🍢 oden; U+1F362
-🍣 sushi; U+1F363
-🍤 fried shrimp; U+1F364
-🍥 fish cake with swirl; U+1F365
-🥮 moon cake; U+1F96E
-🍡 dango; U+1F361
-🥟 dumpling; U+1F95F
-🥠 fortune cookie; U+1F960
-🥡 takeout box; U+1F961
-🦀 crab; U+1F980
-🦞 lobster; U+1F99E
-🦐 shrimp; U+1F990
-🦑 squid; U+1F991
-🍦 soft ice cream; U+1F366
-🍧 shaved ice; U+1F367
-🍨 ice cream; U+1F368
-🍩 doughnut; U+1F369
-🍪 cookie; U+1F36A
-🎂 birthday cake; U+1F382
-🍰 shortcake; U+1F370
-🧁 cupcake; U+1F9C1
-🥧 pie; U+1F967
-🍫 chocolate bar; U+1F36B
-🍬 candy; U+1F36C
-🍭 lollipop; U+1F36D
-🍮 custard; U+1F36E
-🍯 honey pot; U+1F36F
-🍼 baby bottle; U+1F37C
-🥛 glass of milk; U+1F95B
-☕ hot beverage; U+2615
-🍵 teacup without handle; U+1F375
-🍶 sake; U+1F376
-🍾 bottle with popping cork; U+1F37E
-🍷 wine glass; U+1F377
-🍸 cocktail glass; U+1F378
-🍹 tropical drink; U+1F379
-🍺 beer mug; U+1F37A
-🍻 clinking beer mugs; U+1F37B
-🥂 clinking glasses; U+1F942
-🥃 tumbler glass; U+1F943
-🥤 cup with straw; U+1F964
-🥢 chopsticks; U+1F962
-🍽 fork and knife with plate; U+1F37D
-🍴 fork and knife; U+1F374
-🥄 spoon; U+1F944
-🔪 kitchen knife; U+1F52A
-🏺 amphora; U+1F3FA
-🌍 globe showing Europe-Africa; U+1F30D
-🌎 globe showing Americas; U+1F30E
-🌏 globe showing Asia-Australia; U+1F30F
-🌐 globe with meridians; U+1F310
-🗺 world map; U+1F5FA
-🗾 map of Japan; U+1F5FE
-🧭 compass; U+1F9ED
-🏔 snow-capped mountain; U+1F3D4
-⛰ mountain; U+26F0
-🌋 volcano; U+1F30B
-🗻 mount fuji; U+1F5FB
-🏕 camping; U+1F3D5
-🏖 beach with umbrella; U+1F3D6
-🏜 desert; U+1F3DC
-🏝 desert island; U+1F3DD
-🏞 national park; U+1F3DE
-🏟 stadium; U+1F3DF
-🏛 classical building; U+1F3DB
-🏗 building construction; U+1F3D7
-🧱 brick; U+1F9F1
-🏘 houses; U+1F3D8
-🏚 derelict house; U+1F3DA
-🏠 house; U+1F3E0
-🏡 house with garden; U+1F3E1
-🏢 office building; U+1F3E2
-🏣 Japanese post office; U+1F3E3
-🏤 post office; U+1F3E4
-🏥 hospital; U+1F3E5
-🏦 bank; U+1F3E6
-🏨 hotel; U+1F3E8
-🏩 love hotel; U+1F3E9
-🏪 convenience store; U+1F3EA
-🏫 school; U+1F3EB
-🏬 department store; U+1F3EC
-🏭 factory; U+1F3ED
-🏯 Japanese castle; U+1F3EF
-🏰 castle; U+1F3F0
-💒 wedding; U+1F492
-🗼 Tokyo tower; U+1F5FC
-🗽 Statue of Liberty; U+1F5FD
-⛪ church; U+26EA
-🕌 mosque; U+1F54C
-🕍 synagogue; U+1F54D
-⛩ shinto shrine; U+26E9
-🕋 kaaba; U+1F54B
-⛲ fountain; U+26F2
-⛺ tent; U+26FA
-🌁 foggy; U+1F301
-🌃 night with stars; U+1F303
-🏙 cityscape; U+1F3D9
-🌄 sunrise over mountains; U+1F304
-🌅 sunrise; U+1F305
-🌆 cityscape at dusk; U+1F306
-🌇 sunset; U+1F307
-🌉 bridge at night; U+1F309
-♨ hot springs; U+2668
-🌌 milky way; U+1F30C
-🎠 carousel horse; U+1F3A0
-🎡 ferris wheel; U+1F3A1
-🎢 roller coaster; U+1F3A2
-💈 barber pole; U+1F488
-🎪 circus tent; U+1F3AA
-🚂 locomotive; U+1F682
-🚃 railway car; U+1F683
-🚄 high-speed train; U+1F684
-🚅 bullet train; U+1F685
-🚆 train; U+1F686
-🚇 metro; U+1F687
-🚈 light rail; U+1F688
-🚉 station; U+1F689
-🚊 tram; U+1F68A
-🚝 monorail; U+1F69D
-🚞 mountain railway; U+1F69E
-🚋 tram car; U+1F68B
-🚌 bus; U+1F68C
-🚍 oncoming bus; U+1F68D
-🚎 trolleybus; U+1F68E
-🚐 minibus; U+1F690
-🚑 ambulance; U+1F691
-🚒 fire engine; U+1F692
-🚓 police car; U+1F693
-🚔 oncoming police car; U+1F694
-🚕 taxi; U+1F695
-🚖 oncoming taxi; U+1F696
-🚗 automobile; U+1F697
-🚘 oncoming automobile; U+1F698
-🚙 sport utility vehicle; U+1F699
-🚚 delivery truck; U+1F69A
-🚛 articulated lorry; U+1F69B
-🚜 tractor; U+1F69C
-🏎 racing car; U+1F3CE
-🏍 motorcycle; U+1F3CD
-🛵 motor scooter; U+1F6F5
-🚲 bicycle; U+1F6B2
-🛴 kick scooter; U+1F6F4
-🛹 skateboard; U+1F6F9
-🚏 bus stop; U+1F68F
-🛣 motorway; U+1F6E3
-🛤 railway track; U+1F6E4
-🛢 oil drum; U+1F6E2
-⛽ fuel pump; U+26FD
-🚨 police car light; U+1F6A8
-🚥 horizontal traffic light; U+1F6A5
-🚦 vertical traffic light; U+1F6A6
-🛑 stop sign; U+1F6D1
-🚧 construction; U+1F6A7
-⚓ anchor; U+2693
-⛵ sailboat; U+26F5
-🛶 canoe; U+1F6F6
-🚤 speedboat; U+1F6A4
-🛳 passenger ship; U+1F6F3
-⛴ ferry; U+26F4
-🛥 motor boat; U+1F6E5
-🚢 ship; U+1F6A2
-✈ airplane; U+2708
-🛩 small airplane; U+1F6E9
-🛫 airplane departure; U+1F6EB
-🛬 airplane arrival; U+1F6EC
-💺 seat; U+1F4BA
-🚁 helicopter; U+1F681
-🚟 suspension railway; U+1F69F
-🚠 mountain cableway; U+1F6A0
-🚡 aerial tramway; U+1F6A1
-🛰 satellite; U+1F6F0
-🚀 rocket; U+1F680
-🛸 flying saucer; U+1F6F8
-🛎 bellhop bell; U+1F6CE
-🧳 luggage; U+1F9F3
-⌛ hourglass done; U+231B
-⏳ hourglass not done; U+23F3
-⌚ watch; U+231A
-⏰ alarm clock; U+23F0
-⏱ stopwatch; U+23F1
-⏲ timer clock; U+23F2
-🕰 mantelpiece clock; U+1F570
-🕛 twelve o’clock; U+1F55B
-🕧 twelve-thirty; U+1F567
-🕐 one o’clock; U+1F550
-🕜 one-thirty; U+1F55C
-🕑 two o’clock; U+1F551
-🕝 two-thirty; U+1F55D
-🕒 three o’clock; U+1F552
-🕞 three-thirty; U+1F55E
-🕓 four o’clock; U+1F553
-🕟 four-thirty; U+1F55F
-🕔 five o’clock; U+1F554
-🕠 five-thirty; U+1F560
-🕕 six o’clock; U+1F555
-🕡 six-thirty; U+1F561
-🕖 seven o’clock; U+1F556
-🕢 seven-thirty; U+1F562
-🕗 eight o’clock; U+1F557
-🕣 eight-thirty; U+1F563
-🕘 nine o’clock; U+1F558
-🕤 nine-thirty; U+1F564
-🕙 ten o’clock; U+1F559
-🕥 ten-thirty; U+1F565
-🕚 eleven o’clock; U+1F55A
-🕦 eleven-thirty; U+1F566
-🌑 new moon; U+1F311
-🌒 waxing crescent moon; U+1F312
-🌓 first quarter moon; U+1F313
-🌔 waxing gibbous moon; U+1F314
-🌕 full moon; U+1F315
-🌖 waning gibbous moon; U+1F316
-🌗 last quarter moon; U+1F317
-🌘 waning crescent moon; U+1F318
-🌙 crescent moon; U+1F319
-🌚 new moon face; U+1F31A
-🌛 first quarter moon face; U+1F31B
-🌜 last quarter moon face; U+1F31C
-🌡 thermometer; U+1F321
-☀ sun; U+2600
-🌝 full moon face; U+1F31D
-🌞 sun with face; U+1F31E
-⭐ star; U+2B50
-🌟 glowing star; U+1F31F
-🌠 shooting star; U+1F320
-☁ cloud; U+2601
-⛅ sun behind cloud; U+26C5
-⛈ cloud with lightning and rain; U+26C8
-🌤 sun behind small cloud; U+1F324
-🌥 sun behind large cloud; U+1F325
-🌦 sun behind rain cloud; U+1F326
-🌧 cloud with rain; U+1F327
-🌨 cloud with snow; U+1F328
-🌩 cloud with lightning; U+1F329
-🌪 tornado; U+1F32A
-🌫 fog; U+1F32B
-🌬 wind face; U+1F32C
-🌀 cyclone; U+1F300
-🌈 rainbow; U+1F308
-🌂 closed umbrella; U+1F302
-☂ umbrella; U+2602
-☔ umbrella with rain drops; U+2614
-⛱ umbrella on ground; U+26F1
-⚡ high voltage; U+26A1
-❄ snowflake; U+2744
-☃ snowman; U+2603
-⛄ snowman without snow; U+26C4
-☄ comet; U+2604
-🔥 fire; U+1F525
-💧 droplet; U+1F4A7
-🌊 water wave; U+1F30A
-🎃 jack-o-lantern; U+1F383
-🎄 Christmas tree; U+1F384
-🎆 fireworks; U+1F386
-🎇 sparkler; U+1F387
-🧨 firecracker; U+1F9E8
-✨ sparkles; U+2728
-🎈 balloon; U+1F388
-🎉 party popper; U+1F389
-🎊 confetti ball; U+1F38A
-🎋 tanabata tree; U+1F38B
-🎍 pine decoration; U+1F38D
-🎎 Japanese dolls; U+1F38E
-🎏 carp streamer; U+1F38F
-🎐 wind chime; U+1F390
-🎑 moon viewing ceremony; U+1F391
-🧧 red envelope; U+1F9E7
-🎀 ribbon; U+1F380
-🎁 wrapped gift; U+1F381
-🎗 reminder ribbon; U+1F397
-🎟 admission tickets; U+1F39F
-🎫 ticket; U+1F3AB
-🎖 military medal; U+1F396
-🏆 trophy; U+1F3C6
-🏅 sports medal; U+1F3C5
-🥇 1st place medal; U+1F947
-🥈 2nd place medal; U+1F948
-🥉 3rd place medal; U+1F949
-⚽ soccer ball; U+26BD
-⚾ baseball; U+26BE
-🥎 softball; U+1F94E
-🏀 basketball; U+1F3C0
-🏐 volleyball; U+1F3D0
-🏈 american football; U+1F3C8
-🏉 rugby football; U+1F3C9
-🎾 tennis; U+1F3BE
-🥏 flying disc; U+1F94F
-🎳 bowling; U+1F3B3
-🏏 cricket game; U+1F3CF
-🏑 field hockey; U+1F3D1
-🏒 ice hockey; U+1F3D2
-🥍 lacrosse; U+1F94D
-🏓 ping pong; U+1F3D3
-🏸 badminton; U+1F3F8
-🥊 boxing glove; U+1F94A
-🥋 martial arts uniform; U+1F94B
-🥅 goal net; U+1F945
-⛳ flag in hole; U+26F3
-⛸ ice skate; U+26F8
-🎣 fishing pole; U+1F3A3
-🎽 running shirt; U+1F3BD
-🎿 skis; U+1F3BF
-🛷 sled; U+1F6F7
-🥌 curling stone; U+1F94C
-🎯 direct hit; U+1F3AF
-🎱 pool 8 ball; U+1F3B1
-🔮 crystal ball; U+1F52E
-🧿 nazar amulet; U+1F9FF
-🎮 video game; U+1F3AE
-🕹 joystick; U+1F579
-🎰 slot machine; U+1F3B0
-🎲 game die; U+1F3B2
-🧩 jigsaw; U+1F9E9
-🧸 teddy bear; U+1F9F8
-♠ spade suit; U+2660
-♥ heart suit; U+2665
-♦ diamond suit; U+2666
-♣ club suit; U+2663
-♟ chess pawn; U+265F
-🃏 joker; U+1F0CF
-🀄 mahjong red dragon; U+1F004
-🎴 flower playing cards; U+1F3B4
-🎭 performing arts; U+1F3AD
-🖼 framed picture; U+1F5BC
-🎨 artist palette; U+1F3A8
-🧵 thread; U+1F9F5
-🧶 yarn; U+1F9F6
-👓 glasses; U+1F453
-🕶 sunglasses; U+1F576
-🥽 goggles; U+1F97D
-🥼 lab coat; U+1F97C
-👔 necktie; U+1F454
-👕 t-shirt; U+1F455
-👖 jeans; U+1F456
-🧣 scarf; U+1F9E3
-🧤 gloves; U+1F9E4
-🧥 coat; U+1F9E5
-🧦 socks; U+1F9E6
-👗 dress; U+1F457
-👘 kimono; U+1F458
-👙 bikini; U+1F459
-👚 woman’s clothes; U+1F45A
-👛 purse; U+1F45B
-👜 handbag; U+1F45C
-👝 clutch bag; U+1F45D
-🛍 shopping bags; U+1F6CD
-🎒 backpack; U+1F392
-👞 man’s shoe; U+1F45E
-👟 running shoe; U+1F45F
-🥾 hiking boot; U+1F97E
-🥿 flat shoe; U+1F97F
-👠 high-heeled shoe; U+1F460
-👡 woman’s sandal; U+1F461
-👢 woman’s boot; U+1F462
-👑 crown; U+1F451
-👒 woman’s hat; U+1F452
-🎩 top hat; U+1F3A9
-🎓 graduation cap; U+1F393
-🧢 billed cap; U+1F9E2
-⛑ rescue worker’s helmet; U+26D1
-📿 prayer beads; U+1F4FF
-💄 lipstick; U+1F484
-💍 ring; U+1F48D
-💎 gem stone; U+1F48E
-🔇 muted speaker; U+1F507
-🔈 speaker low volume; U+1F508
-🔉 speaker medium volume; U+1F509
-🔊 speaker high volume; U+1F50A
-📢 loudspeaker; U+1F4E2
-📣 megaphone; U+1F4E3
-📯 postal horn; U+1F4EF
-🔔 bell; U+1F514
-🔕 bell with slash; U+1F515
-🎼 musical score; U+1F3BC
-🎵 musical note; U+1F3B5
-🎶 musical notes; U+1F3B6
-🎙 studio microphone; U+1F399
-🎚 level slider; U+1F39A
-🎛 control knobs; U+1F39B
-🎤 microphone; U+1F3A4
-🎧 headphone; U+1F3A7
-📻 radio; U+1F4FB
-🎷 saxophone; U+1F3B7
-🎸 guitar; U+1F3B8
-🎹 musical keyboard; U+1F3B9
-🎺 trumpet; U+1F3BA
-🎻 violin; U+1F3BB
-🥁 drum; U+1F941
-📱 mobile phone; U+1F4F1
-📲 mobile phone with arrow; U+1F4F2
-☎ telephone; U+260E
-📞 telephone receiver; U+1F4DE
-📟 pager; U+1F4DF
-📠 fax machine; U+1F4E0
-🔋 battery; U+1F50B
-🔌 electric plug; U+1F50C
-💻 laptop computer; U+1F4BB
-🖥 desktop computer; U+1F5A5
-🖨 printer; U+1F5A8
-⌨ keyboard; U+2328
-🖱 computer mouse; U+1F5B1
-🖲 trackball; U+1F5B2
-💽 computer disk; U+1F4BD
-💾 floppy disk; U+1F4BE
-💿 optical disk; U+1F4BF
-📀 dvd; U+1F4C0
-🧮 abacus; U+1F9EE
-🎥 movie camera; U+1F3A5
-🎞 film frames; U+1F39E
-📽 film projector; U+1F4FD
-🎬 clapper board; U+1F3AC
-📺 television; U+1F4FA
-📷 camera; U+1F4F7
-📸 camera with flash; U+1F4F8
-📹 video camera; U+1F4F9
-📼 videocassette; U+1F4FC
-🔍 magnifying glass tilted left; U+1F50D
-🔎 magnifying glass tilted right; U+1F50E
-🕯 candle; U+1F56F
-💡 light bulb; U+1F4A1
-🔦 flashlight; U+1F526
-🏮 red paper lantern; U+1F3EE
-📔 notebook with decorative cover; U+1F4D4
-📕 closed book; U+1F4D5
-📖 open book; U+1F4D6
-📗 green book; U+1F4D7
-📘 blue book; U+1F4D8
-📙 orange book; U+1F4D9
-📚 books; U+1F4DA
-📓 notebook; U+1F4D3
-📒 ledger; U+1F4D2
-📃 page with curl; U+1F4C3
-📜 scroll; U+1F4DC
-📄 page facing up; U+1F4C4
-📰 newspaper; U+1F4F0
-🗞 rolled-up newspaper; U+1F5DE
-📑 bookmark tabs; U+1F4D1
-🔖 bookmark; U+1F516
-🏷 label; U+1F3F7
-💰 money bag; U+1F4B0
-💴 yen banknote; U+1F4B4
-💵 dollar banknote; U+1F4B5
-💶 euro banknote; U+1F4B6
-💷 pound banknote; U+1F4B7
-💸 money with wings; U+1F4B8
-💳 credit card; U+1F4B3
-🧾 receipt; U+1F9FE
-💹 chart increasing with yen; U+1F4B9
-💱 currency exchange; U+1F4B1
-💲 heavy dollar sign; U+1F4B2
-✉ envelope; U+2709
-📧 e-mail; U+1F4E7
-📨 incoming envelope; U+1F4E8
-📩 envelope with arrow; U+1F4E9
-📤 outbox tray; U+1F4E4
-📥 inbox tray; U+1F4E5
-📦 package; U+1F4E6
-📫 closed mailbox with raised flag; U+1F4EB
-📪 closed mailbox with lowered flag; U+1F4EA
-📬 open mailbox with raised flag; U+1F4EC
-📭 open mailbox with lowered flag; U+1F4ED
-📮 postbox; U+1F4EE
-🗳 ballot box with ballot; U+1F5F3
-✏ pencil; U+270F
-✒ black nib; U+2712
-🖋 fountain pen; U+1F58B
-🖊 pen; U+1F58A
-🖌 paintbrush; U+1F58C
-🖍 crayon; U+1F58D
-📝 memo; U+1F4DD
-💼 briefcase; U+1F4BC
-📁 file folder; U+1F4C1
-📂 open file folder; U+1F4C2
-🗂 card index dividers; U+1F5C2
-📅 calendar; U+1F4C5
-📆 tear-off calendar; U+1F4C6
-🗒 spiral notepad; U+1F5D2
-🗓 spiral calendar; U+1F5D3
-📇 card index; U+1F4C7
-📈 chart increasing; U+1F4C8
-📉 chart decreasing; U+1F4C9
-📊 bar chart; U+1F4CA
-📋 clipboard; U+1F4CB
-📌 pushpin; U+1F4CC
-📍 round pushpin; U+1F4CD
-📎 paperclip; U+1F4CE
-🖇 linked paperclips; U+1F587
-📏 straight ruler; U+1F4CF
-📐 triangular ruler; U+1F4D0
-✂ scissors; U+2702
-🗃 card file box; U+1F5C3
-🗄 file cabinet; U+1F5C4
-🗑 wastebasket; U+1F5D1
-🔒 locked; U+1F512
-🔓 unlocked; U+1F513
-🔏 locked with pen; U+1F50F
-🔐 locked with key; U+1F510
-🔑 key; U+1F511
-🗝 old key; U+1F5DD
-🔨 hammer; U+1F528
-⛏ pick; U+26CF
-⚒ hammer and pick; U+2692
-🛠 hammer and wrench; U+1F6E0
-🗡 dagger; U+1F5E1
-⚔ crossed swords; U+2694
-🔫 pistol; U+1F52B
-🏹 bow and arrow; U+1F3F9
-🛡 shield; U+1F6E1
-🔧 wrench; U+1F527
-🔩 nut and bolt; U+1F529
-⚙ gear; U+2699
-🗜 clamp; U+1F5DC
-⚖ balance scale; U+2696
-🔗 link; U+1F517
-⛓ chains; U+26D3
-🧰 toolbox; U+1F9F0
-🧲 magnet; U+1F9F2
-⚗ alembic; U+2697
-🧪 test tube; U+1F9EA
-🧫 petri dish; U+1F9EB
-🧬 dna; U+1F9EC
-🔬 microscope; U+1F52C
-🔭 telescope; U+1F52D
-📡 satellite antenna; U+1F4E1
-💉 syringe; U+1F489
-💊 pill; U+1F48A
-🚪 door; U+1F6AA
-🛏 bed; U+1F6CF
-🛋 couch and lamp; U+1F6CB
-🚽 toilet; U+1F6BD
-🚿 shower; U+1F6BF
-🛁 bathtub; U+1F6C1
-🧴 lotion bottle; U+1F9F4
-🧷 safety pin; U+1F9F7
-🧹 broom; U+1F9F9
-🧺 basket; U+1F9FA
-🧻 roll of paper; U+1F9FB
-🧼 soap; U+1F9FC
-🧽 sponge; U+1F9FD
-🧯 fire extinguisher; U+1F9EF
-🛒 shopping cart; U+1F6D2
-🚬 cigarette; U+1F6AC
-⚰ coffin; U+26B0
-⚱ funeral urn; U+26B1
-🗿 moai; U+1F5FF
-🏧 ATM sign; U+1F3E7
-🚮 litter in bin sign; U+1F6AE
-🚰 potable water; U+1F6B0
-♿ wheelchair symbol; U+267F
-🚹 men’s room; U+1F6B9
-🚺 women’s room; U+1F6BA
-🚻 restroom; U+1F6BB
-🚼 baby symbol; U+1F6BC
-🚾 water closet; U+1F6BE
-🛂 passport control; U+1F6C2
-🛃 customs; U+1F6C3
-🛄 baggage claim; U+1F6C4
-🛅 left luggage; U+1F6C5
-⚠ warning; U+26A0
-🚸 children crossing; U+1F6B8
-⛔ no entry; U+26D4
-🚫 prohibited; U+1F6AB
-🚳 no bicycles; U+1F6B3
-🚭 no smoking; U+1F6AD
-🚯 no littering; U+1F6AF
-🚱 non-potable water; U+1F6B1
-🚷 no pedestrians; U+1F6B7
-📵 no mobile phones; U+1F4F5
-🔞 no one under eighteen; U+1F51E
-☢ radioactive; U+2622
-☣ biohazard; U+2623
-⬆ up arrow; U+2B06
-↗ up-right arrow; U+2197
-➡ right arrow; U+27A1
-↘ down-right arrow; U+2198
-⬇ down arrow; U+2B07
-↙ down-left arrow; U+2199
-⬅ left arrow; U+2B05
-↖ up-left arrow; U+2196
-↕ up-down arrow; U+2195
-↔ left-right arrow; U+2194
-↩ right arrow curving left; U+21A9
-↪ left arrow curving right; U+21AA
-⤴ right arrow curving up; U+2934
-⤵ right arrow curving down; U+2935
-🔃 clockwise vertical arrows; U+1F503
-🔄 counterclockwise arrows button; U+1F504
-🔙 BACK arrow; U+1F519
-🔚 END arrow; U+1F51A
-🔛 ON! arrow; U+1F51B
-🔜 SOON arrow; U+1F51C
-🔝 TOP arrow; U+1F51D
-🛐 place of worship; U+1F6D0
-⚛ atom symbol; U+269B
-🕉 om; U+1F549
-✡ star of David; U+2721
-☸ wheel of dharma; U+2638
-☯ yin yang; U+262F
-✝ latin cross; U+271D
-☦ orthodox cross; U+2626
-☪ star and crescent; U+262A
-☮ peace symbol; U+262E
-🕎 menorah; U+1F54E
-🔯 dotted six-pointed star; U+1F52F
-♈ Aries; U+2648
-♉ Taurus; U+2649
-♊ Gemini; U+264A
-♋ Cancer; U+264B
-♌ Leo; U+264C
-♍ Virgo; U+264D
-♎ Libra; U+264E
-♏ Scorpio; U+264F
-♐ Sagittarius; U+2650
-♑ Capricorn; U+2651
-♒ Aquarius; U+2652
-♓ Pisces; U+2653
-⛎ Ophiuchus; U+26CE
-🔀 shuffle tracks button; U+1F500
-🔁 repeat button; U+1F501
-🔂 repeat single button; U+1F502
-▶ play button; U+25B6
-⏩ fast-forward button; U+23E9
-⏭ next track button; U+23ED
-⏯ play or pause button; U+23EF
-◀ reverse button; U+25C0
-⏪ fast reverse button; U+23EA
-⏮ last track button; U+23EE
-🔼 upwards button; U+1F53C
-⏫ fast up button; U+23EB
-🔽 downwards button; U+1F53D
-⏬ fast down button; U+23EC
-⏸ pause button; U+23F8
-⏹ stop button; U+23F9
-⏺ record button; U+23FA
-⏏ eject button; U+23CF
-🎦 cinema; U+1F3A6
-🔅 dim button; U+1F505
-🔆 bright button; U+1F506
-📶 antenna bars; U+1F4F6
-📳 vibration mode; U+1F4F3
-📴 mobile phone off; U+1F4F4
-♀ female sign; U+2640
-♂ male sign; U+2642
-⚕ medical symbol; U+2695
-♾ infinity; U+267E
-♻ recycling symbol; U+267B
-⚜ fleur-de-lis; U+269C
-🔱 trident emblem; U+1F531
-📛 name badge; U+1F4DB
-🔰 Japanese symbol for beginner; U+1F530
-⭕ heavy large circle; U+2B55
-✅ white heavy check mark; U+2705
-☑ ballot box with check; U+2611
-✔ heavy check mark; U+2714
-✖ heavy multiplication x; U+2716
-❌ cross mark; U+274C
-❎ cross mark button; U+274E
-➕ heavy plus sign; U+2795
-➖ heavy minus sign; U+2796
-➗ heavy division sign; U+2797
-➰ curly loop; U+27B0
-➿ double curly loop; U+27BF
-〽 part alternation mark; U+303D
-✳ eight-spoked asterisk; U+2733
-✴ eight-pointed star; U+2734
-❇ sparkle; U+2747
-‼ double exclamation mark; U+203C
-⁉ exclamation question mark; U+2049
-❓ question mark; U+2753
-❔ white question mark; U+2754
-❕ white exclamation mark; U+2755
-❗ exclamation mark; U+2757
-〰 wavy dash; U+3030
-© copyright; U+00A9
-® registered; U+00AE
-™ trade mark; U+2122
-🔟 keycap: 10; U+1F51F
-🔠 input latin uppercase; U+1F520
-🔡 input latin lowercase; U+1F521
-🔢 input numbers; U+1F522
-🔣 input symbols; U+1F523
-🔤 input latin letters; U+1F524
-🅰 A button (blood type); U+1F170
-🆎 AB button (blood type); U+1F18E
-🅱 B button (blood type); U+1F171
-🆑 CL button; U+1F191
-🆒 COOL button; U+1F192
-🆓 FREE button; U+1F193
-ℹ information; U+2139
-🆔 ID button; U+1F194
-Ⓜ circled M; U+24C2
-🆕 NEW button; U+1F195
-🆖 NG button; U+1F196
-🅾 O button (blood type); U+1F17E
-🆗 OK button; U+1F197
-🅿 P button; U+1F17F
-🆘 SOS button; U+1F198
-🆙 UP! button; U+1F199
-🆚 VS button; U+1F19A
-🔴 red circle; U+1F534
-🔵 blue circle; U+1F535
-⚪ white circle; U+26AA
-⚫ black circle; U+26AB
-⬜ white large square; U+2B1C
-⬛ black large square; U+2B1B
-◼ black medium square; U+25FC
-◻ white medium square; U+25FB
-◽ white medium-small square; U+25FD
-◾ black medium-small square; U+25FE
-▫ white small square; U+25AB
-▪ black small square; U+25AA
-🔶 large orange diamond; U+1F536
-🔷 large blue diamond; U+1F537
-🔸 small orange diamond; U+1F538
-🔹 small blue diamond; U+1F539
-🔺 red triangle pointed up; U+1F53A
-🔻 red triangle pointed down; U+1F53B
-💠 diamond with a dot; U+1F4A0
-🔘 radio button; U+1F518
-🔲 black square button; U+1F532
-🔳 white square button; U+1F533
-🏁 chequered flag; U+1F3C1
-🚩 triangular flag; U+1F6A9
-🎌 crossed flags; U+1F38C
-🏴 black flag; U+1F3F4
-🏳 white flag; U+1F3F3
-🏳️‍🌈 rainbow flag; U+1F3F3 U+FE0F U+200D U+1F308
-🏴‍☠️ pirate flag; U+1F3F4 U+200D U+2620 U+FE0F
-🇦🇨 flag: Ascension Island; U+1F1E6 U+1F1E8
-🇦🇩 flag: Andorra; U+1F1E6 U+1F1E9
-🇦🇪 flag: United Arab Emirates; U+1F1E6 U+1F1EA
-🇦🇫 flag: Afghanistan; U+1F1E6 U+1F1EB
-🇦🇬 flag: Antigua & Barbuda; U+1F1E6 U+1F1EC
-🇦🇮 flag: Anguilla; U+1F1E6 U+1F1EE
-🇦🇱 flag: Albania; U+1F1E6 U+1F1F1
-🇦🇲 flag: Armenia; U+1F1E6 U+1F1F2
-🇦🇴 flag: Angola; U+1F1E6 U+1F1F4
-🇦🇶 flag: Antarctica; U+1F1E6 U+1F1F6
-🇦🇷 flag: Argentina; U+1F1E6 U+1F1F7
-🇦🇸 flag: American Samoa; U+1F1E6 U+1F1F8
-🇦🇹 flag: Austria; U+1F1E6 U+1F1F9
-🇦🇺 flag: Australia; U+1F1E6 U+1F1FA
-🇦🇼 flag: Aruba; U+1F1E6 U+1F1FC
-🇦🇽 flag: Åland Islands; U+1F1E6 U+1F1FD
-🇦🇿 flag: Azerbaijan; U+1F1E6 U+1F1FF
-🇧🇦 flag: Bosnia & Herzegovina; U+1F1E7 U+1F1E6
-🇧🇧 flag: Barbados; U+1F1E7 U+1F1E7
-🇧🇩 flag: Bangladesh; U+1F1E7 U+1F1E9
-🇧🇪 flag: Belgium; U+1F1E7 U+1F1EA
-🇧🇫 flag: Burkina Faso; U+1F1E7 U+1F1EB
-🇧🇬 flag: Bulgaria; U+1F1E7 U+1F1EC
-🇧🇭 flag: Bahrain; U+1F1E7 U+1F1ED
-🇧🇮 flag: Burundi; U+1F1E7 U+1F1EE
-🇧🇯 flag: Benin; U+1F1E7 U+1F1EF
-🇧🇱 flag: St. Barthélemy; U+1F1E7 U+1F1F1
-🇧🇲 flag: Bermuda; U+1F1E7 U+1F1F2
-🇧🇳 flag: Brunei; U+1F1E7 U+1F1F3
-🇧🇴 flag: Bolivia; U+1F1E7 U+1F1F4
-🇧🇶 flag: Caribbean Netherlands; U+1F1E7 U+1F1F6
-🇧🇷 flag: Brazil; U+1F1E7 U+1F1F7
-🇧🇸 flag: Bahamas; U+1F1E7 U+1F1F8
-🇧🇹 flag: Bhutan; U+1F1E7 U+1F1F9
-🇧🇻 flag: Bouvet Island; U+1F1E7 U+1F1FB
-🇧🇼 flag: Botswana; U+1F1E7 U+1F1FC
-🇧🇾 flag: Belarus; U+1F1E7 U+1F1FE
-🇧🇿 flag: Belize; U+1F1E7 U+1F1FF
-🇨🇦 flag: Canada; U+1F1E8 U+1F1E6
-🇨🇨 flag: Cocos (Keeling) Islands; U+1F1E8 U+1F1E8
-🇨🇩 flag: Congo - Kinshasa; U+1F1E8 U+1F1E9
-🇨🇫 flag: Central African Republic; U+1F1E8 U+1F1EB
-🇨🇬 flag: Congo - Brazzaville; U+1F1E8 U+1F1EC
-🇨🇭 flag: Switzerland; U+1F1E8 U+1F1ED
-🇨🇮 flag: Côte d’Ivoire; U+1F1E8 U+1F1EE
-🇨🇰 flag: Cook Islands; U+1F1E8 U+1F1F0
-🇨🇱 flag: Chile; U+1F1E8 U+1F1F1
-🇨🇲 flag: Cameroon; U+1F1E8 U+1F1F2
-🇨🇳 flag: China; U+1F1E8 U+1F1F3
-🇨🇴 flag: Colombia; U+1F1E8 U+1F1F4
-🇨🇵 flag: Clipperton Island; U+1F1E8 U+1F1F5
-🇨🇷 flag: Costa Rica; U+1F1E8 U+1F1F7
-🇨🇺 flag: Cuba; U+1F1E8 U+1F1FA
-🇨🇻 flag: Cape Verde; U+1F1E8 U+1F1FB
-🇨🇼 flag: Curaçao; U+1F1E8 U+1F1FC
-🇨🇽 flag: Christmas Island; U+1F1E8 U+1F1FD
-🇨🇾 flag: Cyprus; U+1F1E8 U+1F1FE
-🇨🇿 flag: Czechia; U+1F1E8 U+1F1FF
-🇩🇪 flag: Germany; U+1F1E9 U+1F1EA
-🇩🇬 flag: Diego Garcia; U+1F1E9 U+1F1EC
-🇩🇯 flag: Djibouti; U+1F1E9 U+1F1EF
-🇩🇰 flag: Denmark; U+1F1E9 U+1F1F0
-🇩🇲 flag: Dominica; U+1F1E9 U+1F1F2
-🇩🇴 flag: Dominican Republic; U+1F1E9 U+1F1F4
-🇩🇿 flag: Algeria; U+1F1E9 U+1F1FF
-🇪🇦 flag: Ceuta & Melilla; U+1F1EA U+1F1E6
-🇪🇨 flag: Ecuador; U+1F1EA U+1F1E8
-🇪🇪 flag: Estonia; U+1F1EA U+1F1EA
-🇪🇬 flag: Egypt; U+1F1EA U+1F1EC
-🇪🇭 flag: Western Sahara; U+1F1EA U+1F1ED
-🇪🇷 flag: Eritrea; U+1F1EA U+1F1F7
-🇪🇸 flag: Spain; U+1F1EA U+1F1F8
-🇪🇹 flag: Ethiopia; U+1F1EA U+1F1F9
-🇪🇺 flag: European Union; U+1F1EA U+1F1FA
-🇫🇮 flag: Finland; U+1F1EB U+1F1EE
-🇫🇯 flag: Fiji; U+1F1EB U+1F1EF
-🇫🇰 flag: Falkland Islands; U+1F1EB U+1F1F0
-🇫🇲 flag: Micronesia; U+1F1EB U+1F1F2
-🇫🇴 flag: Faroe Islands; U+1F1EB U+1F1F4
-🇫🇷 flag: France; U+1F1EB U+1F1F7
-🇬🇦 flag: Gabon; U+1F1EC U+1F1E6
-🇬🇧 flag: United Kingdom; U+1F1EC U+1F1E7
-🇬🇩 flag: Grenada; U+1F1EC U+1F1E9
-🇬🇪 flag: Georgia; U+1F1EC U+1F1EA
-🇬🇫 flag: French Guiana; U+1F1EC U+1F1EB
-🇬🇬 flag: Guernsey; U+1F1EC U+1F1EC
-🇬🇭 flag: Ghana; U+1F1EC U+1F1ED
-🇬🇮 flag: Gibraltar; U+1F1EC U+1F1EE
-🇬🇱 flag: Greenland; U+1F1EC U+1F1F1
-🇬🇲 flag: Gambia; U+1F1EC U+1F1F2
-🇬🇳 flag: Guinea; U+1F1EC U+1F1F3
-🇬🇵 flag: Guadeloupe; U+1F1EC U+1F1F5
-🇬🇶 flag: Equatorial Guinea; U+1F1EC U+1F1F6
-🇬🇷 flag: Greece; U+1F1EC U+1F1F7
-🇬🇸 flag: South Georgia & South Sandwich Islands; U+1F1EC U+1F1F8
-🇬🇹 flag: Guatemala; U+1F1EC U+1F1F9
-🇬🇺 flag: Guam; U+1F1EC U+1F1FA
-🇬🇼 flag: Guinea-Bissau; U+1F1EC U+1F1FC
-🇬🇾 flag: Guyana; U+1F1EC U+1F1FE
-🇭🇰 flag: Hong Kong SAR China; U+1F1ED U+1F1F0
-🇭🇲 flag: Heard & McDonald Islands; U+1F1ED U+1F1F2
-🇭🇳 flag: Honduras; U+1F1ED U+1F1F3
-🇭🇷 flag: Croatia; U+1F1ED U+1F1F7
-🇭🇹 flag: Haiti; U+1F1ED U+1F1F9
-🇭🇺 flag: Hungary; U+1F1ED U+1F1FA
-🇮🇨 flag: Canary Islands; U+1F1EE U+1F1E8
-🇮🇩 flag: Indonesia; U+1F1EE U+1F1E9
-🇮🇪 flag: Ireland; U+1F1EE U+1F1EA
-🇮🇱 flag: Israel; U+1F1EE U+1F1F1
-🇮🇲 flag: Isle of Man; U+1F1EE U+1F1F2
-🇮🇳 flag: India; U+1F1EE U+1F1F3
-🇮🇴 flag: British Indian Ocean Territory; U+1F1EE U+1F1F4
-🇮🇶 flag: Iraq; U+1F1EE U+1F1F6
-🇮🇷 flag: Iran; U+1F1EE U+1F1F7
-🇮🇸 flag: Iceland; U+1F1EE U+1F1F8
-🇮🇹 flag: Italy; U+1F1EE U+1F1F9
-🇯🇪 flag: Jersey; U+1F1EF U+1F1EA
-🇯🇲 flag: Jamaica; U+1F1EF U+1F1F2
-🇯🇴 flag: Jordan; U+1F1EF U+1F1F4
-🇯🇵 flag: Japan; U+1F1EF U+1F1F5
-🇰🇪 flag: Kenya; U+1F1F0 U+1F1EA
-🇰🇬 flag: Kyrgyzstan; U+1F1F0 U+1F1EC
-🇰🇭 flag: Cambodia; U+1F1F0 U+1F1ED
-🇰🇮 flag: Kiribati; U+1F1F0 U+1F1EE
-🇰🇲 flag: Comoros; U+1F1F0 U+1F1F2
-🇰🇳 flag: St. Kitts & Nevis; U+1F1F0 U+1F1F3
-🇰🇵 flag: North Korea; U+1F1F0 U+1F1F5
-🇰🇷 flag: South Korea; U+1F1F0 U+1F1F7
-🇰🇼 flag: Kuwait; U+1F1F0 U+1F1FC
-🇰🇾 flag: Cayman Islands; U+1F1F0 U+1F1FE
-🇰🇿 flag: Kazakhstan; U+1F1F0 U+1F1FF
-🇱🇦 flag: Laos; U+1F1F1 U+1F1E6
-🇱🇧 flag: Lebanon; U+1F1F1 U+1F1E7
-🇱🇨 flag: St. Lucia; U+1F1F1 U+1F1E8
-🇱🇮 flag: Liechtenstein; U+1F1F1 U+1F1EE
-🇱🇰 flag: Sri Lanka; U+1F1F1 U+1F1F0
-🇱🇷 flag: Liberia; U+1F1F1 U+1F1F7
-🇱🇸 flag: Lesotho; U+1F1F1 U+1F1F8
-🇱🇹 flag: Lithuania; U+1F1F1 U+1F1F9
-🇱🇺 flag: Luxembourg; U+1F1F1 U+1F1FA
-🇱🇻 flag: Latvia; U+1F1F1 U+1F1FB
-🇱🇾 flag: Libya; U+1F1F1 U+1F1FE
-🇲🇦 flag: Morocco; U+1F1F2 U+1F1E6
-🇲🇨 flag: Monaco; U+1F1F2 U+1F1E8
-🇲🇩 flag: Moldova; U+1F1F2 U+1F1E9
-🇲🇪 flag: Montenegro; U+1F1F2 U+1F1EA
-🇲🇫 flag: St. Martin; U+1F1F2 U+1F1EB
-🇲🇬 flag: Madagascar; U+1F1F2 U+1F1EC
-🇲🇭 flag: Marshall Islands; U+1F1F2 U+1F1ED
-🇲🇰 flag: Macedonia; U+1F1F2 U+1F1F0
-🇲🇱 flag: Mali; U+1F1F2 U+1F1F1
-🇲🇲 flag: Myanmar (Burma); U+1F1F2 U+1F1F2
-🇲🇳 flag: Mongolia; U+1F1F2 U+1F1F3
-🇲🇴 flag: Macau SAR China; U+1F1F2 U+1F1F4
-🇲🇵 flag: Northern Mariana Islands; U+1F1F2 U+1F1F5
-🇲🇶 flag: Martinique; U+1F1F2 U+1F1F6
-🇲🇷 flag: Mauritania; U+1F1F2 U+1F1F7
-🇲🇸 flag: Montserrat; U+1F1F2 U+1F1F8
-🇲🇹 flag: Malta; U+1F1F2 U+1F1F9
-🇲🇺 flag: Mauritius; U+1F1F2 U+1F1FA
-🇲🇻 flag: Maldives; U+1F1F2 U+1F1FB
-🇲🇼 flag: Malawi; U+1F1F2 U+1F1FC
-🇲🇽 flag: Mexico; U+1F1F2 U+1F1FD
-🇲🇾 flag: Malaysia; U+1F1F2 U+1F1FE
-🇲🇿 flag: Mozambique; U+1F1F2 U+1F1FF
-🇳🇦 flag: Namibia; U+1F1F3 U+1F1E6
-🇳🇨 flag: New Caledonia; U+1F1F3 U+1F1E8
-🇳🇪 flag: Niger; U+1F1F3 U+1F1EA
-🇳🇫 flag: Norfolk Island; U+1F1F3 U+1F1EB
-🇳🇬 flag: Nigeria; U+1F1F3 U+1F1EC
-🇳🇮 flag: Nicaragua; U+1F1F3 U+1F1EE
-🇳🇱 flag: Netherlands; U+1F1F3 U+1F1F1
-🇳🇴 flag: Norway; U+1F1F3 U+1F1F4
-🇳🇵 flag: Nepal; U+1F1F3 U+1F1F5
-🇳🇷 flag: Nauru; U+1F1F3 U+1F1F7
-🇳🇺 flag: Niue; U+1F1F3 U+1F1FA
-🇳🇿 flag: New Zealand; U+1F1F3 U+1F1FF
-🇴🇲 flag: Oman; U+1F1F4 U+1F1F2
-🇵🇦 flag: Panama; U+1F1F5 U+1F1E6
-🇵🇪 flag: Peru; U+1F1F5 U+1F1EA
-🇵🇫 flag: French Polynesia; U+1F1F5 U+1F1EB
-🇵🇬 flag: Papua New Guinea; U+1F1F5 U+1F1EC
-🇵🇭 flag: Philippines; U+1F1F5 U+1F1ED
-🇵🇰 flag: Pakistan; U+1F1F5 U+1F1F0
-🇵🇱 flag: Poland; U+1F1F5 U+1F1F1
-🇵🇲 flag: St. Pierre & Miquelon; U+1F1F5 U+1F1F2
-🇵🇳 flag: Pitcairn Islands; U+1F1F5 U+1F1F3
-🇵🇷 flag: Puerto Rico; U+1F1F5 U+1F1F7
-🇵🇸 flag: Palestinian Territories; U+1F1F5 U+1F1F8
-🇵🇹 flag: Portugal; U+1F1F5 U+1F1F9
-🇵🇼 flag: Palau; U+1F1F5 U+1F1FC
-🇵🇾 flag: Paraguay; U+1F1F5 U+1F1FE
-🇶🇦 flag: Qatar; U+1F1F6 U+1F1E6
-🇷🇪 flag: Réunion; U+1F1F7 U+1F1EA
-🇷🇴 flag: Romania; U+1F1F7 U+1F1F4
-🇷🇸 flag: Serbia; U+1F1F7 U+1F1F8
-🇷🇺 flag: Russia; U+1F1F7 U+1F1FA
-🇷🇼 flag: Rwanda; U+1F1F7 U+1F1FC
-🇸🇦 flag: Saudi Arabia; U+1F1F8 U+1F1E6
-🇸🇧 flag: Solomon Islands; U+1F1F8 U+1F1E7
-🇸🇨 flag: Seychelles; U+1F1F8 U+1F1E8
-🇸🇩 flag: Sudan; U+1F1F8 U+1F1E9
-🇸🇪 flag: Sweden; U+1F1F8 U+1F1EA
-🇸🇬 flag: Singapore; U+1F1F8 U+1F1EC
-🇸🇭 flag: St. Helena; U+1F1F8 U+1F1ED
-🇸🇮 flag: Slovenia; U+1F1F8 U+1F1EE
-🇸🇯 flag: Svalbard & Jan Mayen; U+1F1F8 U+1F1EF
-🇸🇰 flag: Slovakia; U+1F1F8 U+1F1F0
-🇸🇱 flag: Sierra Leone; U+1F1F8 U+1F1F1
-🇸🇲 flag: San Marino; U+1F1F8 U+1F1F2
-🇸🇳 flag: Senegal; U+1F1F8 U+1F1F3
-🇸🇴 flag: Somalia; U+1F1F8 U+1F1F4
-🇸🇷 flag: Suriname; U+1F1F8 U+1F1F7
-🇸🇸 flag: South Sudan; U+1F1F8 U+1F1F8
-🇸🇹 flag: São Tomé & Príncipe; U+1F1F8 U+1F1F9
-🇸🇻 flag: El Salvador; U+1F1F8 U+1F1FB
-🇸🇽 flag: Sint Maarten; U+1F1F8 U+1F1FD
-🇸🇾 flag: Syria; U+1F1F8 U+1F1FE
-🇸🇿 flag: Swaziland; U+1F1F8 U+1F1FF
-🇹🇦 flag: Tristan da Cunha; U+1F1F9 U+1F1E6
-🇹🇨 flag: Turks & Caicos Islands; U+1F1F9 U+1F1E8
-🇹🇩 flag: Chad; U+1F1F9 U+1F1E9
-🇹🇫 flag: French Southern Territories; U+1F1F9 U+1F1EB
-🇹🇬 flag: Togo; U+1F1F9 U+1F1EC
-🇹🇭 flag: Thailand; U+1F1F9 U+1F1ED
-🇹🇯 flag: Tajikistan; U+1F1F9 U+1F1EF
-🇹🇰 flag: Tokelau; U+1F1F9 U+1F1F0
-🇹🇱 flag: Timor-Leste; U+1F1F9 U+1F1F1
-🇹🇲 flag: Turkmenistan; U+1F1F9 U+1F1F2
-🇹🇳 flag: Tunisia; U+1F1F9 U+1F1F3
-🇹🇴 flag: Tonga; U+1F1F9 U+1F1F4
-🇹🇷 flag: Turkey; U+1F1F9 U+1F1F7
-🇹🇹 flag: Trinidad & Tobago; U+1F1F9 U+1F1F9
-🇹🇻 flag: Tuvalu; U+1F1F9 U+1F1FB
-🇹🇼 flag: Taiwan; U+1F1F9 U+1F1FC
-🇹🇿 flag: Tanzania; U+1F1F9 U+1F1FF
-🇺🇦 flag: Ukraine; U+1F1FA U+1F1E6
-🇺🇬 flag: Uganda; U+1F1FA U+1F1EC
-🇺🇲 flag: U.S. Outlying Islands; U+1F1FA U+1F1F2
-🇺🇳 flag: United Nations; U+1F1FA U+1F1F3
-🇺🇸 flag: United States; U+1F1FA U+1F1F8
-🇺🇾 flag: Uruguay; U+1F1FA U+1F1FE
-🇺🇿 flag: Uzbekistan; U+1F1FA U+1F1FF
-🇻🇦 flag: Vatican City; U+1F1FB U+1F1E6
-🇻🇨 flag: St. Vincent & Grenadines; U+1F1FB U+1F1E8
-🇻🇪 flag: Venezuela; U+1F1FB U+1F1EA
-🇻🇬 flag: British Virgin Islands; U+1F1FB U+1F1EC
-🇻🇮 flag: U.S. Virgin Islands; U+1F1FB U+1F1EE
-🇻🇳 flag: Vietnam; U+1F1FB U+1F1F3
-🇻🇺 flag: Vanuatu; U+1F1FB U+1F1FA
-🇼🇫 flag: Wallis & Futuna; U+1F1FC U+1F1EB
-🇼🇸 flag: Samoa; U+1F1FC U+1F1F8
-🇽🇰 flag: Kosovo; U+1F1FD U+1F1F0
-🇾🇪 flag: Yemen; U+1F1FE U+1F1EA
-🇾🇹 flag: Mayotte; U+1F1FE U+1F1F9
-🇿🇦 flag: South Africa; U+1F1FF U+1F1E6
-🇿🇲 flag: Zambia; U+1F1FF U+1F1F2
-🇿🇼 flag: Zimbabwe; U+1F1FF U+1F1FC
-🏴󠁧󠁢󠁥󠁮󠁧󠁿 flag: England; U+1F3F4 U+E0067 U+E0062 U+E0065 U+E006E U+E0067 U+E007F
-🏴󠁧󠁢󠁳󠁣󠁴󠁿 flag: Scotland; U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F
-🏴󠁧󠁢󠁷󠁬󠁳󠁿 flag: Wales; U+1F3F4 U+E0067 U+E0062 U+E0077 U+E006C U+E0073 U+E007F
+😀 grinning face — smile happy
+😃 grinning face with big eyes — smiley happy joy haha
+😄 grinning face with smiling eyes — smile happy joy laugh pleased
+😁 beaming face with smiling eyes — grin
+😆 grinning squinting face — laughing satisfied happy haha
+😅 grinning face with sweat — smile hot
+🤣 rolling on the floor laughing — rofl lol
+😂 face with tears of joy
+🙂 slightly smiling face
+🙃 upside-down face — upside down
+🫠 melting face — sarcasm dread
+😉 winking face — wink flirt
+😊 smiling face with smiling eyes — blush proud
+😇 smiling face with halo — innocent angel
+🥰 smiling face with hearts — three love
+😍 smiling face with heart-eyes — heart eyes love crush
+🤩 star-struck — star struck eyes
+😘 face blowing a kiss — kissing heart flirt
+😗 kissing face
+☺️ smiling face — relaxed blush pleased
+😚 kissing face with closed eyes
+😙 kissing face with smiling eyes
+🥲 smiling face with tear
+😋 face savoring food — yum tongue lick
+😛 face with tongue — stuck out
+😜 winking face with tongue — stuck out eye prank silly
+🤪 zany face — goofy wacky
+😝 squinting face with tongue — stuck out closed eyes prank
+🤑 money-mouth face — money mouth rich
+🤗 smiling face with open hands — hugs
+🤭 face with hand over mouth — quiet whoops
+🫢 face with open eyes and hand over mouth — gasp shock
+🫣 face with peeking eye
+🤫 shushing face — silence quiet
+🤔 thinking face
+🫡 saluting face — respect
+🤐 zipper-mouth face — zipper mouth silence hush
+🤨 face with raised eyebrow — suspicious
+😐 neutral face — meh
+😑 expressionless face
+😶 face without mouth — no mute silence
+🫥 dotted line face — invisible
+😶‍🌫️ face in clouds
+😏 smirking face — smirk smug
+😒 unamused face — meh
+🙄 face with rolling eyes — roll
+😬 grimacing face
+😮‍💨 face exhaling
+🤥 lying face — liar
+🫨 shaking face — shock
+🙂‍↔️ head shaking horizontally
+🙂‍↕️ head shaking vertically
+😌 relieved face — whew
+😔 pensive face
+😪 sleepy face — tired
+🤤 drooling face
+😴 sleeping face — zzz
+🫩 face with bags under eyes
+😷 face with medical mask — sick ill
+🤒 face with thermometer — sick
+🤕 face with head-bandage — head bandage hurt
+🤢 nauseated face — sick barf disgusted
+🤮 face vomiting — barf sick
+🤧 sneezing face — achoo sick
+🥵 hot face — heat sweating
+🥶 cold face — freezing ice
+🥴 woozy face — groggy
+😵 face with crossed-out eyes — dizzy
+😵‍💫 face with spiral eyes
+🤯 exploding head — mind blown
+🤠 cowboy hat face
+🥳 partying face — celebration birthday
+🥸 disguised face
+😎 smiling face with sunglasses — cool
+🤓 nerd face — geek glasses
+🧐 face with monocle
+😕 confused face
+🫤 face with diagonal mouth — confused
+😟 worried face — nervous
+🙁 slightly frowning face
+☹️ frowning face
+😮 face with open mouth — surprise impressed wow
+😯 hushed face — silence speechless
+😲 astonished face — amazed gasp
+😳 flushed face
+🫪 distorted face
+🥺 pleading face — puppy eyes
+🥹 face holding back tears — gratitude
+😦 frowning face with open mouth
+😧 anguished face — stunned
+😨 fearful face — scared shocked oops
+😰 anxious face with sweat — cold nervous
+😥 sad but relieved face — disappointed phew sweat nervous
+😢 crying face — cry sad tear
+😭 loudly crying face — sob sad cry bawling
+😱 face screaming in fear — scream horror shocked
+😖 confounded face
+😣 persevering face — persevere struggling
+😞 disappointed face — sad
+😓 downcast face with sweat
+😩 weary face — tired
+😫 tired face — upset whine
+🥱 yawning face
+😤 face with steam from nose — triumph smug
+😡 enraged face — rage pout angry
+😠 angry face — mad annoyed
+🤬 face with symbols on mouth — cursing foul
+😈 smiling face with horns — imp devil evil
+👿 angry face with horns — imp devil evil
+💀 skull — dead danger poison
+☠️ skull and crossbones — danger pirate
+💩 pile of poo — hankey poop shit crap
+🤡 clown face
+👹 ogre — japanese monster
+👺 goblin — japanese
+👻 ghost — halloween
+👽 alien — ufo
+👾 alien monster — space invader game retro
+🤖 robot
+😺 grinning cat — smiley
+😸 grinning cat with smiling eyes — smile
+😹 cat with tears of joy
+😻 smiling cat with heart-eyes — heart eyes
+😼 cat with wry smile — smirk
+😽 kissing cat
+🙀 weary cat — scream horror
+😿 crying cat — face sad tear
+😾 pouting cat
+🙈 see-no-evil monkey — see no evil blind ignore
+🙉 hear-no-evil monkey — hear no evil deaf
+🙊 speak-no-evil monkey — speak no evil mute hush
+💌 love letter — email envelope
+💘 heart with arrow — cupid love
+💝 heart with ribbon — gift chocolates
+💖 sparkling heart
+💗 growing heart — heartpulse
+💓 beating heart — heartbeat
+💞 revolving hearts
+💕 two hearts
+💟 heart decoration
+❣️ heart exclamation — heavy
+💔 broken heart
+❤️‍🔥 heart on fire
+❤️‍🩹 mending heart
+❤️ red heart — love
+🩷 pink heart
+🧡 orange heart
+💛 yellow heart
+💚 green heart
+💙 blue heart
+🩵 light blue heart
+💜 purple heart
+🤎 brown heart
+🖤 black heart
+🩶 grey heart
+🤍 white heart
+💋 kiss mark — lipstick
+💯 hundred points — 100 score perfect
+💢 anger symbol — angry
+🫯 fight cloud
+💥 collision — boom explode
+💫 dizzy — star
+💦 sweat droplets — drops water workout
+💨 dashing away — dash wind blow fast
+🕳️ hole
+💬 speech balloon — comment
+👁️‍🗨️ eye in speech bubble
+🗨️ left speech bubble
+🗯️ right anger bubble
+💭 thought balloon — thinking
+💤 ZZZ — sleeping
+👋 waving hand — wave goodbye
+🤚 raised back of hand
+🖐️ hand with fingers splayed — raised
+✋ raised hand — highfive stop
+🖖 vulcan salute — prosper spock
+🫱 rightwards hand
+🫲 leftwards hand
+🫳 palm down hand
+🫴 palm up hand
+🫷 leftwards pushing hand
+🫸 rightwards pushing hand
+👌 OK hand
+🤌 pinched fingers
+🤏 pinching hand
+✌️ victory hand — v peace
+🤞 crossed fingers — luck hopeful
+🫰 hand with index finger and thumb crossed
+🤟 love-you gesture — love you
+🤘 sign of the horns — metal
+🤙 call me hand
+👈 backhand index pointing left — point
+👉 backhand index pointing right — point
+👆 backhand index pointing up — point 2
+🖕 middle finger — fu
+👇 backhand index pointing down — point
+☝️ index pointing up — point
+🫵 index pointing at the viewer
+👍 thumbs up — +1 thumbsup approve ok
+👎 thumbs down — -1 thumbsdown disapprove bury
+✊ raised fist — power
+👊 oncoming fist — facepunch punch attack
+🤛 left-facing fist — left
+🤜 right-facing fist — right
+👏 clapping hands — clap praise applause
+🙌 raising hands — raised hooray
+🫶 heart hands — love
+👐 open hands
+🤲 palms up together
+🤝 handshake — deal
+🙏 folded hands — pray please hope wish
+✍️ writing hand
+💅 nail polish — care beauty manicure
+🤳 selfie
+💪 flexed biceps — muscle flex bicep strong workout
+🦾 mechanical arm
+🦿 mechanical leg
+🦵 leg
+🦶 foot
+👂 ear — hear sound listen
+🦻 ear with hearing aid
+👃 nose — smell
+🧠 brain
+🫀 anatomical heart
+🫁 lungs
+🦷 tooth
+🦴 bone
+👀 eyes — look see watch
+👁️ eye
+👅 tongue — taste
+👄 mouth — lips kiss
+🫦 biting lip
+👶 baby — child newborn
+🧒 child
+👦 boy — child
+👧 girl — child
+🧑 person — adult
+👱 person: blond hair — haired person
+👨 man — mustache father dad
+🧔 person: beard — bearded person
+🧔‍♂️ man: beard — man
+🧔‍♀️ woman: beard — woman
+👨‍🦰 man: red hair — haired man
+👨‍🦱 man: curly hair — haired man
+👨‍🦳 man: white hair — haired man
+👨‍🦲 man: bald — man
+👩 woman — girls
+👩‍🦰 woman: red hair — haired woman
+🧑‍🦰 person: red hair — person
+👩‍🦱 woman: curly hair — haired woman
+🧑‍🦱 person: curly hair — person
+👩‍🦳 woman: white hair — haired woman
+🧑‍🦳 person: white hair — person
+👩‍🦲 woman: bald — woman
+🧑‍🦲 person: bald — person
+👱‍♀️ woman: blond hair — haired woman blonde
+👱‍♂️ man: blond hair — haired man
+🧓 older person — adult
+👴 old man — older
+👵 old woman — older
+🙍 person frowning
+🙍‍♂️ man frowning
+🙍‍♀️ woman frowning
+🙎 person pouting — face
+🙎‍♂️ man pouting
+🙎‍♀️ woman pouting
+🙅 person gesturing NO — good stop halt denied
+🙅‍♂️ man gesturing NO — good ng stop halt denied
+🙅‍♀️ woman gesturing NO — good ng stop halt denied
+🙆 person gesturing OK
+🙆‍♂️ man gesturing OK
+🙆‍♀️ woman gesturing OK
+💁 person tipping hand — information desk
+💁‍♂️ man tipping hand — sassy information
+💁‍♀️ woman tipping hand — sassy information
+🙋 person raising hand
+🙋‍♂️ man raising hand
+🙋‍♀️ woman raising hand
+🧏 deaf person
+🧏‍♂️ deaf man
+🧏‍♀️ deaf woman
+🙇 person bowing — bow respect thanks
+🙇‍♂️ man bowing — respect thanks
+🙇‍♀️ woman bowing — respect thanks
+🤦 person facepalming — facepalm
+🤦‍♂️ man facepalming
+🤦‍♀️ woman facepalming
+🤷 person shrugging — shrug
+🤷‍♂️ man shrugging
+🤷‍♀️ woman shrugging
+🧑‍⚕️ health worker
+👨‍⚕️ man health worker — doctor nurse
+👩‍⚕️ woman health worker — doctor nurse
+🧑‍🎓 student
+👨‍🎓 man student — graduation
+👩‍🎓 woman student — graduation
+🧑‍🏫 teacher
+👨‍🏫 man teacher — school professor
+👩‍🏫 woman teacher — school professor
+🧑‍⚖️ judge
+👨‍⚖️ man judge — justice
+👩‍⚖️ woman judge — justice
+🧑‍🌾 farmer
+👨‍🌾 man farmer
+👩‍🌾 woman farmer
+🧑‍🍳 cook
+👨‍🍳 man cook — chef
+👩‍🍳 woman cook — chef
+🧑‍🔧 mechanic
+👨‍🔧 man mechanic
+👩‍🔧 woman mechanic
+🧑‍🏭 factory worker
+👨‍🏭 man factory worker
+👩‍🏭 woman factory worker
+🧑‍💼 office worker
+👨‍💼 man office worker — business
+👩‍💼 woman office worker — business
+🧑‍🔬 scientist
+👨‍🔬 man scientist — research
+👩‍🔬 woman scientist — research
+🧑‍💻 technologist
+👨‍💻 man technologist — coder
+👩‍💻 woman technologist — coder
+🧑‍🎤 singer
+👨‍🎤 man singer — rockstar
+👩‍🎤 woman singer — rockstar
+🧑‍🎨 artist
+👨‍🎨 man artist — painter
+👩‍🎨 woman artist — painter
+🧑‍✈️ pilot
+👨‍✈️ man pilot
+👩‍✈️ woman pilot
+🧑‍🚀 astronaut
+👨‍🚀 man astronaut — space
+👩‍🚀 woman astronaut — space
+🧑‍🚒 firefighter
+👨‍🚒 man firefighter
+👩‍🚒 woman firefighter
+👮 police officer — cop law
+👮‍♂️ man police officer — policeman law cop
+👮‍♀️ woman police officer — policewoman law cop
+🕵️ detective — sleuth
+🕵️‍♂️ man detective — male sleuth
+🕵️‍♀️ woman detective — female sleuth
+💂 guard
+💂‍♂️ man guard — guardsman
+💂‍♀️ woman guard — guardswoman
+🥷 ninja
+👷 construction worker — helmet
+👷‍♂️ man construction worker — helmet
+👷‍♀️ woman construction worker — helmet
+🫅 person with crown
+🤴 prince — crown royal
+👸 princess — crown royal
+👳 person wearing turban — with
+👳‍♂️ man wearing turban — with
+👳‍♀️ woman wearing turban — with
+👲 person with skullcap — man gua pi mao
+🧕 woman with headscarf — hijab
+🤵 person in tuxedo — groom marriage wedding
+🤵‍♂️ man in tuxedo
+🤵‍♀️ woman in tuxedo
+👰 person with veil — marriage wedding
+👰‍♂️ man with veil
+👰‍♀️ woman with veil — bride
+🤰 pregnant woman
+🫃 pregnant man
+🫄 pregnant person
+🤱 breast-feeding — breast feeding nursing
+👩‍🍼 woman feeding baby
+👨‍🍼 man feeding baby
+🧑‍🍼 person feeding baby
+👼 baby angel
+🎅 Santa Claus — christmas
+🤶 Mrs. Claus — mrs santa
+🧑‍🎄 Mx Claus
+🦸 superhero
+🦸‍♂️ man superhero
+🦸‍♀️ woman superhero
+🦹 supervillain
+🦹‍♂️ man supervillain
+🦹‍♀️ woman supervillain
+🧙 mage — wizard
+🧙‍♂️ man mage — wizard
+🧙‍♀️ woman mage — wizard
+🧚 fairy
+🧚‍♂️ man fairy
+🧚‍♀️ woman fairy
+🧛 vampire
+🧛‍♂️ man vampire
+🧛‍♀️ woman vampire
+🧜 merperson
+🧜‍♂️ merman
+🧜‍♀️ mermaid
+🧝 elf
+🧝‍♂️ man elf
+🧝‍♀️ woman elf
+🧞 genie
+🧞‍♂️ man genie
+🧞‍♀️ woman genie
+🧟 zombie
+🧟‍♂️ man zombie
+🧟‍♀️ woman zombie
+🧌 troll
+🫈 hairy creature
+💆 person getting massage — spa
+💆‍♂️ man getting massage — spa
+💆‍♀️ woman getting massage — spa
+💇 person getting haircut — beauty
+💇‍♂️ man getting haircut
+💇‍♀️ woman getting haircut
+🚶 person walking
+🚶‍♂️ man walking
+🚶‍♀️ woman walking
+🚶‍➡️ person walking facing right
+🚶‍♀️‍➡️ woman walking facing right
+🚶‍♂️‍➡️ man walking facing right
+🧍 person standing
+🧍‍♂️ man standing
+🧍‍♀️ woman standing
+🧎 person kneeling
+🧎‍♂️ man kneeling
+🧎‍♀️ woman kneeling
+🧎‍➡️ person kneeling facing right
+🧎‍♀️‍➡️ woman kneeling facing right
+🧎‍♂️‍➡️ man kneeling facing right
+🧑‍🦯 person with white cane — probing
+🧑‍🦯‍➡️ person with white cane facing right
+👨‍🦯 man with white cane — probing
+👨‍🦯‍➡️ man with white cane facing right
+👩‍🦯 woman with white cane — probing
+👩‍🦯‍➡️ woman with white cane facing right
+🧑‍🦼 person in motorized wheelchair
+🧑‍🦼‍➡️ person in motorized wheelchair facing right
+👨‍🦼 man in motorized wheelchair
+👨‍🦼‍➡️ man in motorized wheelchair facing right
+👩‍🦼 woman in motorized wheelchair
+👩‍🦼‍➡️ woman in motorized wheelchair facing right
+🧑‍🦽 person in manual wheelchair
+🧑‍🦽‍➡️ person in manual wheelchair facing right
+👨‍🦽 man in manual wheelchair
+👨‍🦽‍➡️ man in manual wheelchair facing right
+👩‍🦽 woman in manual wheelchair
+👩‍🦽‍➡️ woman in manual wheelchair facing right
+🏃 person running — runner exercise workout marathon
+🏃‍♂️ man running — exercise workout marathon
+🏃‍♀️ woman running — exercise workout marathon
+🏃‍➡️ person running facing right
+🏃‍♀️‍➡️ woman running facing right
+🏃‍♂️‍➡️ man running facing right
+🧑‍🩰 ballet dancer
+💃 woman dancing — dancer dress
+🕺 man dancing — dancer
+🕴️ person in suit levitating — business
+👯 people with bunny ears — dancers
+👯‍♂️ men with bunny ears — dancing
+👯‍♀️ women with bunny ears — dancing
+🧖 person in steamy room — sauna
+🧖‍♂️ man in steamy room — sauna
+🧖‍♀️ woman in steamy room — sauna
+🧗 person climbing — bouldering
+🧗‍♂️ man climbing — bouldering
+🧗‍♀️ woman climbing — bouldering
+🤺 person fencing
+🏇 horse racing
+⛷️ skier
+🏂 snowboarder
+🏌️ person golfing
+🏌️‍♂️ man golfing
+🏌️‍♀️ woman golfing
+🏄 person surfing — surfer
+🏄‍♂️ man surfing
+🏄‍♀️ woman surfing
+🚣 person rowing boat — rowboat
+🚣‍♂️ man rowing boat
+🚣‍♀️ woman rowing boat
+🏊 person swimming — swimmer
+🏊‍♂️ man swimming
+🏊‍♀️ woman swimming
+⛹️ person bouncing ball — basketball
+⛹️‍♂️ man bouncing ball — basketball
+⛹️‍♀️ woman bouncing ball — basketball
+🏋️ person lifting weights — weight gym workout
+🏋️‍♂️ man lifting weights — weight gym workout
+🏋️‍♀️ woman lifting weights — weight gym workout
+🚴 person biking — bicyclist
+🚴‍♂️ man biking
+🚴‍♀️ woman biking
+🚵 person mountain biking — bicyclist
+🚵‍♂️ man mountain biking
+🚵‍♀️ woman mountain biking
+🤸 person cartwheeling
+🤸‍♂️ man cartwheeling
+🤸‍♀️ woman cartwheeling
+🤼 people wrestling
+🤼‍♂️ men wrestling
+🤼‍♀️ women wrestling
+🤽 person playing water polo
+🤽‍♂️ man playing water polo
+🤽‍♀️ woman playing water polo
+🤾 person playing handball
+🤾‍♂️ man playing handball
+🤾‍♀️ woman playing handball
+🤹 person juggling
+🤹‍♂️ man juggling
+🤹‍♀️ woman juggling
+🧘 person in lotus position — meditation
+🧘‍♂️ man in lotus position — meditation
+🧘‍♀️ woman in lotus position — meditation
+🛀 person taking bath — shower
+🛌 person in bed — sleeping
+🧑‍🤝‍🧑 people holding hands — couple date
+👭 women holding hands — two couple date
+👫 woman and man holding hands — couple date
+👬 men holding hands — two couple date
+💏 kiss — couplekiss
+👩‍❤️‍💋‍👨 kiss: woman, man — couplekiss woman
+👨‍❤️‍💋‍👨 kiss: man, man — couplekiss
+👩‍❤️‍💋‍👩 kiss: woman, woman — couplekiss
+💑 couple with heart
+👩‍❤️‍👨 couple with heart: woman, man — heart woman
+👨‍❤️‍👨 couple with heart: man, man — heart
+👩‍❤️‍👩 couple with heart: woman, woman — heart
+👨‍👩‍👦 family: man, woman, boy — family man woman
+👨‍👩‍👧 family: man, woman, girl — family man woman
+👨‍👩‍👧‍👦 family: man, woman, girl, boy — family man woman girl
+👨‍👩‍👦‍👦 family: man, woman, boy, boy — family man woman
+👨‍👩‍👧‍👧 family: man, woman, girl, girl — family man woman
+👨‍👨‍👦 family: man, man, boy — family man
+👨‍👨‍👧 family: man, man, girl — family man
+👨‍👨‍👧‍👦 family: man, man, girl, boy — family man girl
+👨‍👨‍👦‍👦 family: man, man, boy, boy — family man
+👨‍👨‍👧‍👧 family: man, man, girl, girl — family man
+👩‍👩‍👦 family: woman, woman, boy — family woman
+👩‍👩‍👧 family: woman, woman, girl — family woman
+👩‍👩‍👧‍👦 family: woman, woman, girl, boy — family woman girl
+👩‍👩‍👦‍👦 family: woman, woman, boy, boy — family woman
+👩‍👩‍👧‍👧 family: woman, woman, girl, girl — family woman
+👨‍👦 family: man, boy — family man
+👨‍👦‍👦 family: man, boy, boy — family man
+👨‍👧 family: man, girl — family man
+👨‍👧‍👦 family: man, girl, boy — family man girl
+👨‍👧‍👧 family: man, girl, girl — family man
+👩‍👦 family: woman, boy — family woman
+👩‍👦‍👦 family: woman, boy, boy — family woman
+👩‍👧 family: woman, girl — family woman
+👩‍👧‍👦 family: woman, girl, boy — family woman girl
+👩‍👧‍👧 family: woman, girl, girl — family woman
+🗣️ speaking head
+👤 bust in silhouette — user
+👥 busts in silhouette — users group team
+🫂 people hugging
+👪 family — home parents child
+🧑‍🧑‍🧒 family: adult, adult, child — family adult
+🧑‍🧑‍🧒‍🧒 family: adult, adult, child, child — family adult
+🧑‍🧒 family: adult, child — family adult
+🧑‍🧒‍🧒 family: adult, child, child — family adult
+👣 footprints — feet tracks
+🫆 fingerprint
+🐵 monkey face
+🐒 monkey
+🦍 gorilla
+🦧 orangutan
+🐶 dog face — pet
+🐕 dog — dog2
+🦮 guide dog
+🐕‍🦺 service dog
+🐩 poodle — dog
+🐺 wolf
+🦊 fox — face
+🦝 raccoon
+🐱 cat face — pet
+🐈 cat — cat2
+🐈‍⬛ black cat
+🦁 lion
+🐯 tiger face
+🐅 tiger — tiger2
+🐆 leopard
+🐴 horse face
+🫎 moose — canada
+🫏 donkey — mule
+🐎 horse — racehorse speed
+🦄 unicorn
+🦓 zebra
+🦌 deer
+🦬 bison
+🐮 cow face
+🐂 ox
+🐃 water buffalo
+🐄 cow — cow2
+🐷 pig face
+🐖 pig — pig2
+🐗 boar
+🐽 pig nose
+🐏 ram
+🐑 ewe — sheep
+🐐 goat
+🐪 camel — dromedary desert
+🐫 two-hump camel
+🦙 llama
+🦒 giraffe
+🐘 elephant
+🦣 mammoth
+🦏 rhinoceros
+🦛 hippopotamus
+🐭 mouse face
+🐁 mouse — mouse2
+🐀 rat
+🐹 hamster — pet
+🐰 rabbit face — bunny
+🐇 rabbit — rabbit2
+🐿️ chipmunk
+🦫 beaver
+🦔 hedgehog
+🦇 bat
+🐻 bear
+🐻‍❄️ polar bear
+🐨 koala
+🐼 panda — face
+🦥 sloth
+🦦 otter
+🦨 skunk
+🦘 kangaroo
+🦡 badger
+🐾 paw prints — feet
+🦃 turkey — thanksgiving
+🐔 chicken
+🐓 rooster
+🐣 hatching chick
+🐤 baby chick
+🐥 front-facing baby chick — hatched
+🐦 bird
+🐧 penguin
+🕊️ dove — peace
+🦅 eagle
+🦆 duck
+🦢 swan
+🦉 owl
+🦤 dodo
+🪶 feather
+🦩 flamingo
+🦚 peacock
+🦜 parrot
+🪽 wing — fly
+🐦‍⬛ black bird
+🪿 goose — honk
+🐦‍🔥 phoenix
+🐸 frog
+🐊 crocodile
+🐢 turtle — slow
+🦎 lizard
+🐍 snake
+🐲 dragon face
+🐉 dragon
+🦕 sauropod — dinosaur
+🦖 T-Rex — dinosaur
+🐳 spouting whale — sea
+🐋 whale — whale2
+🐬 dolphin — flipper
+🫍 orca
+🦭 seal
+🐟 fish
+🐠 tropical fish
+🐡 blowfish
+🦈 shark
+🐙 octopus
+🐚 spiral shell — sea beach
+🪸 coral
+🪼 jellyfish
+🦀 crab
+🦞 lobster
+🦐 shrimp
+🦑 squid
+🦪 oyster
+🐌 snail — slow
+🦋 butterfly
+🐛 bug
+🐜 ant
+🐝 honeybee — bee
+🪲 beetle
+🐞 lady beetle — bug
+🦗 cricket
+🪳 cockroach
+🕷️ spider
+🕸️ spider web
+🦂 scorpion
+🦟 mosquito
+🪰 fly
+🪱 worm
+🦠 microbe — germ
+💐 bouquet — flowers
+🌸 cherry blossom — flower spring
+💮 white flower
+🪷 lotus
+🏵️ rosette
+🌹 rose — flower
+🥀 wilted flower
+🌺 hibiscus
+🌻 sunflower
+🌼 blossom
+🌷 tulip — flower
+🪻 hyacinth
+🌱 seedling — plant
+🪴 potted plant
+🌲 evergreen tree — wood
+🌳 deciduous tree — wood
+🌴 palm tree
+🌵 cactus
+🌾 sheaf of rice — ear
+🌿 herb
+☘️ shamrock
+🍀 four leaf clover — luck
+🍁 maple leaf — canada
+🍂 fallen leaf — autumn
+🍃 leaf fluttering in wind — leaves
+🪹 empty nest
+🪺 nest with eggs
+🍄 mushroom — fungus
+🪾 leafless tree
+🍇 grapes
+🍈 melon
+🍉 watermelon
+🍊 tangerine — orange mandarin
+🍋 lemon
+🍋‍🟩 lime
+🍌 banana — fruit
+🍍 pineapple
+🥭 mango
+🍎 red apple
+🍏 green apple — fruit
+🍐 pear
+🍑 peach
+🍒 cherries — fruit
+🍓 strawberry — fruit
+🫐 blueberries
+🥝 kiwi fruit
+🍅 tomato
+🫒 olive
+🥥 coconut
+🥑 avocado
+🍆 eggplant — aubergine
+🥔 potato
+🥕 carrot
+🌽 ear of corn
+🌶️ hot pepper — spicy
+🫑 bell pepper
+🥒 cucumber
+🥬 leafy green
+🥦 broccoli
+🧄 garlic
+🧅 onion
+🥜 peanuts
+🫘 beans
+🌰 chestnut
+🫚 ginger root
+🫛 pea pod
+🍄‍🟫 brown mushroom
+🫜 root vegetable
+🍞 bread — toast
+🥐 croissant
+🥖 baguette bread
+🫓 flatbread
+🥨 pretzel
+🥯 bagel
+🥞 pancakes
+🧇 waffle
+🧀 cheese wedge
+🍖 meat on bone
+🍗 poultry leg — meat chicken
+🥩 cut of meat
+🥓 bacon
+🍔 hamburger — burger
+🍟 french fries
+🍕 pizza
+🌭 hot dog — hotdog
+🥪 sandwich
+🌮 taco
+🌯 burrito
+🫔 tamale
+🥙 stuffed flatbread
+🧆 falafel
+🥚 egg
+🍳 cooking — fried egg breakfast
+🥘 shallow pan of food — paella curry
+🍲 pot of food — stew
+🫕 fondue
+🥣 bowl with spoon
+🥗 green salad
+🍿 popcorn
+🧈 butter
+🧂 salt
+🥫 canned food
+🍱 bento box
+🍘 rice cracker
+🍙 rice ball
+🍚 cooked rice
+🍛 curry rice
+🍜 steaming bowl — ramen noodle
+🍝 spaghetti — pasta
+🍠 roasted sweet potato
+🍢 oden
+🍣 sushi
+🍤 fried shrimp — tempura
+🍥 fish cake with swirl
+🥮 moon cake
+🍡 dango
+🥟 dumpling
+🥠 fortune cookie
+🥡 takeout box
+🍦 soft ice cream — icecream
+🍧 shaved ice
+🍨 ice cream
+🍩 doughnut
+🍪 cookie
+🎂 birthday cake — party
+🍰 shortcake — cake dessert
+🧁 cupcake
+🥧 pie
+🍫 chocolate bar
+🍬 candy — sweet
+🍭 lollipop
+🍮 custard
+🍯 honey pot
+🍼 baby bottle — milk
+🥛 glass of milk
+☕ hot beverage — coffee cafe espresso
+🫖 teapot
+🍵 teacup without handle — tea green breakfast
+🍶 sake
+🍾 bottle with popping cork — champagne bubbly celebration
+🍷 wine glass
+🍸 cocktail glass — drink
+🍹 tropical drink — summer vacation
+🍺 beer mug — drink
+🍻 clinking beer mugs — beers drinks
+🥂 clinking glasses — cheers toast
+🥃 tumbler glass — whisky
+🫗 pouring liquid
+🥤 cup with straw
+🧋 bubble tea
+🧃 beverage box
+🧉 mate
+🧊 ice — cube
+🥢 chopsticks
+🍽️ fork and knife with plate — cutlery dining dinner
+🍴 fork and knife — cutlery
+🥄 spoon
+🔪 kitchen knife — hocho cut chop
+🫙 jar
+🏺 amphora
+🌍 globe showing Europe-Africa — earth africa world international
+🌎 globe showing Americas — earth world international
+🌏 globe showing Asia-Australia — earth asia world international
+🌐 globe with meridians — world global international
+🗺️ world map — travel
+🗾 map of Japan
+🧭 compass
+🏔️ snow-capped mountain — snow
+⛰️ mountain
+🛘 landslide
+🌋 volcano
+🗻 mount fuji
+🏕️ camping
+🏖️ beach with umbrella
+🏜️ desert
+🏝️ desert island
+🏞️ national park
+🏟️ stadium
+🏛️ classical building
+🏗️ building construction
+🧱 brick — bricks
+🪨 rock
+🪵 wood
+🛖 hut
+🏘️ houses
+🏚️ derelict house
+🏠 house
+🏡 house with garden
+🏢 office building
+🏣 Japanese post office
+🏤 post office — european
+🏥 hospital
+🏦 bank
+🏨 hotel
+🏩 love hotel
+🏪 convenience store
+🏫 school
+🏬 department store
+🏭 factory
+🏯 Japanese castle
+🏰 castle — european
+💒 wedding — marriage
+🗼 Tokyo tower
+🗽 Statue of Liberty
+⛪ church
+🕌 mosque
+🛕 hindu temple
+🕍 synagogue
+⛩️ shinto shrine
+🕋 kaaba
+⛲ fountain
+⛺ tent — camping
+🌁 foggy — karl
+🌃 night with stars
+🏙️ cityscape — skyline
+🌄 sunrise over mountains
+🌅 sunrise
+🌆 cityscape at dusk — city sunset
+🌇 sunset — city sunrise
+🌉 bridge at night
+♨️ hot springs — hotsprings
+🎠 carousel horse
+🛝 playground slide
+🎡 ferris wheel
+🎢 roller coaster
+💈 barber pole
+🎪 circus tent
+🚂 locomotive — steam train
+🚃 railway car
+🚄 high-speed train — bullettrain side
+🚅 bullet train — bullettrain front
+🚆 train — train2
+🚇 metro
+🚈 light rail
+🚉 station
+🚊 tram
+🚝 monorail
+🚞 mountain railway
+🚋 tram car — train
+🚌 bus
+🚍 oncoming bus
+🚎 trolleybus
+🚐 minibus
+🚑 ambulance
+🚒 fire engine
+🚓 police car
+🚔 oncoming police car
+🚕 taxi
+🚖 oncoming taxi
+🚗 automobile — car red
+🚘 oncoming automobile
+🚙 sport utility vehicle — blue car
+🛻 pickup truck
+🚚 delivery truck
+🚛 articulated lorry
+🚜 tractor
+🏎️ racing car
+🏍️ motorcycle
+🛵 motor scooter
+🦽 manual wheelchair
+🦼 motorized wheelchair
+🛺 auto rickshaw
+🚲 bicycle — bike
+🛴 kick scooter
+🛹 skateboard
+🛼 roller skate
+🚏 bus stop — busstop
+🛣️ motorway
+🛤️ railway track
+🛢️ oil drum
+⛽ fuel pump — fuelpump
+🛞 wheel
+🚨 police car light — rotating 911 emergency
+🚥 horizontal traffic light
+🚦 vertical traffic light — semaphore
+🛑 stop sign
+🚧 construction — wip
+⚓ anchor — ship
+🛟 ring buoy — life preserver
+⛵ sailboat — boat
+🛶 canoe
+🚤 speedboat — ship
+🛳️ passenger ship — cruise
+⛴️ ferry
+🛥️ motor boat
+🚢 ship
+✈️ airplane — flight
+🛩️ small airplane — flight
+🛫 airplane departure — flight
+🛬 airplane arrival — flight
+🪂 parachute
+💺 seat
+🚁 helicopter
+🚟 suspension railway
+🚠 mountain cableway
+🚡 aerial tramway
+🛰️ satellite — artificial orbit space
+🚀 rocket — ship launch
+🛸 flying saucer — ufo
+🛎️ bellhop bell
+🧳 luggage
+⌛ hourglass done — time
+⏳ hourglass not done — flowing sand time
+⌚ watch — time
+⏰ alarm clock — morning
+⏱️ stopwatch
+⏲️ timer clock
+🕰️ mantelpiece clock
+🕛 twelve o’clock — clock12
+🕧 twelve-thirty — clock1230
+🕐 one o’clock — clock1
+🕜 one-thirty — clock130
+🕑 two o’clock — clock2
+🕝 two-thirty — clock230
+🕒 three o’clock — clock3
+🕞 three-thirty — clock330
+🕓 four o’clock — clock4
+🕟 four-thirty — clock430
+🕔 five o’clock — clock5
+🕠 five-thirty — clock530
+🕕 six o’clock — clock6
+🕡 six-thirty — clock630
+🕖 seven o’clock — clock7
+🕢 seven-thirty — clock730
+🕗 eight o’clock — clock8
+🕣 eight-thirty — clock830
+🕘 nine o’clock — clock9
+🕤 nine-thirty — clock930
+🕙 ten o’clock — clock10
+🕥 ten-thirty — clock1030
+🕚 eleven o’clock — clock11
+🕦 eleven-thirty — clock1130
+🌑 new moon
+🌒 waxing crescent moon
+🌓 first quarter moon
+🌔 waxing gibbous moon
+🌕 full moon
+🌖 waning gibbous moon
+🌗 last quarter moon
+🌘 waning crescent moon
+🌙 crescent moon — night
+🌚 new moon face — with
+🌛 first quarter moon face — with
+🌜 last quarter moon face — with
+🌡️ thermometer
+☀️ sun — sunny weather
+🌝 full moon face — with
+🌞 sun with face — summer
+🪐 ringed planet
+⭐ star
+🌟 glowing star — star2
+🌠 shooting star — stars
+🌌 milky way
+☁️ cloud
+⛅ sun behind cloud — partly sunny weather
+⛈️ cloud with lightning and rain
+🌤️ sun behind small cloud
+🌥️ sun behind large cloud
+🌦️ sun behind rain cloud
+🌧️ cloud with rain
+🌨️ cloud with snow
+🌩️ cloud with lightning
+🌪️ tornado
+🌫️ fog
+🌬️ wind face
+🌀 cyclone — swirl
+🌈 rainbow
+🌂 closed umbrella — weather rain
+☂️ umbrella — open
+☔ umbrella with rain drops — weather
+⛱️ umbrella on ground — parasol beach
+⚡ high voltage — zap lightning thunder
+❄️ snowflake — winter cold weather
+☃️ snowman — with snow winter christmas
+⛄ snowman without snow — winter
+☄️ comet
+🔥 fire — burn
+💧 droplet — water
+🌊 water wave — ocean sea
+🎃 jack-o-lantern — jack o lantern halloween
+🎄 Christmas tree
+🎆 fireworks — festival celebration
+🎇 sparkler
+🧨 firecracker
+✨ sparkles — shiny
+🎈 balloon — party birthday
+🎉 party popper — tada hooray
+🎊 confetti ball
+🎋 tanabata tree
+🎍 pine decoration — bamboo
+🎎 Japanese dolls
+🎏 carp streamer — flags
+🎐 wind chime
+🎑 moon viewing ceremony — rice scene
+🧧 red envelope
+🎀 ribbon
+🎁 wrapped gift — present birthday christmas
+🎗️ reminder ribbon
+🎟️ admission tickets
+🎫 ticket
+🎖️ military medal
+🏆 trophy — award contest winner
+🏅 sports medal — gold winner
+🥇 1st place medal — gold
+🥈 2nd place medal — silver
+🥉 3rd place medal — bronze
+⚽ soccer ball — sports
+⚾ baseball — sports
+🥎 softball
+🏀 basketball — sports
+🏐 volleyball
+🏈 american football — sports
+🏉 rugby football
+🎾 tennis — sports
+🥏 flying disc
+🎳 bowling
+🏏 cricket game
+🏑 field hockey
+🏒 ice hockey
+🥍 lacrosse
+🏓 ping pong
+🏸 badminton
+🥊 boxing glove
+🥋 martial arts uniform
+🥅 goal net
+⛳ flag in hole — golf
+⛸️ ice skate — skating
+🎣 fishing pole — and fish
+🤿 diving mask
+🎽 running shirt — with sash marathon
+🎿 skis — ski
+🛷 sled
+🥌 curling stone
+🎯 bullseye — dart target
+🪀 yo-yo — yo
+🪁 kite
+🔫 water pistol — gun shoot weapon
+🎱 pool 8 ball — 8ball billiards
+🔮 crystal ball — fortune
+🪄 magic wand
+🎮 video game — play controller console
+🕹️ joystick
+🎰 slot machine
+🎲 game die — dice gambling
+🧩 puzzle piece — jigsaw
+🧸 teddy bear
+🪅 piñata — pinata
+🪩 mirror ball — disco party
+🪆 nesting dolls
+♠️ spade suit — spades
+♥️ heart suit — hearts
+♦️ diamond suit — diamonds
+♣️ club suit — clubs
+♟️ chess pawn
+🃏 joker — black
+🀄 mahjong red dragon
+🎴 flower playing cards
+🎭 performing arts — theater drama
+🖼️ framed picture
+🎨 artist palette — art design paint
+🧵 thread
+🪡 sewing needle
+🧶 yarn
+🪢 knot
+👓 glasses — eyeglasses
+🕶️ sunglasses — dark
+🥽 goggles
+🥼 lab coat
+🦺 safety vest
+👔 necktie — shirt formal
+👕 t-shirt — shirt tshirt
+👖 jeans — pants
+🧣 scarf
+🧤 gloves
+🧥 coat
+🧦 socks
+👗 dress
+👘 kimono
+🥻 sari
+🩱 one-piece swimsuit — one piece
+🩲 briefs — swim brief
+🩳 shorts
+👙 bikini — beach
+👚 woman’s clothes — womans
+🪭 folding hand fan — sensu
+👛 purse
+👜 handbag — bag
+👝 clutch bag — pouch
+🛍️ shopping bags
+🎒 backpack — school satchel
+🩴 thong sandal
+👞 man’s shoe — mans
+👟 running shoe — athletic sneaker sport
+🥾 hiking boot
+🥿 flat shoe
+👠 high-heeled shoe — high heel
+👡 woman’s sandal — shoe
+🩰 ballet shoes
+👢 woman’s boot
+🪮 hair pick
+👑 crown — king queen royal
+👒 woman’s hat — womans
+🎩 top hat — tophat classy
+🎓 graduation cap — mortar board education college university
+🧢 billed cap
+🪖 military helmet
+⛑️ rescue worker’s helmet — worker
+📿 prayer beads
+💄 lipstick — makeup
+💍 ring — wedding marriage engaged
+💎 gem stone — diamond
+🔇 muted speaker — mute sound volume
+🔈 speaker low volume
+🔉 speaker medium volume — sound
+🔊 speaker high volume — loud sound
+📢 loudspeaker — announcement
+📣 megaphone — mega
+📯 postal horn
+🔔 bell — sound notification
+🔕 bell with slash — no volume off
+🎼 musical score
+🎵 musical note
+🎶 musical notes — music
+🎙️ studio microphone — podcast
+🎚️ level slider
+🎛️ control knobs
+🎤 microphone — sing
+🎧 headphone — headphones music earphones
+📻 radio — podcast
+🎷 saxophone
+🎺 trumpet
+🪊 trombone
+🪗 accordion
+🎸 guitar — rock
+🎹 musical keyboard — piano
+🎻 violin
+🪕 banjo
+🥁 drum
+🪘 long drum
+🪇 maracas — shaker
+🪈 flute — recorder
+🪉 harp
+📱 mobile phone — iphone smartphone
+📲 mobile phone with arrow — calling call incoming
+☎️ telephone — phone
+📞 telephone receiver — phone call
+📟 pager
+📠 fax machine
+🔋 battery — power
+🪫 low battery
+🔌 electric plug
+💻 laptop — computer desktop screen
+🖥️ desktop computer
+🖨️ printer
+⌨️ keyboard
+🖱️ computer mouse
+🖲️ trackball
+💽 computer disk — minidisc
+💾 floppy disk — save
+💿 optical disk — cd
+📀 dvd
+🧮 abacus
+🎥 movie camera — film video
+🎞️ film frames — strip
+📽️ film projector
+🎬 clapper board — film
+📺 television — tv
+📷 camera — photo
+📸 camera with flash — photo
+📹 video camera
+📼 videocassette — vhs
+🔍 magnifying glass tilted left — mag search zoom
+🔎 magnifying glass tilted right — mag
+🕯️ candle
+💡 light bulb — idea
+🔦 flashlight
+🏮 red paper lantern — izakaya
+🪔 diya lamp
+📔 notebook with decorative cover
+📕 closed book
+📖 open book
+📗 green book
+📘 blue book
+📙 orange book
+📚 books — library
+📓 notebook
+📒 ledger
+📃 page with curl
+📜 scroll — document
+📄 page facing up — document
+📰 newspaper — press
+🗞️ rolled-up newspaper — roll press
+📑 bookmark tabs
+🔖 bookmark
+🏷️ label — tag
+🪙 coin
+💰 money bag — moneybag dollar cream
+🪎 treasure chest
+💴 yen banknote
+💵 dollar banknote — money
+💶 euro banknote
+💷 pound banknote
+💸 money with wings — dollar
+💳 credit card — subscription
+🧾 receipt
+💹 chart increasing with yen
+✉️ envelope — letter email
+📧 e-mail — email
+📨 incoming envelope
+📩 envelope with arrow
+📤 outbox tray
+📥 inbox tray
+📦 package — shipping
+📫 closed mailbox with raised flag
+📪 closed mailbox with lowered flag
+📬 open mailbox with raised flag — mail
+📭 open mailbox with lowered flag — no mail
+📮 postbox
+🗳️ ballot box with ballot
+✏️ pencil — pencil2
+✒️ black nib
+🖋️ fountain pen
+🖊️ pen
+🖌️ paintbrush
+🖍️ crayon
+📝 memo — pencil document note
+💼 briefcase — business
+📁 file folder — directory
+📂 open file folder
+🗂️ card index dividers
+📅 calendar — date schedule
+📆 tear-off calendar — schedule
+🗒️ spiral notepad
+🗓️ spiral calendar
+📇 card index
+📈 chart increasing — with upwards trend graph metrics
+📉 chart decreasing — with downwards trend graph metrics
+📊 bar chart — stats metrics
+📋 clipboard
+📌 pushpin — location
+📍 round pushpin — location
+📎 paperclip
+🖇️ linked paperclips
+📏 straight ruler
+📐 triangular ruler
+✂️ scissors — cut
+🗃️ card file box
+🗄️ file cabinet
+🗑️ wastebasket — trash
+🔒 locked — lock security private
+🔓 unlocked — unlock security
+🔏 locked with pen — lock ink
+🔐 locked with key — closed lock security
+🔑 key — lock password
+🗝️ old key
+🔨 hammer — tool
+🪓 axe
+⛏️ pick
+⚒️ hammer and pick
+🛠️ hammer and wrench
+🗡️ dagger
+⚔️ crossed swords
+💣 bomb — boom
+🪃 boomerang
+🏹 bow and arrow — archery
+🛡️ shield
+🪚 carpentry saw
+🔧 wrench — tool
+🪛 screwdriver
+🔩 nut and bolt
+⚙️ gear
+🗜️ clamp
+⚖️ balance scale
+🦯 white cane — probing
+🔗 link
+⛓️‍💥 broken chain
+⛓️ chains
+🪝 hook
+🧰 toolbox
+🧲 magnet
+🪜 ladder
+🪏 shovel
+⚗️ alembic
+🧪 test tube
+🧫 petri dish
+🧬 dna
+🔬 microscope — science laboratory investigate
+🔭 telescope
+📡 satellite antenna — signal
+💉 syringe — health hospital needle
+🩸 drop of blood
+💊 pill — health medicine
+🩹 adhesive bandage
+🩼 crutch
+🩺 stethoscope
+🩻 x-ray — x ray
+🚪 door
+🛗 elevator
+🪞 mirror
+🪟 window
+🛏️ bed
+🛋️ couch and lamp
+🪑 chair
+🚽 toilet — wc
+🪠 plunger
+🚿 shower — bath
+🛁 bathtub
+🪤 mouse trap
+🪒 razor
+🧴 lotion bottle
+🧷 safety pin
+🧹 broom
+🧺 basket
+🧻 roll of paper — toilet
+🪣 bucket
+🧼 soap
+🫧 bubbles
+🪥 toothbrush
+🧽 sponge
+🧯 fire extinguisher
+🛒 shopping cart
+🚬 cigarette — smoking
+⚰️ coffin — funeral
+🪦 headstone
+⚱️ funeral urn
+🧿 nazar amulet
+🪬 hamsa
+🗿 moai — moyai stone
+🪧 placard
+🪪 identification card
+🏧 ATM sign
+🚮 litter in bin sign — put its place
+🚰 potable water
+♿ wheelchair symbol — accessibility
+🚹 men’s room — mens
+🚺 women’s room — womens
+🚻 restroom — toilet
+🚼 baby symbol
+🚾 water closet — wc toilet restroom
+🛂 passport control
+🛃 customs
+🛄 baggage claim — airport
+🛅 left luggage
+⚠️ warning — wip
+🚸 children crossing
+⛔ no entry — limit
+🚫 prohibited — no entry sign block forbidden
+🚳 no bicycles
+🚭 no smoking
+🚯 no littering — do not litter
+🚱 non-potable water
+🚷 no pedestrians
+📵 no mobile phones
+🔞 no one under eighteen — underage
+☢️ radioactive
+☣️ biohazard
+⬆️ up arrow
+↗️ up-right arrow — upper right
+➡️ right arrow
+↘️ down-right arrow — lower right
+⬇️ down arrow
+↙️ down-left arrow — lower left
+⬅️ left arrow
+↖️ up-left arrow — upper left
+↕️ up-down arrow — up down
+↔️ left-right arrow — left right
+↩️ right arrow curving left — leftwards with hook return
+↪️ left arrow curving right — hook
+⤴️ right arrow curving up — heading
+⤵️ right arrow curving down — heading
+🔃 clockwise vertical arrows
+🔄 counterclockwise arrows button — sync
+🔙 BACK arrow
+🔚 END arrow
+🔛 ON! arrow — on
+🔜 SOON arrow
+🔝 TOP arrow
+🛐 place of worship
+⚛️ atom symbol
+🕉️ om
+✡️ star of David
+☸️ wheel of dharma
+☯️ yin yang
+✝️ latin cross
+☦️ orthodox cross
+☪️ star and crescent
+☮️ peace symbol
+🕎 menorah
+🔯 dotted six-pointed star — six pointed
+🪯 khanda
+♈ Aries
+♉ Taurus
+♊ Gemini
+♋ Cancer
+♌ Leo
+♍ Virgo
+♎ Libra
+♏ Scorpio — scorpius
+♐ Sagittarius
+♑ Capricorn
+♒ Aquarius
+♓ Pisces
+⛎ Ophiuchus
+🔀 shuffle tracks button — twisted rightwards arrows
+🔁 repeat button — loop
+🔂 repeat single button — one
+▶️ play button — arrow forward
+⏩ fast-forward button — fast forward
+⏭️ next track button
+⏯️ play or pause button
+◀️ reverse button — arrow backward
+⏪ fast reverse button — rewind
+⏮️ last track button — previous
+🔼 upwards button — arrow up small
+⏫ fast up button — arrow double
+🔽 downwards button — arrow down small
+⏬ fast down button — arrow double
+⏸️ pause button
+⏹️ stop button
+⏺️ record button
+⏏️ eject button
+🎦 cinema — film movie
+🔅 dim button — low brightness
+🔆 bright button — high brightness
+📶 antenna bars — signal strength wifi
+🛜 wireless — wifi
+📳 vibration mode
+📴 mobile phone off — mute
+♀️ female sign
+♂️ male sign
+⚧️ transgender symbol
+✖️ multiply — heavy multiplication x
+➕ plus — heavy sign
+➖ minus — heavy sign
+➗ divide — heavy division sign
+🟰 heavy equals sign
+♾️ infinity
+‼️ double exclamation mark — bangbang
+⁉️ exclamation question mark — interrobang
+❓ red question mark — confused
+❔ white question mark — grey
+❕ white exclamation mark — grey
+❗ red exclamation mark — heavy bang
+〰️ wavy dash
+💱 currency exchange
+💲 heavy dollar sign
+⚕️ medical symbol
+♻️ recycling symbol — recycle environment green
+⚜️ fleur-de-lis — fleur de lis
+🔱 trident emblem
+📛 name badge
+🔰 Japanese symbol for beginner
+⭕ hollow red circle — o
+✅ check mark button — white
+☑️ check box with check — ballot
+✔️ check mark — heavy
+❌ cross mark — x
+❎ cross mark button — negative squared
+➰ curly loop
+➿ double curly loop
+〽️ part alternation mark
+✳️ eight-spoked asterisk — eight spoked
+✴️ eight-pointed star — eight pointed black
+❇️ sparkle
+©️ copyright
+®️ registered
+™️ trade mark — tm trademark
+🫟 splatter
+#️⃣ keycap: # — hash number
+*️⃣ keycap: * — asterisk
+0️⃣ keycap: 0 — zero
+1️⃣ keycap: 1 — one
+2️⃣ keycap: 2 — two
+3️⃣ keycap: 3 — three
+4️⃣ keycap: 4 — four
+5️⃣ keycap: 5 — five
+6️⃣ keycap: 6 — six
+7️⃣ keycap: 7 — seven
+8️⃣ keycap: 8 — eight
+9️⃣ keycap: 9 — nine
+🔟 keycap: 10 — keycap ten
+🔠 input latin uppercase — capital abcd letters
+🔡 input latin lowercase — abcd
+🔢 input numbers — 1234
+🔣 input symbols
+🔤 input latin letters — abc alphabet
+🅰️ A button (blood type)
+🆎 AB button (blood type)
+🅱️ B button (blood type)
+🆑 CL button
+🆒 COOL button
+🆓 FREE button
+ℹ️ information — source
+🆔 ID button
+Ⓜ️ circled M
+🆕 NEW button — fresh
+🆖 NG button
+🅾️ O button (blood type) — o2
+🆗 OK button — yes
+🅿️ P button — parking
+🆘 SOS button — help emergency
+🆙 UP! button — up
+🆚 VS button
+🈁 Japanese “here” button — koko
+🈂️ Japanese “service charge” button — sa
+🈷️ Japanese “monthly amount” button — u6708
+🈶 Japanese “not free of charge” button — u6709
+🈯 Japanese “reserved” button — u6307
+🉐 Japanese “bargain” button — ideograph advantage
+🈹 Japanese “discount” button — u5272
+🈚 Japanese “free of charge” button — u7121
+🈲 Japanese “prohibited” button — u7981
+🉑 Japanese “acceptable” button — accept
+🈸 Japanese “application” button — u7533
+🈴 Japanese “passing grade” button — u5408
+🈳 Japanese “vacancy” button — u7a7a
+㊗️ Japanese “congratulations” button — congratulations
+㊙️ Japanese “secret” button — secret
+🈺 Japanese “open for business” button — u55b6
+🈵 Japanese “no vacancy” button — u6e80
+🔴 red circle
+🟠 orange circle
+🟡 yellow circle
+🟢 green circle
+🔵 blue circle — large
+🟣 purple circle
+🟤 brown circle
+⚫ black circle
+⚪ white circle
+🟥 red square
+🟧 orange square
+🟨 yellow square
+🟩 green square
+🟦 blue square
+🟪 purple square
+🟫 brown square
+⬛ black large square
+⬜ white large square
+◼️ black medium square
+◻️ white medium square
+◾ black medium-small square — medium small
+◽ white medium-small square — medium small
+▪️ black small square
+▫️ white small square
+🔶 large orange diamond
+🔷 large blue diamond
+🔸 small orange diamond
+🔹 small blue diamond
+🔺 red triangle pointed up — small
+🔻 red triangle pointed down — small
+💠 diamond with a dot — shape inside
+🔘 radio button
+🔳 white square button
+🔲 black square button
+🏁 chequered flag — checkered milestone finish
+🚩 triangular flag — on post
+🎌 crossed flags
+🏴 black flag
+🏳️ white flag
+🏳️‍🌈 rainbow flag — pride
+🏳️‍⚧️ transgender flag
+🏴‍☠️ pirate flag
+🇦🇨 flag: Ascension Island
+🇦🇩 flag: Andorra
+🇦🇪 flag: United Arab Emirates
+🇦🇫 flag: Afghanistan
+🇦🇬 flag: Antigua & Barbuda
+🇦🇮 flag: Anguilla
+🇦🇱 flag: Albania
+🇦🇲 flag: Armenia
+🇦🇴 flag: Angola
+🇦🇶 flag: Antarctica
+🇦🇷 flag: Argentina
+🇦🇸 flag: American Samoa
+🇦🇹 flag: Austria
+🇦🇺 flag: Australia
+🇦🇼 flag: Aruba
+🇦🇽 flag: Åland Islands — aland
+🇦🇿 flag: Azerbaijan
+🇧🇦 flag: Bosnia & Herzegovina
+🇧🇧 flag: Barbados
+🇧🇩 flag: Bangladesh
+🇧🇪 flag: Belgium
+🇧🇫 flag: Burkina Faso
+🇧🇬 flag: Bulgaria
+🇧🇭 flag: Bahrain
+🇧🇮 flag: Burundi
+🇧🇯 flag: Benin
+🇧🇱 flag: St. Barthélemy — st barthelemy
+🇧🇲 flag: Bermuda
+🇧🇳 flag: Brunei
+🇧🇴 flag: Bolivia
+🇧🇶 flag: Caribbean Netherlands
+🇧🇷 flag: Brazil
+🇧🇸 flag: Bahamas
+🇧🇹 flag: Bhutan
+🇧🇻 flag: Bouvet Island
+🇧🇼 flag: Botswana
+🇧🇾 flag: Belarus
+🇧🇿 flag: Belize
+🇨🇦 flag: Canada
+🇨🇨 flag: Cocos (Keeling) Islands — keeling
+🇨🇩 flag: Congo - Kinshasa
+🇨🇫 flag: Central African Republic
+🇨🇬 flag: Congo - Brazzaville
+🇨🇭 flag: Switzerland
+🇨🇮 flag: Côte d’Ivoire — cote divoire ivory
+🇨🇰 flag: Cook Islands
+🇨🇱 flag: Chile
+🇨🇲 flag: Cameroon
+🇨🇳 flag: China — cn
+🇨🇴 flag: Colombia
+🇨🇵 flag: Clipperton Island
+🇨🇶 flag: Sark — flag
+🇨🇷 flag: Costa Rica
+🇨🇺 flag: Cuba
+🇨🇻 flag: Cape Verde
+🇨🇼 flag: Curaçao — curacao
+🇨🇽 flag: Christmas Island
+🇨🇾 flag: Cyprus
+🇨🇿 flag: Czechia — czech republic
+🇩🇪 flag: Germany — de flag
+🇩🇬 flag: Diego Garcia
+🇩🇯 flag: Djibouti
+🇩🇰 flag: Denmark
+🇩🇲 flag: Dominica
+🇩🇴 flag: Dominican Republic
+🇩🇿 flag: Algeria
+🇪🇦 flag: Ceuta & Melilla
+🇪🇨 flag: Ecuador
+🇪🇪 flag: Estonia
+🇪🇬 flag: Egypt
+🇪🇭 flag: Western Sahara
+🇪🇷 flag: Eritrea
+🇪🇸 flag: Spain — es
+🇪🇹 flag: Ethiopia
+🇪🇺 flag: European Union — eu
+🇫🇮 flag: Finland
+🇫🇯 flag: Fiji
+🇫🇰 flag: Falkland Islands
+🇫🇲 flag: Micronesia
+🇫🇴 flag: Faroe Islands
+🇫🇷 flag: France — fr french
+🇬🇦 flag: Gabon
+🇬🇧 flag: United Kingdom — gb uk flag british
+🇬🇩 flag: Grenada
+🇬🇪 flag: Georgia
+🇬🇫 flag: French Guiana
+🇬🇬 flag: Guernsey
+🇬🇭 flag: Ghana
+🇬🇮 flag: Gibraltar
+🇬🇱 flag: Greenland
+🇬🇲 flag: Gambia
+🇬🇳 flag: Guinea
+🇬🇵 flag: Guadeloupe
+🇬🇶 flag: Equatorial Guinea
+🇬🇷 flag: Greece
+🇬🇸 flag: South Georgia & South Sandwich Islands
+🇬🇹 flag: Guatemala
+🇬🇺 flag: Guam
+🇬🇼 flag: Guinea-Bissau — guinea bissau
+🇬🇾 flag: Guyana
+🇭🇰 flag: Hong Kong SAR China
+🇭🇲 flag: Heard & McDonald Islands
+🇭🇳 flag: Honduras
+🇭🇷 flag: Croatia
+🇭🇹 flag: Haiti
+🇭🇺 flag: Hungary
+🇮🇨 flag: Canary Islands
+🇮🇩 flag: Indonesia
+🇮🇪 flag: Ireland
+🇮🇱 flag: Israel
+🇮🇲 flag: Isle of Man
+🇮🇳 flag: India
+🇮🇴 flag: British Indian Ocean Territory
+🇮🇶 flag: Iraq
+🇮🇷 flag: Iran
+🇮🇸 flag: Iceland
+🇮🇹 flag: Italy — it
+🇯🇪 flag: Jersey
+🇯🇲 flag: Jamaica
+🇯🇴 flag: Jordan
+🇯🇵 flag: Japan — jp
+🇰🇪 flag: Kenya
+🇰🇬 flag: Kyrgyzstan
+🇰🇭 flag: Cambodia
+🇰🇮 flag: Kiribati
+🇰🇲 flag: Comoros
+🇰🇳 flag: St. Kitts & Nevis — st
+🇰🇵 flag: North Korea
+🇰🇷 flag: South Korea — kr
+🇰🇼 flag: Kuwait
+🇰🇾 flag: Cayman Islands
+🇰🇿 flag: Kazakhstan
+🇱🇦 flag: Laos
+🇱🇧 flag: Lebanon
+🇱🇨 flag: St. Lucia — st
+🇱🇮 flag: Liechtenstein
+🇱🇰 flag: Sri Lanka
+🇱🇷 flag: Liberia
+🇱🇸 flag: Lesotho
+🇱🇹 flag: Lithuania
+🇱🇺 flag: Luxembourg
+🇱🇻 flag: Latvia
+🇱🇾 flag: Libya
+🇲🇦 flag: Morocco
+🇲🇨 flag: Monaco
+🇲🇩 flag: Moldova
+🇲🇪 flag: Montenegro
+🇲🇫 flag: St. Martin — st
+🇲🇬 flag: Madagascar
+🇲🇭 flag: Marshall Islands
+🇲🇰 flag: North Macedonia
+🇲🇱 flag: Mali
+🇲🇲 flag: Myanmar (Burma) — burma
+🇲🇳 flag: Mongolia
+🇲🇴 flag: Macao SAR China — macau
+🇲🇵 flag: Northern Mariana Islands
+🇲🇶 flag: Martinique
+🇲🇷 flag: Mauritania
+🇲🇸 flag: Montserrat
+🇲🇹 flag: Malta
+🇲🇺 flag: Mauritius
+🇲🇻 flag: Maldives
+🇲🇼 flag: Malawi
+🇲🇽 flag: Mexico
+🇲🇾 flag: Malaysia
+🇲🇿 flag: Mozambique
+🇳🇦 flag: Namibia
+🇳🇨 flag: New Caledonia
+🇳🇪 flag: Niger
+🇳🇫 flag: Norfolk Island
+🇳🇬 flag: Nigeria
+🇳🇮 flag: Nicaragua
+🇳🇱 flag: Netherlands
+🇳🇴 flag: Norway
+🇳🇵 flag: Nepal
+🇳🇷 flag: Nauru
+🇳🇺 flag: Niue
+🇳🇿 flag: New Zealand
+🇴🇲 flag: Oman
+🇵🇦 flag: Panama
+🇵🇪 flag: Peru
+🇵🇫 flag: French Polynesia
+🇵🇬 flag: Papua New Guinea
+🇵🇭 flag: Philippines
+🇵🇰 flag: Pakistan
+🇵🇱 flag: Poland
+🇵🇲 flag: St. Pierre & Miquelon — st
+🇵🇳 flag: Pitcairn Islands
+🇵🇷 flag: Puerto Rico
+🇵🇸 flag: Palestinian Territories
+🇵🇹 flag: Portugal
+🇵🇼 flag: Palau
+🇵🇾 flag: Paraguay
+🇶🇦 flag: Qatar
+🇷🇪 flag: Réunion — reunion
+🇷🇴 flag: Romania
+🇷🇸 flag: Serbia
+🇷🇺 flag: Russia — ru
+🇷🇼 flag: Rwanda
+🇸🇦 flag: Saudi Arabia
+🇸🇧 flag: Solomon Islands
+🇸🇨 flag: Seychelles
+🇸🇩 flag: Sudan
+🇸🇪 flag: Sweden
+🇸🇬 flag: Singapore
+🇸🇭 flag: St. Helena — st
+🇸🇮 flag: Slovenia
+🇸🇯 flag: Svalbard & Jan Mayen
+🇸🇰 flag: Slovakia
+🇸🇱 flag: Sierra Leone
+🇸🇲 flag: San Marino
+🇸🇳 flag: Senegal
+🇸🇴 flag: Somalia
+🇸🇷 flag: Suriname
+🇸🇸 flag: South Sudan
+🇸🇹 flag: São Tomé & Príncipe — sao tome principe
+🇸🇻 flag: El Salvador
+🇸🇽 flag: Sint Maarten
+🇸🇾 flag: Syria
+🇸🇿 flag: Eswatini — swaziland
+🇹🇦 flag: Tristan da Cunha
+🇹🇨 flag: Turks & Caicos Islands
+🇹🇩 flag: Chad
+🇹🇫 flag: French Southern Territories
+🇹🇬 flag: Togo
+🇹🇭 flag: Thailand
+🇹🇯 flag: Tajikistan
+🇹🇰 flag: Tokelau
+🇹🇱 flag: Timor-Leste — timor leste
+🇹🇲 flag: Turkmenistan
+🇹🇳 flag: Tunisia
+🇹🇴 flag: Tonga
+🇹🇷 flag: Türkiye — tr turkey
+🇹🇹 flag: Trinidad & Tobago
+🇹🇻 flag: Tuvalu
+🇹🇼 flag: Taiwan
+🇹🇿 flag: Tanzania
+🇺🇦 flag: Ukraine
+🇺🇬 flag: Uganda
+🇺🇲 flag: U.S. Outlying Islands — us
+🇺🇳 flag: United Nations
+🇺🇸 flag: United States — us flag america
+🇺🇾 flag: Uruguay
+🇺🇿 flag: Uzbekistan
+🇻🇦 flag: Vatican City
+🇻🇨 flag: St. Vincent & Grenadines — st
+🇻🇪 flag: Venezuela
+🇻🇬 flag: British Virgin Islands
+🇻🇮 flag: U.S. Virgin Islands — us
+🇻🇳 flag: Vietnam
+🇻🇺 flag: Vanuatu
+🇼🇫 flag: Wallis & Futuna
+🇼🇸 flag: Samoa
+🇽🇰 flag: Kosovo
+🇾🇪 flag: Yemen
+🇾🇹 flag: Mayotte
+🇿🇦 flag: South Africa
+🇿🇲 flag: Zambia
+🇿🇼 flag: Zimbabwe
+🏴󠁧󠁢󠁥󠁮󠁧󠁿 flag: England
+🏴󠁧󠁢󠁳󠁣󠁴󠁿 flag: Scotland
+🏴󠁧󠁢󠁷󠁬󠁳󠁿 flag: Wales

@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Refresh bin/scripts/files/emoji from the maintained gemoji-json dataset.
+
+The generated file keeps the format expected by emoji-picker: each line starts
+with the emoji, followed by the description and searchable alias/tag keywords.
+emoji-picker displays the full line in tofi and copies only the leading emoji.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import urllib.request
+from pathlib import Path
+
+DEFAULT_SOURCE = (
+    "https://raw.githubusercontent.com/delthas/gemoji-json/master/emoji.json"
+)
+DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "files" / "emoji"
+
+
+def clean_phrase(value: object) -> str:
+    return " ".join(str(value).replace("_", " ").strip().strip(":").split())
+
+
+def format_entry(entry: dict) -> str | None:
+    emoji = str(entry.get("emoji", "")).strip()
+    description = clean_phrase(entry.get("description", ""))
+    if not emoji or " " in emoji or not description:
+        return None
+
+    description_words = {word.casefold() for word in description.split()}
+    extras: list[str] = []
+    seen = set(description_words)
+
+    for field in ("aliases", "tags"):
+        values = entry.get(field) or []
+        if isinstance(values, str):
+            values = [values]
+        for value in values:
+            for word in clean_phrase(value).split():
+                key = word.casefold()
+                if key and key not in seen:
+                    seen.add(key)
+                    extras.append(word)
+
+    suffix = f" — {' '.join(extras)}" if extras else ""
+    return f"{emoji} {description}{suffix}"
+
+
+def load_entries(source: str) -> list[dict]:
+    if source.startswith(("http://", "https://")):
+        request = urllib.request.Request(
+            source, headers={"User-Agent": "emoji-update"}
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            entries = json.load(response)
+    else:
+        entries = json.loads(Path(source).read_text(encoding="utf-8"))
+
+    if not isinstance(entries, list):
+        raise ValueError("expected the emoji source to contain a JSON array")
+    return entries
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--source",
+        default=DEFAULT_SOURCE,
+        help="JSON source URL or local file (default: delthas/gemoji-json)",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+        help=f"output file (default: {DEFAULT_OUTPUT})",
+    )
+    args = parser.parse_args()
+
+    entries = load_entries(args.source)
+    lines = [line for entry in entries if (line := format_entry(entry))]
+    if not lines:
+        raise RuntimeError("emoji source produced no usable entries")
+
+    output = args.output
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_name(f".{output.name}.tmp")
+    temporary.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    temporary.replace(output)
+
+    print(f"Wrote {len(lines)} emojis to {output}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

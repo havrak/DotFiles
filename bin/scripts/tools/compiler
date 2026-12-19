@@ -7,26 +7,15 @@ basename=$(echo $base| rev | awk -v FS='/' '{print $1}' | rev)
 
 cd "$dir" || exit
 
-typstype() { \
-    local root="$dir"
-    while [ "$root" != "/" ] && [ ! -e "$root/.git" ]; do
-        root=$(dirname "$root")
-    done
-    if [ "$root" = "/" ]; then
-        root=$(dirname "$dir")
-    fi
-    tinymist compile --root "$root" "$file"
-}
-
 textype() { \
 	if [[ $basename =~ ^.*[[:space:]]P[0-9]*$ ]]; then
 		basename=$(echo $basename | sed 's/\(^.*\sP\)[0-9]*$/\100/' )
 		base=$(echo $base | sed 's/\(^.*\sP\)[0-9]*$/\100/' )
 	fi
 	bibtex "$basename"
-	command="pdflatex -shell-escape -tikzImageCreate -file-line-error" # tikzImageCreate is no more
+	command="pdflatex -shell-escape -file-line-error"
 	if [ $basename == "poster" ]; then
-		command="lualatex -shell-escape -tikzImageCreate -file-line-error"
+		command="lualatex -shell-escape -file-line-error"
 	fi
 	( sed 5q "$file" | grep -i -q 'xelatex' ) && command="xelatex"
 	$command --output-directory="$dir" "$base" &&
@@ -49,7 +38,6 @@ case "$file" in
 	*\.ms) refer -PS -e "$file" | groff -me -ms -kept -T pdf > "$base".pdf ;;
 	*\.[rR]md) Rscript -e "rmarkdown::render('$file', quiet=TRUE)" ;;
 	*\.tex) textype "$file" ;;
-	*\.typ) typstype "$file" ;;
 	*\.typ) typstype "$file" ;;
 	*\.md) pandoc -s -f markdown "$file" -t pdf -o "$base".pdf ;;
 	*\.go) go run "$file" ;;

@@ -12,8 +12,13 @@ local superMod = "SUPER"
 local function start_and_notify(prog)
     local label = prog:sub(1, 1):upper() .. prog:sub(2)
     return hl.dsp.exec_cmd(string.format(
-        'prog=$(which %s); notify-send -t 500 " Starting %s" && setsid -f "$prog"',
-        prog, label
+        'if command -v %s >/dev/null 2>&1; then ' ..
+        'notify-send -t 500 " Starting %s"; ' ..
+        'setsid -f %s >/dev/null 2>&1; ' ..
+        'else ' ..
+        'notify-send -u critical -t 500 " %s not found"; ' ..
+        'fi',
+        prog, label, prog, label
     ))
 end
 

@@ -90,7 +90,7 @@ local M = {
 						key = "s",
 						desc = "Restore Session",
 						action = function()
-							require("session").picker()
+							require("functions.session").picker()
 						end,
 					},
 					{

@@ -19,7 +19,7 @@ if [ "$1" == "-a" ]; then
     [[ "$CHOICE" == *"Turbo ON"* ]] && MODE="on"
     [[ "$CHOICE" == *"TLP"* ]] && MODE="tlp"
 
-    # Capture output for notifications [cite: 5]
+    # Capture output for notifications
     OUTPUT=$(pkexec "$0" -s "$MODE" 2>&1)
     EXIT_CODE=$?
 
@@ -51,7 +51,7 @@ set_val() {
     [ -f "$1" ] && echo "$2" > "$1"
 }
 
-# Apply global CPU scaling/EPP settings [cite: 16]
+# Apply global CPU scaling/EPP settings
 apply_cpu_tuning() {
     local gov=$1
     local epp=$2
