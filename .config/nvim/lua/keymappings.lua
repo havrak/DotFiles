@@ -34,8 +34,8 @@ vim.keymap.set('n', '<C-k>', '<Cmd>resize -5<CR>', { silent = true })
 vim.keymap.set('n', '<C-l>', '<Cmd>vertical resize +5<CR>', { silent = true })
 
 -- Working with buffers
-vim.keymap.set('n', 'gt', '<Cmd>bnext<CR>', { silent = true })
-vim.keymap.set('n', 'gT', '<Cmd>bprevious<CR>', { silent = true })
+vim.keymap.set('n', 'gt', function() require('functions.buforder').jump(1) end, { silent = true, desc = 'Next tab (tab-bar order)' })
+vim.keymap.set('n', 'gT', function() require('functions.buforder').jump(-1) end, { silent = true, desc = 'Previous tab (tab-bar order)' })
 vim.keymap.set("n", "Q", function()
   local listed = vim.tbl_filter(function(b) return vim.bo[b].buflisted end, vim.api.nvim_list_bufs())
   if #listed <= 1 then
@@ -70,11 +70,8 @@ end, { silent = true, desc = 'Format buffer (conform, LSP fallback)' })
 
 -- Jump between listed buffers with F-keys (numbering matches the lualine tabline)
 local function buffer_jump(idx)
-  -- same filter as lualine's buffers component, so the number in the tabline matches
-  local bufs = vim.tbl_filter(function(b)
-    return vim.bo[b].buflisted and vim.bo[b].buftype ~= 'quickfix'
-  end, vim.api.nvim_list_bufs())
-  local target = bufs[idx]
+  -- tab-bar order, same list the lualine tabline draws
+  local target = require('functions.buforder').list()[idx]
   if target then
     vim.cmd('buffer ' .. target)
   end
@@ -83,5 +80,16 @@ end
 for i = 1, 10 do
   vim.keymap.set('n', '<F' .. i .. '>', function() buffer_jump(i) end, { desc = 'Go to buffer ' .. i })
 end
-vim.keymap.set('n', '<F11>', '<Cmd>bprevious<CR>', { silent = true, desc = 'Previous buffer' })
-vim.keymap.set('n', '<F12>', '<Cmd>bnext<CR>', { silent = true, desc = 'Next buffer' })
+vim.keymap.set('n', '<F11>', function() require('functions.buforder').jump(-1) end, { silent = true, desc = 'Previous tab' })
+vim.keymap.set('n', '<F12>', function() require('functions.buforder').jump(1) end, { silent = true, desc = 'Next tab' })
+
+-- Tab bar: jump (Ctrl+PageUp/Down) and reorder (Ctrl+Shift+PageUp/Down)
+vim.keymap.set('n', '<C-PageUp>', function() require('functions.buforder').jump(-1) end,
+  { silent = true, desc = 'Previous tab' })
+vim.keymap.set('n', '<C-PageDown>', function() require('functions.buforder').jump(1) end,
+  { silent = true, desc = 'Next tab' })
+vim.keymap.set('n', '<C-S-PageUp>', function() require('functions.buforder').move_current(-1) end,
+  { silent = true, desc = 'Move tab left' })
+vim.keymap.set('n', '<C-S-PageDown>', function() require('functions.buforder').move_current(1) end,
+  { silent = true, desc = 'Move tab right' })
+

@@ -62,6 +62,19 @@ function M.config()
 		return status
 	end
 
+	-- Order the entries by the user-owned order in functions.buforder, so the
+	-- tab bar, the F-key jumps and Ctrl+PageUp/Down all agree after a reorder.
+	-- (Parent builds it from bufnr() order, which cannot be changed.)
+	function Buffers:buffers()
+		local buffers = {}
+		Buffers.bufpos2nr = {}
+		for _, b in ipairs(require("functions.buforder").list()) do
+			buffers[#buffers + 1] = self:new_buffer(b, #buffers + 1)
+			Buffers.bufpos2nr[#buffers] = b
+		end
+		return buffers
+	end
+
 	require(
 		'lualine'
 	).setup {

@@ -53,6 +53,26 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- Tell kitty when this window is running neovim, so kitty.conf can unmap
+-- Ctrl+Shift+PageUp/Down (its scroll bindings) only while nvim has focus.
+-- See `--when-focus-on var:in_editor` in kitty.conf.
+vim.api.nvim_create_autocmd({ "VimEnter", "VimResume", "UIEnter" }, {
+	group = general_settings_group,
+	callback = function()
+		if vim.env.TERM and vim.env.TERM:match("kitty") then
+			vim.api.nvim_ui_send("\x1b]1337;SetUserVar=in_editor=MQ==\7")
+		end
+	end,
+})
+vim.api.nvim_create_autocmd({ "VimLeave", "VimSuspend" }, {
+	group = general_settings_group,
+	callback = function()
+		if vim.env.TERM and vim.env.TERM:match("kitty") then
+			vim.api.nvim_ui_send("\x1b]1337;SetUserVar=in_editor\7")
+		end
+	end,
+})
+
 local format_group = vim.api.nvim_create_augroup("SchemaFormatter", { clear = true })
 
 vim.api.nvim_create_autocmd("BufReadPost", {
