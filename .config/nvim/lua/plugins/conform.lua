@@ -105,6 +105,9 @@ function M.config()
 			vue = { "prettier" },
 			tex = { "latexindent" },
 			plaintex = { "latexindent" },
+			-- tinymist (LSP) formats the document, then the script re-aligns the
+			-- #table(...) calls typstyle had reflowed into columns of one cell
+			typst = { "typst_table_format", lsp_format = "first" },
 		},
 		formatters = {
 			stylua = { append_args = stylua_args },
@@ -122,6 +125,11 @@ function M.config()
 					"--logfile=/dev/null",
 					"--local=" .. (os.getenv("HOME") or "") .. "/.config/latexindent/config.yaml",
 				},
+			},
+			typst_table_format = {
+				command = (os.getenv("HOME") or "") .. "/bin/scripts/tools/typst-table-format",
+				args = { "--stdin" },
+				stdin = true,
 			},
 		},
 	})

@@ -1,0 +1,536 @@
+#!/usr/bin/env python3
+"""Align Typst `#table(...)` calls the way latexindent aligns a `tabular`.
+
+Why this exists
+---------------
+typstyle (the formatter inside tinymist, which is what Neovim runs on `F`)
+treats `#table(...)` like an ordinary function call: it reflows the argument
+list to fit a line width. Long cells get pushed onto their own lines, one
+row ends up spanning several lines, and blank lines appear in the middle of
+a row. The table still compiles, but the source no longer reads as a table.
+
+What this does instead
+----------------------
+One row per line, every `[cell]` padded to its column width:
+
+    // @typstyle off
+    #table(
+      columns: (1fr, 1.6fr, auto),
+      table.header(
+        [*Leg*],          [*How*],                           [*Price*],
+      ),
+      [KIX → Namba],      [Nankai Airport Express (ekitan)],  [¥970],
+      [Namba ↔ Nara],     [Kintetsu, 2 × ¥680 (fares)],       [¥1,360],
+    )
+    // @typstyle on
+
+  * Padding uses display width: CJK and other wide characters count 2,
+    combining marks count 0.
+  * `table.header(...)` / `table.footer(...)` cells are aligned in the same
+    columns as the body rows.
+  * The `// @typstyle off` / `// @typstyle on` pair stops the next
+    typstyle/tinymist pass from undoing the alignment. The `@` is required;
+    plain `// typstyle off` is ignored by typstyle, as is `// typstyle: off`.
+  * Rows are never split across lines. A `[...]` cell that spans lines stays
+    open, so anything following it would be swallowed into that cell — that
+    is the bug this script exists to undo. A `tabular`'s source rows are
+    long too; the typeset table is what wraps.
+  * The rest of the document is passed through unchanged: only the
+    `#table(...)` calls are rewritten. Run your normal formatter before (or
+    after) this script; either order is stable.
+  * Running the script twice produces the same file.
+
+Usage
+-----
+    typst-table-format FILE...           rewrite in place
+    typst-table-format --check FILE...   exit 1 if a file would change
+    typst-table-format --stdout FILE     print the result, do not write
+    typst-table-format --stdin           read stdin, write the result to stdout
+                                         (used as a conform.nvim formatter)
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+import unicodedata
+from dataclasses import dataclass, field
+from typing import List, Optional, Sequence
+
+GUARD_OFF = "// @typstyle off"
+GUARD_ON = "// @typstyle on"
+INDENT = "  "
+
+
+# --------------------------------------------------------------------------- #
+# display width
+# --------------------------------------------------------------------------- #
+
+ZERO_WIDTH = {"Mn", "Me", "Cf"}
+
+
+def char_width(ch: str) -> int:
+    if unicodedata.combining(ch) or unicodedata.category(ch) in ZERO_WIDTH:
+        return 0
+    if unicodedata.east_asian_width(ch) in ("W", "F"):
+        return 2
+    return 1
+
+
+def disp_width(s: str) -> int:
+    return sum(char_width(c) for c in s)
+
+
+def pad(s: str, width: int) -> str:
+    return s + " " * max(0, width - disp_width(s))
+
+
+# --------------------------------------------------------------------------- #
+# scanning helpers
+# --------------------------------------------------------------------------- #
+
+
+def scan_string(src: str, i: int) -> int:
+    """`src[i] == '"'`; return the index just past the closing quote."""
+    i += 1
+    while i < len(src):
+        c = src[i]
+        if c == "\\":
+            i += 2
+            continue
+        if c == '"':
+            return i + 1
+        i += 1
+    raise ValueError("unterminated string literal")
+
+
+def scan_comment(src: str, i: int) -> int:
+    """Return the index just past the comment starting at i."""
+    if src.startswith("/*", i):
+        depth = 1
+        i += 2
+        while i < len(src) and depth:
+            if src.startswith("/*", i):
+                depth += 1
+                i += 2
+            elif src.startswith("*/", i):
+                depth -= 1
+                i += 2
+            else:
+                i += 1
+        return i
+    j = src.find("\n", i)
+    return len(src) if j < 0 else j
+
+
+def scan_bracketed(src: str, i: int, open_c: str, close_c: str) -> int:
+    """Return the index just past the balanced group starting at i."""
+    depth = 0
+    while i < len(src):
+        c = src[i]
+        if c == '"':
+            i = scan_string(src, i)
+            continue
+        if c == "/" and (src.startswith("//", i) or src.startswith("/*", i)):
+            i = scan_comment(src, i)
+            continue
+        if c == open_c:
+            depth += 1
+        elif c == close_c:
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    raise ValueError(f"unbalanced {open_c}{close_c}")
+
+
+def split_top_level(args: str) -> List[str]:
+    """Split on commas at bracket depth 0."""
+    parts: List[str] = []
+    depth = 0
+    i = 0
+    start = 0
+    while i < len(args):
+        c = args[i]
+        if c == '"':
+            i = scan_string(args, i)
+            continue
+        if c == "/" and (args.startswith("//", i) or args.startswith("/*", i)):
+            i = scan_comment(args, i)
+            continue
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif c == "," and depth == 0:
+            parts.append(args[start:i])
+            start = i + 1
+        i += 1
+    tail = args[start:]
+    if tail.strip():
+        parts.append(tail)
+    return parts
+
+
+def strip_comments(s: str) -> str:
+    out: List[str] = []
+    i = 0
+    while i < len(s):
+        c = s[i]
+        if c == '"':
+            j = scan_string(s, i)
+            out.append(s[i:j])
+            i = j
+            continue
+        if c == "/" and (s.startswith("//", i) or s.startswith("/*", i)):
+            i = scan_comment(s, i)
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def norm_code(code: str) -> str:
+    """One-line, typstyle-compatible spacing for a code expression."""
+    s = strip_comments(code)
+    s = re.sub(r"\s+", " ", s).strip()
+    if not s:
+        return ""
+    s = re.sub(r"\s*,\s*", ", ", s)
+    s = re.sub(r"\s*:\s*", ": ", s)
+    s = re.sub(r"\s*;\s*", "; ", s)
+    s = re.sub(r"\(\s+", "(", s)
+    s = re.sub(r"\s+\)", ")", s)
+    s = re.sub(r"\[\s+", "[", s)
+    s = re.sub(r"\s+\]", "]", s)
+    s = re.sub(r",\s*([)\]}])", r"\1", s)
+    return s
+
+
+def norm_markup(inner: str) -> str:
+    """One-line markup cell: newlines and runs of spaces collapse to one space."""
+    return " ".join(inner.split())
+
+
+# --------------------------------------------------------------------------- #
+# table model
+# --------------------------------------------------------------------------- #
+
+
+@dataclass
+class Row:
+    kind: str  # "arg" | "header" | "footer" | "cells"
+    cells: List[str] = field(default_factory=list)  # cell text, brackets included
+    text: str = ""  # for kind == "arg"
+
+
+@dataclass
+class Table:
+    rows: List[Row] = field(default_factory=list)
+
+
+def parse_markup_cell(arg: str) -> Optional[str]:
+    """Return the cell as one line if `arg` is exactly one `[...]` block."""
+    if not arg.startswith("["):
+        return None
+    end = scan_bracketed(arg, 0, "[", "]")
+    if arg[end:].strip():
+        return None
+    return "[" + norm_markup(arg[1 : end - 1]) + "]"
+
+
+def parse_header(body: str) -> List[str]:
+    """Cells of `table.header([A], [B])` / `table.footer(...)`."""
+    paren = body.find("(")
+    end = scan_bracketed(body, paren, "(", ")")
+    inner = body[paren + 1 : end - 1]
+    cells: List[str] = []
+    for raw in split_top_level(inner):
+        piece = raw.strip()
+        if not piece:
+            continue
+        mc = parse_markup_cell(piece)
+        cells.append(mc if mc is not None else norm_code(piece))
+    return cells
+
+
+def parse_table_body(body: str) -> Table:
+    """Parse the text between `#table(` and its matching `)`."""
+    table = Table()
+    for raw in split_top_level(body):
+        arg = raw.strip()
+        if not arg:
+            continue
+        if arg.startswith("table.header(") or arg.startswith("table.footer("):
+            kind = "header" if arg.startswith("table.header(") else "footer"
+            table.rows.append(Row(kind=kind, cells=parse_header(arg)))
+            continue
+        m = re.match(r"^([A-Za-z_][A-Za-z0-9_\-]*)\s*:\s*(.*)$", arg, re.S)
+        if m:
+            table.rows.append(Row(kind="arg", text=f"{m.group(1)}: {norm_code(m.group(2))}"))
+            continue
+        mc = parse_markup_cell(arg)
+        if mc is not None:
+            table.rows.append(Row(kind="cells", cells=[mc]))
+            continue
+        # any other top-level argument in row position is an expression cell,
+        # e.g. `table(columns: 1, [inner])` or `text(fill: red)[x]`
+        table.rows.append(Row(kind="cells", cells=[norm_code(arg)]))
+    return table
+
+
+# --------------------------------------------------------------------------- #
+# rendering
+# --------------------------------------------------------------------------- #
+
+
+@dataclass
+class Grid:
+    leading: List[str] = field(default_factory=list)  # args before the rows
+    trailing: List[str] = field(default_factory=list)  # args after the rows
+    header: List[List[str]] = field(default_factory=list)
+    footer: List[List[str]] = field(default_factory=list)
+    body: List[List[str]] = field(default_factory=list)
+    ncols: int = 0
+
+
+def columns_from_args(leading: List[str]) -> Optional[int]:
+    """Number of columns promised by a `columns:` argument, if it is a tuple.
+
+    `columns: 3` is an integer (keep it; column count unknown).  `columns: (a,
+    b, c)` is a tuple, and the count of its top-level items is the column
+    count.  `columns: 3` or `columns: auto` give None.
+    """
+    for arg in leading:
+        if not arg.startswith("columns:"):
+            continue
+        value = arg[len("columns:") :].strip()
+        if value.isdigit():
+            return int(value)
+        if not (value.startswith("(") and value.endswith(")")):
+            return None
+        inner = value[1:-1]
+        if not inner.strip():
+            return None
+        depth = 0
+        count = 1
+        i = 0
+        while i < len(inner):
+            c = inner[i]
+            if c == '"':
+                j = inner.find('"', i + 1)
+                i = j + 1 if j >= 0 else len(inner)
+                continue
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                depth -= 1
+            elif c == "," and depth == 0:
+                count += 1
+            i += 1
+        # a trailing comma in `(a, b,)` does not add a column
+        if inner.rstrip().endswith(","):
+            count -= 1
+        return count or None
+    return None
+
+
+def collect_grid(table: Table) -> Grid:
+    """Group the parsed arguments into rows of `ncols` cells.
+
+    The cell stream is cut into rows of `ncols`: the number from `columns:
+    (...)` when there is one, otherwise the largest run of cells typstyle /
+    the author put on one line... which is not recoverable here, so fall back
+    to the number of cells in the widest parsed group.
+    """
+    leading: List[str] = []
+    seen_rows = False
+    for r in table.rows:
+        if r.kind == "arg" and r.text:
+            (leading if not seen_rows else []).append(r.text)
+            continue
+        if r.kind != "arg":
+            seen_rows = True
+    ncols = columns_from_args(leading) or 0
+    if ncols == 0:
+        for r in table.rows:
+            if r.kind in ("cells", "header", "footer"):
+                ncols = max(ncols, len(r.cells))
+    grid = Grid(ncols=ncols)
+    if ncols == 0:
+        return grid
+
+    pending: List[str] = []
+    seen_rows = False
+
+    def flush_pending() -> None:
+        nonlocal pending
+        if pending:
+            grid.body.append(pending)
+            pending = []
+
+    for r in table.rows:
+        if r.kind == "arg":
+            if not r.text:
+                continue
+            (grid.trailing if seen_rows else grid.leading).append(r.text)
+            continue
+        seen_rows = True
+        if r.kind == "header":
+            flush_pending()
+            grid.header.append(r.cells)
+            continue
+        if r.kind == "footer":
+            flush_pending()
+            grid.footer.append(r.cells)
+            continue
+        pending.extend(r.cells)
+        while len(pending) >= ncols:
+            grid.body.append(pending[:ncols])
+            pending = pending[ncols:]
+    flush_pending()
+    return grid
+
+
+def column_widths(grid: Grid) -> List[int]:
+    """Field width of each column: the widest cell in it, plus its comma.
+
+    This is the width the *next* column starts at, so `pad(text, widths[i])`
+    with `text = cell + ","` lines the commas and the columns up.
+    """
+    widths = [1] * grid.ncols
+    for row in grid.header + grid.body + grid.footer:
+        for i, cell in enumerate(row):
+            widths[i] = max(widths[i], disp_width(cell) + 1)
+    return widths
+
+
+def render_table(table: Table) -> List[str]:
+    """Return the table as source lines, unindented, guards included."""
+    grid = collect_grid(table)
+    if grid.ncols == 0:
+        return []
+
+    widths = column_widths(grid)
+
+    def render_row(cells: List[str], base: str) -> str:
+        parts: List[str] = []
+        for i in range(grid.ncols):
+            cell = cells[i] if i < len(cells) else ""
+            text = cell + ","
+            # pad to the column width *after* the comma, so `],` stays tight
+            parts.append(pad(text, widths[i]))
+        return (base + " ".join(parts)).rstrip()
+
+    out: List[str] = [GUARD_OFF, "#table("]
+    for a in grid.leading:
+        out.append(INDENT + a + ",")
+    if grid.header:
+        out.append(INDENT + "table.header(")
+        for cells in grid.header:
+            out.append(render_row(cells, INDENT + INDENT))
+        out.append(INDENT + "),")
+    for row in grid.body:
+        out.append(render_row(row, INDENT))
+    if grid.footer:
+        out.append(INDENT + "table.footer(")
+        for cells in grid.footer:
+            out.append(render_row(cells, INDENT + INDENT))
+        out.append(INDENT + "),")
+    for a in grid.trailing:
+        out.append(INDENT + a + ",")
+    out.append(")")
+    out.append(GUARD_ON)
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# document level
+# --------------------------------------------------------------------------- #
+
+TABLE_RE = re.compile(r"^([ \t]*)#table\s*\(", re.M)
+GUARDED_RE = re.compile(
+    r"^[ \t]*" + re.escape(GUARD_OFF) + r"[ \t]*\n(.*?)^[ \t]*" + re.escape(GUARD_ON) + r"[ \t]*\n?",
+    re.M | re.S,
+)
+
+
+def _drop_own_guards(src: str) -> str:
+    """Remove the guard lines this script adds, so re-runs stay idempotent."""
+
+    def repl(m: re.Match) -> str:
+        body = m.group(1)
+        return body if TABLE_RE.search(body) else m.group(0)
+
+    return GUARDED_RE.sub(repl, src)
+
+
+def format_tables(src: str) -> str:
+    """Rewrite each `#table(...)` into aligned, guarded form."""
+    src = _drop_own_guards(src)
+
+    out: List[str] = []
+    pos = 0
+    for m in TABLE_RE.finditer(src):
+        start = m.start()
+        if start < pos:
+            continue
+        indent = m.group(1)
+        paren = m.end() - 1
+        try:
+            end = scan_bracketed(src, paren, "(", ")")
+            table = parse_table_body(src[paren + 1 : end - 1])
+        except ValueError:
+            continue
+        lines = render_table(table)
+        if not lines:
+            continue
+        out.append(src[pos:start])
+        out.append("\n".join(indent + ln for ln in lines))
+        if not src[end:].startswith("\n"):
+            out.append("\n")
+        pos = end
+    out.append(src[pos:])
+    return "".join(out)
+
+
+# --------------------------------------------------------------------------- #
+# CLI
+# --------------------------------------------------------------------------- #
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description="Align Typst tables like LaTeX tabulars.")
+    ap.add_argument("files", nargs="*")
+    ap.add_argument("--check", action="store_true", help="exit 1 if a file would change")
+    ap.add_argument("--stdout", action="store_true", help="print result, do not write")
+    ap.add_argument("--stdin", action="store_true", help="read stdin, write stdout")
+    args = ap.parse_args(argv)
+
+    if args.stdin:
+        sys.stdout.write(format_tables(sys.stdin.read()))
+        return 0
+    if not args.files:
+        ap.error("no files given (or use --stdin)")
+
+    rc = 0
+    for path in args.files:
+        with open(path, encoding="utf-8") as f:
+            src = f.read()
+        new = format_tables(src)
+        if args.stdout:
+            sys.stdout.write(new)
+            continue
+        if new != src:
+            if args.check:
+                print(path)
+                rc = 1
+            else:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(new)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
