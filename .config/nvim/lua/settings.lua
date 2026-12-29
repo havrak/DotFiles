@@ -45,3 +45,13 @@ vim.opt.spelllang = { 'en_us' , 'cs'}
 -- Set completeopt to have a better completion experience
 vim.o.completeopt = 'menu,menuone,noselect'
 
+-- mksession must not save empty scratch windows: the snacks explorer/picker is
+-- a nofile scratch buffer, and with `blank` in sessionoptions it is written as
+-- `vsplit` + `enew`, which on load becomes a [No Name] tab and an empty split.
+vim.o.sessionoptions = table.concat(
+	vim.tbl_filter(function(opt)
+		return opt ~= "blank"
+	end, vim.split(vim.o.sessionoptions, ",")),
+	","
+)
+
