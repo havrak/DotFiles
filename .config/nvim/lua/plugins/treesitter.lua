@@ -58,7 +58,7 @@ function M.config()
 		add("INFO", [[\<\(INFO\|OPTIONAL\|DONE\)\>]])
 		add("TODO", [[\<TODO\>]])
 		add("COOL", [[\<COOL\>]])
-		add("FAV", [[\<FAV\>]])
+		add("FAV", [[\<\(FAV\|LGTM\)\>]])
 	end
 
 	setup_highlights()

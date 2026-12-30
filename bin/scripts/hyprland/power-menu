@@ -9,7 +9,7 @@ fi
 case "$1" in
 	"-l")
 		if [ $(printf "no\\nyes" | tofi  --prompt-text='Lock?') == "yes" ]; then
-			systemctl suspend
+			hyprlock
 		fi
 		;;
 	"-s")

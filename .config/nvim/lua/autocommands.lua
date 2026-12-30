@@ -50,6 +50,9 @@ vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "typst" },
 	callback = function(args)
 		vim.bo[args.buf].commentstring = "// %s"
+		vim.keymap.set('n', '<leader>P', function()
+			vim.cmd('TypstPreview')
+		end, { silent = true })
 	end,
 })
 

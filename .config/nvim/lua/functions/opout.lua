@@ -4,10 +4,10 @@ local M = {}
 
 --- Open {path} (default: current buffer) using its configured viewer.
 function M.open(path)
-  if vim.bo.filetype == 'typst' then
-    vim.cmd('TypstPreview')
-    return
-  end
+  -- if vim.bo.filetype == 'typst' then
+  --   vim.cmd('TypstPreview')
+  --   return
+  -- end
 
   path = path or vim.api.nvim_buf_get_name(0)
   if path == '' then
@@ -26,7 +26,7 @@ function M.open(path)
     viewer = vim.env.READER or 'evince'
     -- paged TeX sources ("X P12.tex") all compile to "X P00.pdf", see `compiler`
     target = (stem:gsub('%sP%d*$', ' P00')) .. '.pdf'
-  elseif vim.tbl_contains({ 'md', 'rmd', 'ms', 'me', 'mom' }, ext) then
+  elseif vim.tbl_contains({ 'md', 'rmd', 'ms', 'me', 'mom', 'typ' }, ext) then
     viewer, target = vim.env.READER or 'zathura', stem .. '.pdf'
   else
     return
